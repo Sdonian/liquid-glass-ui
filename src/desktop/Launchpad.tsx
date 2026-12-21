@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { useLiquidGlass } from '../provider/LiquidGlassProvider';
 import type { GlassAppItem } from './types';
 
 export interface LaunchpadGroup {
@@ -161,9 +162,11 @@ export const Launchpad = memo(function Launchpad({
   let cardIdx = 0;
   const resolvedHint = hint ?? (onTogglePin ? '点击应用打开 · 点右上角星标可固定到 Dock' : '点击应用打开 · 按 Esc 关闭');
 
+  const { resolvedTheme } = useLiquidGlass();
   const content = (
     <div
       className={`lg-lp-mask is-${phase}`}
+      data-lg-theme={resolvedTheme}
       role="dialog"
       aria-modal="true"
       aria-label="全部应用启动台"

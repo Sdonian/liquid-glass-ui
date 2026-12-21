@@ -1,5 +1,5 @@
 @layer lg-tokens {
-  :where(.lg-root, [data-lg-theme]),
+  :where(:root, .lg-root, [data-lg-theme]),
   [data-lg-theme="light"] {
     color-scheme: light;
     --lg-font-sans: "Inter", "SF Pro Text", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
