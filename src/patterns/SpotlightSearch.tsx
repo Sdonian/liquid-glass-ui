@@ -372,7 +372,7 @@ export function SpotlightSearch({
   return (
     <div ref={rootRef} className={`lg-spot lg-spot-wrap${open ? ' open' : ''}${className ? ` ${className}` : ''}`}>
       <div className={`lg-spot-bar${open ? ' is-open' : ''}`}>
-        <svg className="lg-spot-search-ico lg-spot-ico" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <svg className="lg-spot-search-ico" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.6" />
           <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
