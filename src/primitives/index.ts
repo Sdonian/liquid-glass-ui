@@ -13,5 +13,6 @@ export {
   type SegmentedOption,
   type TabItem,
 } from './Controls';
+export { Select, type SelectProps, type SelectOption } from './Select';
 export { Modal, Drawer, Banner, Empty, StatCard, Progress, ScrollDock, type ModalProps } from './Overlay';
 export { toast, ToastHost } from './Toast';

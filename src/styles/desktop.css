@@ -479,7 +479,8 @@
     gap: 14px;
   }
   .lg-lp-tile {
-    border: 1px solid transparent;
+    width: 100%;
+    border: 0;
     border-radius: 16px;
     background: transparent;
     padding: 12px 8px;
@@ -491,10 +492,6 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-  }
-  .lg-lp-tile:hover {
-    background: var(--lg-active);
-    border-color: var(--lg-line-strong);
   }
 
   /* ---- GlassTopBar 流式与吸顶模式 ---- */
@@ -1339,12 +1336,16 @@
   .lg-lp-card {
     position: relative;
     border-radius: 18px;
-    transition: background 150ms ease, opacity 220ms var(--lg-ease), transform 260ms var(--lg-ease);
+    border: 1px solid transparent;
+    transition: background 150ms ease, border-color 150ms ease, opacity 220ms var(--lg-ease), transform 260ms var(--lg-ease);
   }
-  .lg-lp-card:hover { background: var(--lg-subcard); }
+  .lg-lp-card:hover {
+    background: var(--lg-active);
+    border-color: var(--lg-line-strong);
+  }
   .lg-lp-card.active {
     background: var(--lg-active);
-    box-shadow: inset 0 0 0 1px var(--lg-rim-edge);
+    border-color: var(--lg-rim-edge);
   }
   .lg-lp-pin {
     position: absolute;

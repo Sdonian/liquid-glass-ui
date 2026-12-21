@@ -1,6 +1,6 @@
 # 表单与数据控件
 
-包含日常高频使用的 7 个基础控件：`Tag`、`Badge`、`Input`、`SearchInput`、`Switch`、`Segmented`、`Tabs`，所有组件均遵循 ≥ 12px 可读字号底线与统一聚焦环规范。
+包含日常高频使用的 8 个基础控件：`Tag`、`Badge`、`Input`、`SearchInput`、`Select`、`Switch`、`Segmented`、`Tabs`，所有组件均遵循 ≥ 12px 可读字号底线与统一聚焦环规范。
 
 ## 实时预览
 
@@ -34,6 +34,22 @@
 | `prefix` | 输入框前置图标或节点 | `ReactNode` | — |
 | `suffix` | 输入框后置图标或操作节点 | `ReactNode` | — |
 | `wrapperClassName` | 外层 `<label>` 容器的自定义类名 | `string` | — |
+
+### Select
+
+液态玻璃自定义下拉选择器，替代原生 `<select>` 弹层，通过 Portal 挂载磨砂圆角选项浮层，自动避让视口上下边界，内置 `role="combobox"` / `role="listbox"` 及 `↑`/`↓`/`Home`/`End`/`Enter`/`Esc` 键盘导航。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `value` | 当前选中值 | `T extends string \| number` | — |
+| `options` | 选项列表 | `Array<{ value: T; label: ReactNode; disabled?: boolean }>` | — |
+| `onChange` | 选中值变化回调 | `(value: T) => void` | — |
+| `size` | 触发器尺寸 | `'sm' \| 'md'` | `'md'` |
+| `placeholder` | 未命中选项时的占位文本 | `string` | `'请选择'` |
+| `disabled` | 是否禁用 | `boolean` | `false` |
+| `className` | 触发器自定义类名 | `string` | — |
+| `menuClassName` | 下拉浮层自定义类名 | `string` | — |
+| `aria-label` | 无障碍名称 | `string` | — |
 
 ### Switch
 

@@ -5,6 +5,7 @@ import {
   LiquidGlassProvider,
   SearchInput,
   Segmented,
+  Select,
   Switch,
   Tabs,
   Tag,
@@ -15,6 +16,8 @@ export default function ControlsDemo() {
   const [seg, setSeg] = useState<'all' | 'running' | 'done'>('all');
   const [tab, setTab] = useState('t1');
   const [kw, setKw] = useState('');
+  const [days, setDays] = useState<number>(90);
+  const [skin, setSkin] = useState<string>('');
 
   return (
     <LiquidGlassProvider defaultTheme="light">
@@ -34,7 +37,36 @@ export default function ControlsDemo() {
           <SearchInput value={kw} onChange={(e) => setKw(e.target.value)} placeholder="带搜索图标的输入框..." />
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+            窗口
+            <Select
+              size="sm"
+              aria-label="时间窗口"
+              value={days}
+              onChange={setDays}
+              options={[
+                { value: 30, label: '近 30 天' },
+                { value: 90, label: '近 90 天' },
+                { value: 180, label: '近 180 天' },
+              ]}
+            />
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+            皮肤
+            <Select
+              size="sm"
+              aria-label="皮肤筛选"
+              value={skin}
+              onChange={setSkin}
+              options={[
+                { value: '', label: '全部' },
+                { value: 'classic', label: '经典' },
+                { value: 'paper', label: '纸面' },
+                { value: 'liquid-glass', label: '液态玻璃' },
+              ]}
+            />
+          </span>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             <Switch checked={checked} onChange={setChecked} aria-label="自动贴边开关" />
             <span>{checked ? '已开启' : '已关闭'}</span>

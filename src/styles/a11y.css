@@ -2,6 +2,7 @@
   /* 全量键盘焦点环 */
   .lg-root :is(
     .lg-btn,
+    .lg-select,
     .lg-switch,
     .lg-seg-btn,
     .lg-tab-btn,
@@ -38,12 +39,14 @@
       --lg-popover: var(--lg-solid);
       --lg-subcard: var(--lg-bg-subtle);
     }
+    .lg-select-pop,
     .lg-root :is(
       .lg-surface,
       .lg-topbar,
       .lg-dock,
       .lg-dock-tip,
       .lg-spot-pop,
+      .lg-select-pop,
       .lg-scroll-dock,
       .lg-lp-mask,
       .lg-lp-panel,
@@ -60,12 +63,14 @@
     ) {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
+      background: var(--lg-solid);
     }
   }
 
   /* 系统「减弱动态效果」完整回退 */
   @media (prefers-reduced-motion: reduce) {
-    .lg-root :is(.lg-snap-bar, .lg-sa-panel, .lg-toast-item) {
+    .lg-select-pop,
+    .lg-root :is(.lg-snap-bar, .lg-sa-panel, .lg-toast-item, .lg-select-pop) {
       animation: none;
     }
     .lg-root :is(.lg-dock-btn:hover, .lg-sa-card:hover) {
@@ -78,6 +83,7 @@
 
   /* Windows 强制高对比度（Forced Colors）完整回退 */
   @media (forced-colors: active) {
+    .lg-select-pop,
     .lg-root :is(
       .lg-surface,
       .lg-topbar,
@@ -85,6 +91,7 @@
       .lg-dock-tip,
       .lg-dock-handle,
       .lg-spot-pop,
+      .lg-select-pop,
       .lg-lp-panel,
       .lg-win,
       .lg-snap-bar,
