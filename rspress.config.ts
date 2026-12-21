@@ -12,6 +12,7 @@ const lgAlias = {
 
 export default defineConfig({
   root: path.resolve(__dirname, 'docs'),
+  base: process.env.DOCS_BASE ?? '/',
   title: 'Liquid Glass UI',
   description: 'macOS Tahoe + Windows 11 Snap 风格 React 液态玻璃组件库与多窗口桌面套件',
   lang: 'zh',
