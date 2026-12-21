@@ -245,7 +245,7 @@ export const Launchpad = memo(function Launchpad({
                         <span className="lg-lp-ico" style={{ background: app.accent }}>
                           {app.icon}
                           {app.badge != null && (
-                            <span className="lg-dock-bdg">{app.badge > 99 ? '99+' : app.badge}</span>
+                            <span className="lg-dock-bdg lg-dock-badge">{app.badge > 99 ? '99+' : app.badge}</span>
                           )}
                         </span>
                         <span className="lg-lp-name">{app.label}</span>

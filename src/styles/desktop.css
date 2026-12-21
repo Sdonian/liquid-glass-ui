@@ -529,7 +529,8 @@
   .lg-dock-btn {
     position: relative;
   }
-  .lg-dock-badge {
+  .lg-dock-badge,
+  .lg-dock-bdg {
     position: absolute;
     top: -6px;
     right: -6px;
