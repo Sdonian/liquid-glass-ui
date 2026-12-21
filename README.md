@@ -2,6 +2,8 @@
 
 一套 **macOS Tahoe + Windows 11 Snap** 风格的独立 React 液态玻璃组件库与多窗口桌面套件（对标 Ant Design 使用体验），零业务耦合、零路由框架绑定、CSS `@layer` 严格隔离，开箱即用。
 
+在线文档与实时预览：https://sdonian.github.io/liquid-glass-ui/
+
 ## 核心特性
 
 - **双入口按需引入**：
