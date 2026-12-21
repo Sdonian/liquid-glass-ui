@@ -1,14 +1,17 @@
 @layer lg-a11y {
-  /* 全量键盘焦点环 */
-  .lg-root :is(
+  /* 全量键盘焦点环（兼容 Portal 挂载到 body 的浮层与常规容器） */
+  :is(.lg-root, [data-lg-theme]) :is(
     .lg-btn,
     .lg-select,
+    .lg-select-opt,
     .lg-switch,
     .lg-seg-btn,
     .lg-tab-btn,
     .lg-dock-btn,
     .lg-dock-pin-btn,
     .lg-lp-tile,
+    .lg-lp-clr,
+    .lg-lp-close,
     .lg-win-dot,
     .lg-win-act,
     .lg-snap-cell,
@@ -17,30 +20,30 @@
     .lg-spot-item,
     .lg-spot-clear,
     .lg-ticker
-  ):focus-visible {
+  ):focus-visible,
+  :is(.lg-select-opt, .lg-lp-tile, .lg-lp-clr, .lg-lp-close, .lg-spot-item, .lg-spot-clear):focus-visible {
     outline: 2px solid var(--lg-accent-solid);
     outline-offset: 2px;
   }
 
   /* 不支持 backdrop-filter 的实底回退 */
   @supports not (backdrop-filter: blur(1px)) {
-    .lg-root {
+    :where(:root, .lg-root, [data-lg-theme]) {
       --lg-chrome: var(--lg-solid);
       --lg-surface: var(--lg-solid);
       --lg-popover: var(--lg-solid);
     }
   }
 
-  /* 系统「降低透明度」完整回退 */
+  /* 系统「降低透明度」完整回退（含所有 Portal 浮层） */
   @media (prefers-reduced-transparency: reduce) {
-    .lg-root {
+    :where(:root, .lg-root, [data-lg-theme]) {
       --lg-chrome: var(--lg-solid);
       --lg-surface: var(--lg-solid);
       --lg-popover: var(--lg-solid);
       --lg-subcard: var(--lg-bg-subtle);
     }
-    .lg-select-pop,
-    .lg-root :is(
+    :is(
       .lg-surface,
       .lg-topbar,
       .lg-dock,
@@ -63,28 +66,28 @@
     ) {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
+    }
+    :is(.lg-select-pop, .lg-spot-pop, .lg-lp-panel, .lg-mc-dialog, .lg-modal) {
       background: var(--lg-solid);
     }
   }
 
   /* 系统「减弱动态效果」完整回退 */
   @media (prefers-reduced-motion: reduce) {
-    .lg-select-pop,
-    .lg-root :is(.lg-snap-bar, .lg-sa-panel, .lg-toast-item, .lg-select-pop) {
+    :is(.lg-snap-bar, .lg-sa-panel, .lg-toast-item, .lg-select-pop) {
       animation: none;
     }
-    .lg-root :is(.lg-dock-btn:hover, .lg-sa-card:hover) {
+    :is(.lg-dock-btn:hover, .lg-sa-card:hover, .lg-btn:active, .lg-select:active, .lg-seg-btn:active, .lg-tab-btn:active) {
       transform: none;
     }
-    .lg-root :is(.lg-win, .lg-dock-shell.is-autohide, .lg-snap-preview, .lg-switch-thumb, .lg-progress-bar) {
+    :is(.lg-win, .lg-dock-shell.is-autohide, .lg-snap-preview, .lg-switch-thumb, .lg-progress-bar) {
       transition-duration: 100ms;
     }
   }
 
   /* Windows 强制高对比度（Forced Colors）完整回退 */
   @media (forced-colors: active) {
-    .lg-select-pop,
-    .lg-root :is(
+    :is(
       .lg-surface,
       .lg-topbar,
       .lg-dock,

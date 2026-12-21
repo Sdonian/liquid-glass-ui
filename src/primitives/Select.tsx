@@ -28,6 +28,7 @@ export interface SelectProps<T extends string | number = string> {
   size?: 'sm' | 'md';
   className?: string;
   menuClassName?: string;
+  style?: CSSProperties;
   id?: string;
   'aria-label'?: string;
   'aria-labelledby'?: string;
@@ -80,6 +81,7 @@ export function Select<T extends string | number = string>({
   size = 'md',
   className,
   menuClassName,
+  style,
   id,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledby,
@@ -252,6 +254,7 @@ export function Select<T extends string | number = string>({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         className={cx('lg-select', `is-${size}`, open && 'is-open', className)}
+        style={style}
         onClick={() => (open ? closeMenu(false) : openMenu())}
         onKeyDown={handleKeyDown}
       >

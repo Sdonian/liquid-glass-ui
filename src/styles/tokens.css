@@ -15,6 +15,7 @@
     /* 品牌与状态色（主色可由 <LiquidGlassProvider accent="..." /> 覆盖） */
     --lg-accent: #075985;
     --lg-accent-solid: #0284c7;
+    --lg-accent-bg: rgba(2, 132, 199, 0.14);
     --lg-accent-border: #0369a1;
     --lg-accent-fg: #ffffff;
     --lg-grad-main: linear-gradient(135deg, #0369a1, #006194);
@@ -84,6 +85,7 @@
 
     --lg-accent: #4cd7f6;
     --lg-accent-solid: #0ea5e9;
+    --lg-accent-bg: rgba(76, 215, 246, 0.18);
     --lg-accent-border: #38bdf8;
     --lg-accent-fg: #06101f;
     --lg-grad-main: linear-gradient(135deg, #0369a1, #0e7490);

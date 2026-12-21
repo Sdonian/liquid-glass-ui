@@ -85,7 +85,7 @@
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
-    transition: background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
   }
   .lg-btn.is-sm { height: 30px; padding: 0 12px; font-size: 12px; }
   .lg-btn.is-md { height: 36px; padding: 0 16px; font-size: 13px; }
@@ -95,6 +95,9 @@
     background: var(--lg-active);
     border-color: var(--lg-line-strong);
     color: var(--lg-accent);
+  }
+  .lg-btn:active:not(:disabled) {
+    transform: scale(0.98);
   }
   .lg-btn.is-primary {
     background: var(--lg-grad-main);
@@ -239,7 +242,10 @@
     padding: 5px 12px;
     border-radius: var(--lg-r-pill);
     cursor: pointer;
-    transition: background 130ms ease, color 130ms ease;
+    transition: background 130ms ease, color 130ms ease, transform 100ms ease;
+  }
+  .lg-seg-btn:active:not(:disabled) {
+    transform: scale(0.98);
   }
   .lg-seg-btn.is-active {
     background: var(--lg-accent-solid);
@@ -269,7 +275,10 @@
     padding: 6px 14px;
     border-radius: var(--lg-r-pill);
     cursor: pointer;
-    transition: background 130ms ease, color 130ms ease;
+    transition: background 130ms ease, color 130ms ease, transform 100ms ease;
+  }
+  .lg-tab-btn:active:not(:disabled) {
+    transform: scale(0.98);
   }
   .lg-tab-btn.is-active {
     background: var(--lg-active);
@@ -302,7 +311,8 @@
       border-color 140ms ease,
       background 140ms ease,
       box-shadow 140ms ease,
-      color 140ms ease;
+      color 140ms ease,
+      transform 100ms ease;
   }
   .lg-select.is-sm {
     min-width: 96px;
@@ -312,6 +322,9 @@
   .lg-select:hover:not(:disabled) {
     background: var(--lg-active);
     border-color: var(--lg-line-strong);
+  }
+  .lg-select:active:not(:disabled) {
+    transform: scale(0.98);
   }
   .lg-select.is-open {
     background: var(--lg-active);

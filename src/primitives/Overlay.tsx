@@ -93,13 +93,21 @@ export function Drawer({
 
 export function Banner({
   tone = 'info',
+  style,
+  className,
   children,
 }: {
   tone?: 'info' | 'ok' | 'warn' | 'danger';
+  style?: import('react').CSSProperties;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className={`lg-banner is-${tone}`} role={tone === 'danger' ? 'alert' : 'status'}>
+    <div
+      className={className ? `lg-banner is-${tone} ${className}` : `lg-banner is-${tone}`}
+      style={style}
+      role={tone === 'danger' ? 'alert' : 'status'}
+    >
       {children}
     </div>
   );
@@ -109,13 +117,15 @@ export function Empty({
   title = '暂无数据',
   description,
   action,
+  className,
 }: {
   title?: ReactNode;
   description?: ReactNode;
   action?: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="lg-empty">
+    <div className={className ? `lg-empty ${className}` : 'lg-empty'}>
       <div className="lg-empty-title">{title}</div>
       {description && <div className="lg-empty-desc">{description}</div>}
       {action && <div>{action}</div>}
