@@ -1,0 +1,105 @@
+@layer lg-a11y {
+  /* 全量键盘焦点环 */
+  .lg-root :is(
+    .lg-btn,
+    .lg-switch,
+    .lg-seg-btn,
+    .lg-tab-btn,
+    .lg-dock-btn,
+    .lg-dock-pin-btn,
+    .lg-lp-tile,
+    .lg-win-dot,
+    .lg-win-act,
+    .lg-snap-cell,
+    .lg-sa-panel.is-waiting,
+    .lg-sa-card,
+    .lg-spot-item,
+    .lg-spot-clear,
+    .lg-ticker
+  ):focus-visible {
+    outline: 2px solid var(--lg-accent-solid);
+    outline-offset: 2px;
+  }
+
+  /* 不支持 backdrop-filter 的实底回退 */
+  @supports not (backdrop-filter: blur(1px)) {
+    .lg-root {
+      --lg-chrome: var(--lg-solid);
+      --lg-surface: var(--lg-solid);
+      --lg-popover: var(--lg-solid);
+    }
+  }
+
+  /* 系统「降低透明度」完整回退 */
+  @media (prefers-reduced-transparency: reduce) {
+    .lg-root {
+      --lg-chrome: var(--lg-solid);
+      --lg-surface: var(--lg-solid);
+      --lg-popover: var(--lg-solid);
+      --lg-subcard: var(--lg-bg-subtle);
+    }
+    .lg-root :is(
+      .lg-surface,
+      .lg-topbar,
+      .lg-dock,
+      .lg-dock-tip,
+      .lg-spot-pop,
+      .lg-scroll-dock,
+      .lg-lp-mask,
+      .lg-lp-panel,
+      .lg-win,
+      .lg-snap-preview,
+      .lg-snap-bar,
+      .lg-sa-panel,
+      .lg-sa-card,
+      .lg-mc-dialog,
+      .lg-mc-dialog::backdrop,
+      .lg-modal,
+      .lg-modal::backdrop,
+      .lg-drawer-mask
+    ) {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  }
+
+  /* 系统「减弱动态效果」完整回退 */
+  @media (prefers-reduced-motion: reduce) {
+    .lg-root :is(.lg-snap-bar, .lg-sa-panel, .lg-toast-item) {
+      animation: none;
+    }
+    .lg-root :is(.lg-dock-btn:hover, .lg-sa-card:hover) {
+      transform: none;
+    }
+    .lg-root :is(.lg-win, .lg-dock-shell.is-autohide, .lg-snap-preview, .lg-switch-thumb, .lg-progress-bar) {
+      transition-duration: 100ms;
+    }
+  }
+
+  /* Windows 强制高对比度（Forced Colors）完整回退 */
+  @media (forced-colors: active) {
+    .lg-root :is(
+      .lg-surface,
+      .lg-topbar,
+      .lg-dock,
+      .lg-dock-tip,
+      .lg-dock-handle,
+      .lg-spot-pop,
+      .lg-lp-panel,
+      .lg-win,
+      .lg-snap-bar,
+      .lg-snap-cell,
+      .lg-sa-panel,
+      .lg-sa-card,
+      .lg-mc-dialog,
+      .lg-modal
+    ) {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: Canvas;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+  }
+}

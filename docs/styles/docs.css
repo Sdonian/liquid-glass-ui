@@ -1,0 +1,74 @@
+@import '../../src/styles/index.css';
+
+/* 为基础组件内联预览提供通透的微极光背景，凸显液态玻璃折射与高光 */
+.rp-preview--internal__card__content {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.16), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(167, 139, 250, 0.14), transparent 48%),
+    var(--rp-c-bg-soft, #f6f8fa);
+  padding: 24px;
+}
+
+/* 防止 Rspress 文档排版样式干扰预览区内的 Liquid Glass 组件 */
+.rp-preview--internal__card__content .lg-root h1,
+.rp-preview--internal__card__content .lg-root h2,
+.rp-preview--internal__card__content .lg-root h3,
+.rp-preview--internal__card__content .lg-root p {
+  margin-top: 0;
+  border: 0;
+}
+
+/* 将 iframe-follow 改为上下布局：上方全宽桌面视口（>= 900px 触发多窗口模式），下方代码 */
+.rp-preview--iframe-follow {
+  flex-direction: column-reverse !important;
+  gap: 16px !important;
+}
+
+.rp-preview--iframe-follow__resizer {
+  display: none !important;
+}
+
+.rp-preview--iframe-follow__device {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
+  height: 680px !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--rp-c-divider-light) !important;
+  box-shadow: 0 18px 48px -16px rgba(15, 23, 42, 0.22) !important;
+}
+
+.rp-preview--iframe-follow__device__iframe {
+  width: 100% !important;
+  height: calc(100% - 40px) !important;
+  min-height: 640px !important;
+  border: 0 !important;
+  display: block !important;
+}
+
+.rp-preview--iframe-follow__code {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* 修复 Rspress v2 .rp-button--big 缺少水平 padding 导致长文案贴边溢出的问题 */
+.rp-button--big,
+.rp-home-hero__action.rp-button {
+  width: auto;
+  min-width: 148px;
+  padding: 0 28px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+@media (width <= 768px) {
+  .rp-button--big,
+  .rp-home-hero__action.rp-button {
+    width: 100%;
+    padding: 0 22px;
+  }
+}

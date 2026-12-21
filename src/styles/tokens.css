@@ -1,0 +1,119 @@
+@layer lg-tokens {
+  :where(.lg-root, [data-lg-theme]),
+  [data-lg-theme="light"] {
+    color-scheme: light;
+    --lg-font-sans: "Inter", "SF Pro Text", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --lg-font-mono: "JetBrains Mono", Consolas, Menlo, monospace;
+
+    /* 语义背景与文字（全部满足 WCAG AA >= 4.5:1） */
+    --lg-bg: #e8f3ff;
+    --lg-bg-subtle: #dcecff;
+    --lg-txt: #0f172a;
+    --lg-sub: #334155;
+    --lg-dim: #475569;
+
+    /* 品牌与状态色（主色可由 <LiquidGlassProvider accent="..." /> 覆盖） */
+    --lg-accent: #075985;
+    --lg-accent-solid: #0284c7;
+    --lg-accent-border: #0369a1;
+    --lg-accent-fg: #ffffff;
+    --lg-grad-main: linear-gradient(135deg, #0369a1, #006194);
+    --lg-ok: #15803d;
+    --lg-warn: #9a3412;
+    --lg-danger: #b91c1c;
+    --lg-info: #0369a1;
+
+    /* 四档液态玻璃材质表面 */
+    --lg-chrome: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.58) 100%);
+    --lg-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.36) 100%);
+    --lg-popover: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 252, 255, 0.88) 100%);
+    --lg-solid: #ffffff;
+    --lg-subcard: rgba(255, 255, 255, 0.52);
+    --lg-active: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(224, 242, 254, 0.80) 100%);
+
+    /* 独立多窗口实底表面（100% 不透明防叠窗串字） */
+    --lg-win-bg: #f3f8fe;
+    --lg-win-bar-bg: linear-gradient(180deg, #fafdff 0%, #edf4fc 100%);
+
+    /* 玻璃高光描边与阴影 */
+    --lg-rim-top: rgba(255, 255, 255, 0.96);
+    --lg-rim-left: rgba(255, 255, 255, 0.88);
+    --lg-rim-edge: rgba(15, 23, 42, 0.12);
+    --lg-line: rgba(15, 23, 42, 0.10);
+    --lg-line-strong: rgba(2, 132, 199, 0.36);
+    --lg-inset: inset 0 1px 2px rgba(255, 255, 255, 0.88);
+    --lg-shadow-sm: 0 8px 24px -8px rgba(15, 23, 42, 0.14);
+    --lg-shadow-md: 0 18px 42px -12px rgba(15, 23, 42, 0.20);
+    --lg-shadow-lg: 0 26px 60px -14px rgba(15, 23, 42, 0.28);
+
+    /* 角标与圆角刻度 */
+    --lg-badge-bg: #334155;
+    --lg-badge-fg: #ffffff;
+    --lg-badge-ring: rgba(255, 255, 255, 0.92);
+    --lg-r-sm: 10px;
+    --lg-r-md: 16px;
+    --lg-r-lg: 20px;
+    --lg-r-xl: 26px;
+    --lg-r-pill: 999px;
+    --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* 统一 z-index 刻度（可通过 --lg-z-base 整体偏移避免与宿主冲突） */
+    --lg-z-base: 0;
+    --lg-z-win-rz: 4;
+    --lg-z-win-base: 20;
+    --lg-z-snap-assist: 88;
+    --lg-z-snap-preview: 89;
+    --lg-z-dock: 95;
+    --lg-z-topbar: 100;
+    --lg-z-scroll-dock: 218;
+    --lg-z-popover: 260;
+    --lg-z-snap-bar: 265;
+    --lg-z-mc: 275;
+    --lg-z-lp: 280;
+    --lg-z-modal: 300;
+    --lg-z-toast: 400;
+  }
+
+  [data-lg-theme="dark"] {
+    color-scheme: dark;
+    --lg-bg: #060913;
+    --lg-bg-subtle: #0b1326;
+    --lg-txt: #e6edf8;
+    --lg-sub: #bfc7d6;
+    --lg-dim: #98a2b3;
+
+    --lg-accent: #4cd7f6;
+    --lg-accent-solid: #0ea5e9;
+    --lg-accent-border: #38bdf8;
+    --lg-accent-fg: #06101f;
+    --lg-grad-main: linear-gradient(135deg, #0369a1, #0e7490);
+    --lg-ok: #4ade80;
+    --lg-warn: #fbbf24;
+    --lg-danger: #fca5a5;
+    --lg-info: #7dd3fc;
+
+    --lg-chrome: rgba(20, 28, 46, 0.72);
+    --lg-surface: rgba(20, 28, 46, 0.50);
+    --lg-popover: rgba(15, 22, 38, 0.92);
+    --lg-solid: #11192e;
+    --lg-subcard: rgba(24, 34, 56, 0.62);
+    --lg-active: linear-gradient(135deg, rgba(76, 215, 246, 0.24) 0%, rgba(147, 204, 255, 0.16) 100%);
+
+    --lg-win-bg: #0d1526;
+    --lg-win-bar-bg: linear-gradient(180deg, #162138 0%, #10192c 100%);
+
+    --lg-rim-top: rgba(255, 255, 255, 0.24);
+    --lg-rim-left: rgba(255, 255, 255, 0.16);
+    --lg-rim-edge: rgba(147, 204, 255, 0.16);
+    --lg-line: rgba(255, 255, 255, 0.14);
+    --lg-line-strong: rgba(147, 204, 255, 0.34);
+    --lg-inset: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+    --lg-shadow-sm: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+    --lg-shadow-md: 0 22px 48px -14px rgba(0, 0, 0, 0.68);
+    --lg-shadow-lg: 0 28px 64px -14px rgba(0, 0, 0, 0.78);
+
+    --lg-badge-bg: #e2e8f0;
+    --lg-badge-fg: #0f172a;
+    --lg-badge-ring: rgba(15, 23, 42, 0.60);
+  }
+}

@@ -1,0 +1,12 @@
+export * from './types';
+export * from './windowManager';
+export { GlassTopBar, type GlassTopBarProps, type GlassTopBarSlotClassNames, type TopBarPosition } from '../patterns/GlassTopBar';
+export { SpotlightSearch, type SpotlightSearchProps, type SpotlightItem } from '../patterns/SpotlightSearch';
+export { LiveTicker, type LiveTickerProps, type LiveTickerItem, type LiveTickerTone } from '../patterns/LiveTicker';
+export { Dock, type DockProps } from './Dock';
+export { WindowFrame, type WindowFrameProps } from './WindowFrame';
+export { SnapLayoutsBar, type SnapLayoutsBarProps } from './SnapLayoutsBar';
+export { SnapAssistOverlay, type SnapAssistOverlayProps } from './SnapAssistOverlay';
+export { MissionControl, type MissionControlProps } from './MissionControl';
+export { Launchpad, type LaunchpadProps, type LaunchpadGroup } from './Launchpad';
+export { DesktopShell, type DesktopShellProps } from './DesktopShell';

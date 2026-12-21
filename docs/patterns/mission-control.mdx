@@ -1,0 +1,22 @@
+# MissionControl 多任务调度中心
+
+`MissionControl` 基于原生 `<dialog>` + `showModal()` 实现，天然位于浏览器 Top Layer，平铺展示全部已开与最小化窗口卡片，支持一键切换焦点、关闭窗口与层叠整理。
+
+## 实时预览
+
+```tsx file="./demos/MissionControlDemo.tsx" preview
+```
+
+## API
+
+### MissionControlProps
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `open` | 是否打开调度中心 | `boolean` | — |
+| `wm` | 当前窗口管理器状态 | `WmState` | — |
+| `apps` | 应用元数据列表 | `GlassAppItem[]` | — |
+| `onFocus` | 点击窗口卡片聚焦回调 | `(id: string) => void` | — |
+| `onCloseWin` | 关闭指定窗口回调 | `(id: string) => void` | — |
+| `onCascade` | 一键层叠整理回调 | `() => void` | — |
+| `onClose` | 关闭调度中心回调 | `() => void` | — |

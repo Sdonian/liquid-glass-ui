@@ -1,0 +1,33 @@
+# Dock 液态玻璃程序坞
+
+`Dock` 现已完全解耦于多窗口状态机，可直接从 `@liquid-glass/ui` 导入独立使用！既能通过 `position="inline"` 嵌入任意页面或卡片，也能通过 `position="fixed"` 搭配 `autoHide` 实现贴底自动隐藏与防闪烁边缘唤起。
+
+核心能力：
+
+- **独立状态驱动**：不依赖 `WmState`，直接传入 `activeId`、`openIds`（实心指示点）与 `minimizedIds`（空心指示点）即可工作；接入 `DesktopShell` 时也可无缝透传 `wm`。
+- **角标与悬停提示**：自动渲染 `app.badge`（超过 99 显示 `99+`），支持切换「悬停玻璃胶囊提示」或「图标下方常显文字」。
+- **内置启动台与贴边开关**：传入 `onOpenLaunchpad` 自动渲染左侧启动台入口，传入 `onToggleAutoHide` 自动渲染右侧固定/贴边切换按钮。
+
+## 实时预览
+
+```tsx file="./demos/DockDemo.tsx" preview
+```
+
+## API
+
+### DockProps
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `apps` | 应用列表 | `GlassAppItem[]` | — |
+| `onSelect` | 点击应用图标回调 | `(id: string) => void` | — |
+| `activeId` | 当前激活应用 ID | `string \| null` | `null` |
+| `openIds` | 独立模式：已打开应用 ID 列表（显示实心点） | `string[]` | — |
+| `minimizedIds` | 独立模式：已最小化应用 ID 列表（显示空心点） | `string[]` | — |
+| `position` | 定位方式：`fixed`（贴底悬浮）/ `inline`（流式嵌入） | `'fixed' \| 'inline'` | `'fixed'` |
+| `showLabels` | 是否在图标下方常显文字标签 | `boolean` | `false` |
+| `autoHide` | 是否开启贴边自动隐藏（仅 `position="fixed"` 生效） | `boolean` | `false` |
+| `onOpenLaunchpad` | 左侧「全部应用」启动台入口回调（不传则隐藏） | `() => void` | — |
+| `onToggleAutoHide` | 右侧「固定/自动隐藏」按钮回调（不传则隐藏） | `() => void` | — |
+| `windowedMode` | 桌面集成模式：是否处于多窗口模式 | `boolean` | `false` |
+| `wm` | 桌面集成模式：可选传入 `WmState` 自动推导打开/最小化状态 | `WmState` | — |

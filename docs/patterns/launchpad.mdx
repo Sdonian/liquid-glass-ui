@@ -1,0 +1,19 @@
+# Launchpad 应用启动台
+
+`Launchpad` 是全屏磨砂玻璃应用矩阵面板，内置实时搜索过滤、`useFocusTrap` 键盘焦点陷阱与 `Esc` / 点击遮罩关闭，既可以配合 `Dock` 左侧按钮呼出，也可以在任意页面通过普通按钮独立触发。
+
+## 实时预览
+
+```tsx file="./demos/LaunchpadDemo.tsx" preview
+```
+
+## API
+
+### LaunchpadProps
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `open` | 是否打开启动台 | `boolean` | — |
+| `apps` | 展示的应用列表 | `GlassAppItem[]` | — |
+| `onSelect` | 点击某应用瓷砖后的回调（内部会自动触发 `onClose`） | `(id: string) => void` | — |
+| `onClose` | 关闭启动台回调 | `() => void` | — |

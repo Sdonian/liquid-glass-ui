@@ -1,0 +1,43 @@
+# SpotlightSearch 顶部聚焦搜索栏
+
+`SpotlightSearch` 是类 macOS Spotlight 的玻璃态全局搜索与命令面板组件，可直接嵌入 `GlassTopBar` 居中插槽或单独放在任意页面顶部。
+
+核心交互能力：
+
+- **全局快捷键唤起**：默认绑定 `Ctrl + K` / `⌘ + K`（可通过 `shortcut` 自定义或传 `false` 关闭）。
+- **分组检索与多关键字匹配**：自动按 `group` 分组展示，同时匹配 `label`、`description`、`group` 与 `keywords`。
+- **完整键盘与无障碍支持**：`↑` / `↓` 移动高亮项、`Enter` 确认选择、`Esc` 关闭并失焦，内置 `role="combobox"` / `role="listbox"` / `role="option"`。
+
+## 实时预览
+
+```tsx file="./demos/SpotlightDemo.tsx" preview
+```
+
+## API
+
+### SpotlightSearchProps
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `items` | 搜索候选项列表 | `SpotlightItem[]` | — |
+| `onSelect` | 选中候选项后的回调 | `(item: SpotlightItem) => void` | — |
+| `placeholder` | 输入框占位提示 | `string` | `'搜索应用、功能或命令...'` |
+| `shortcut` | 全局唤起快捷键字母（搭配 `Ctrl`/`⌘`），传 `false` 禁用 | `string \| false` | `'K'` |
+| `value` | 受控搜索词 | `string` | — |
+| `onChange` | 搜索词变更回调 | `(value: string) => void` | — |
+| `emptyText` | 无匹配结果时的提示文案 | `string` | `'未找到匹配项'` |
+| `maxResults` | 面板最多展示的结果条数 | `number` | `8` |
+
+### SpotlightItem
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | 唯一标识 | `string` | — |
+| `label` | 主标题 | `string` | — |
+| `description` | 副标题说明 | `string` | — |
+| `group` | 分组标题 | `string` | — |
+| `icon` | 左侧图标节点 | `ReactNode` | — |
+| `accent` | 图标底色 | `string` | — |
+| `badge` | 右侧状态角标或数量 | `string \| number` | — |
+| `shortcut` | 右侧快捷键提示 | `string` | — |
+| `keywords` | 额外检索关键字 | `string[]` | — |

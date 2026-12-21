@@ -1,0 +1,24 @@
+# LiveTicker 灵动实时播报条
+
+`LiveTicker` 是常驻顶栏的状态胶囊组件：平时展示系统常驻健康指标，当新事件（编译完成、同步结果、告警通知）到达时自动向上平滑滚动插播，鼠标悬停自动暂停计时，结束后平滑回切到常驻状态。
+
+## 实时预览
+
+```tsx file="./demos/LiveTickerDemo.tsx" preview
+```
+
+## API
+
+### LiveTickerProps
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `resident` | 常驻状态条数据 | `LiveTickerItem` | — |
+| `events` | 非受控事件队列，新增条目自动依次插播并回切 | `LiveTickerItem[]` | — |
+| `displayMs` | 单条插播默认停留时长（ms） | `number` | `5000` |
+| `activeEvent` | 受控模式：当前插播事件（传此项后由外部接管队列） | `LiveTickerItem \| null` | — |
+| `exiting` | 受控模式：正在退场的行与方向 | `{ item: LiveTickerItem; dir: 'up' \| 'down' } \| null` | — |
+| `enterDir` | 受控模式：进场方向 | `'up' \| 'down' \| null` | — |
+| `suffixRef` | 常驻行动态尾段（如秒级运行时间）DOM ref，避免每秒重渲染 | `RefObject<HTMLSpanElement \| null>` | — |
+| `onHoverChange` | 鼠标悬停状态变更回调 | `(hovered: boolean) => void` | — |
+| `onClick` | 点击当前播报条回调 | `(item: LiveTickerItem) => void` | — |

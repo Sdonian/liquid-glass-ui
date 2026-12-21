@@ -1,0 +1,68 @@
+# WindowManager 窗口状态机
+
+`windowManager` 是 `@liquid-glass/ui/desktop` 的纯函数状态机核心，**零模块级可变状态**，天然支持多桌面实例、SSR 预计算与无头单元测试。如果你希望自定义自己的桌面 UI 外壳，可以直接导入这些纯函数来驱动窗口布局。
+
+## 内置 6 种分屏布局（`SNAP_LAYOUTS`）
+
+| 布局 ID | 中文名称 | 槽位数量 | 比例说明 |
+| --- | --- | --- | --- |
+| `split-2` | 左右均分 | 2 | `50% / 50%` |
+| `main-side` | 左主右副 | 2 | `65% / 35%` |
+| `main-stack` | 左主右上下 | 3 | 左 `50%`，右侧上下各 `50%` |
+| `grid-2x2` | 四宫格 | 4 | `2 × 2` 均分 |
+| `cols-3` | 三栏均分 | 3 | `33.3% × 3` |
+| `center-focus` | 居中主栏 | 3 | 宽屏 `20% / 60% / 20%`；当工作区宽度 `< 1100px` 时自动响应降级为 `25% / 50% / 25%`（`fillOrder: [1, 0, 2]` 优先填满居中主栏） |
+
+## 常用常量
+
+| 常量 | 值 | 说明 |
+| --- | --- | --- |
+| `WM_MIN_W` | `280` | 窗口最小宽度（px） |
+| `WM_MIN_H` | `240` | 窗口最小高度（px） |
+| `WM_BASE_Z` | `20` | 窗口基础层级，内部由 `normalizeZ` 自动紧凑重排 |
+| `WM_NARROW_BREAKPOINT` | `720` | 视口宽度小于等于该值时自动降级为单页全屏模式 |
+
+## 核心纯函数 API
+
+```ts
+import {
+  createInitialWmState,
+  openOrFocusWindow,
+  toggleDockWindow,
+  minimizeWindow,
+  closeWindow,
+  snapWindow,
+  updateWindowRect,
+  applyLayoutSlotToWindow,
+  applyLayoutPresetToAll,
+  cascadeAllWindows,
+  getWorkArea,
+  resolveWindowBounds,
+  resolveLayoutSlotRect,
+} from '@liquid-glass/ui/desktop';
+```
+
+### 状态变更函数
+
+| 函数签名 | 说明 |
+| --- | --- |
+| `createInitialWmState(initialId, mode, vw, vh, dockAutoHide?)` | 创建包含初始窗口的 `WmState` |
+| `openOrFocusWindow(state, id, vw, vh, dockAutoHide?)` | 打开新窗口，或将已存在/最小化的窗口恢复并置顶 |
+| `toggleDockWindow(state, id, vw, vh, dockAutoHide?)` | Dock 图标点击行为：若当前已激活则最小化，否则打开或置顶 |
+| `minimizeWindow(state, id)` | 最小化指定窗口，并自动将下一个最高可见窗口设为 `activeId` |
+| `closeWindow(state, id)` | 关闭并移除指定窗口，重排 `z-index` |
+| `snapWindow(state, id, snap, toggle?)` | 切换窗口吸附态（`'none' \| 'left' \| 'right' \| 'maximized'`） |
+| `updateWindowRect(state, id, rect, vw, vh, dockAutoHide?, clearSnap?)` | 拖拽/缩放结束后提交并钳制窗口坐标与尺寸 |
+| `applyLayoutSlotToWindow(state, id, layoutId, slotIndex, vw, vh, dockAutoHide?)` | 将指定窗口放入某个分屏布局的指定槽位 |
+| `applyLayoutPresetToAll(state, layoutId, vw, vh, dockAutoHide?)` | 按当前层级顺序将所有窗口一键填入分屏布局，超出槽位数的窗口自动最小化，返回 `{ state, placed, minimizedOverflow }` |
+| `cascadeAllWindows(state, vw, vh, dockAutoHide?)` | 将所有已开窗口恢复为阶梯式层叠排布 |
+
+### 几何与工作区计算
+
+| 函数签名 | 说明 |
+| --- | --- |
+| `getWorkArea(vw, vh, dockAutoHide?)` | 返回避开顶部栏与底部 Dock（自动隐藏时仅留 14px 边衬）的可用工作区矩形 `{ left, top, width, height }` |
+| `clampRect(rect, vw, vh, dockAutoHide?)` | 确保窗口尺寸不小于最小宽高且标题栏始终保留在可拖回区域内 |
+| `resolveWindowBounds(win, vw, vh, dockAutoHide?)` | 根据窗口的 `snap` 状态解析最终渲染像素坐标 |
+| `resolveLayoutSlotRect(layoutId, slotIndex, vw, vh, dockAutoHide?)` | 计算指定分屏槽位的精确像素矩形（已扣除槽位间隙 `SNAP_GAP = 8px`） |
+| `resolveSnapPreviewRect(target, vw, vh, dockAutoHide?)` | 计算拖拽吸附或悬停网格时的半透明预览框坐标 |

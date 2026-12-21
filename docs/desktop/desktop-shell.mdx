@@ -1,0 +1,50 @@
+---
+outline: false
+---
+
+# DesktopShell 多窗口桌面壳
+
+`@liquid-glass/ui/desktop` 提供开箱即用的类 macOS / Windows 11 融合多窗口桌面工作台，**零路由框架耦合**：你只需要声明 `apps` 列表并提供 `renderApp(id)` 渲染函数即可运行。
+
+核心能力包括：
+
+- **双模式无缝切换**：`windowed`（多窗口桌面）与 `fullscreen`（单页全屏），且宽屏 `< 720px` 时自动降级为全屏单页模式。
+- **Dock 栏与按模式独立记忆自动隐藏**：默认在多窗口模式下自动贴边隐藏、全屏模式下常驻；鼠标悬停底部唤起区防闪烁平滑弹起。
+- **窗口拖拽、8 方向缩放与吸附分屏**：拖到屏幕左右/顶部触发半屏或最大化预览；拖到顶部中央呼出 `SnapLayoutsBar` 6 种分屏网格；放入任意槽位后自动弹出 `SnapAssistOverlay` 引导快速填充剩余槽位。
+- **调度中心（Mission Control）与启动台（Launchpad）**：一键平铺总览全部已开窗口、级联重排、搜索启动应用。
+- **键盘快捷键**：在多窗口模式下支持 `Alt + ←`（左半屏）、`Alt + →`（右半屏）、`Alt + ↑`（最大化）、`Alt + ↓`（最小化）。
+
+## 实时桌面演示（iframe 独立视口）
+
+> 提示：由于 `DesktopShell` 使用全视口 `position: fixed` 布局，本演示运行在 Rspress 独立 `iframe` 沙箱中。你可以直接点击底部 Dock 打开多个应用、拖拽窗口标题栏、体验顶部「一键排版」与「调度中心」，以及底部右侧的「自动隐藏 Dock」开关。
+
+```tsx file="./demos/DesktopFullDemo.tsx" preview="iframe-follow"
+```
+
+## API
+
+### DesktopShellProps
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `apps` | 注册到桌面、Dock 与启动台的应用清单 | `GlassAppItem[]` | — |
+| `renderApp` | 根据应用 `id` 渲染窗口内部内容 | `(id: string) => ReactNode` | — |
+| `defaultAppId` | 初始打开的应用 `id` | `string` | `apps[0]?.id` |
+| `defaultMode` | 初始工作台模式 | `'windowed' \| 'fullscreen'` | `'windowed'` |
+| `defaultDockAutoHide` | 两种模式各自独立的 Dock 自动隐藏初始偏好 | `{ fullscreen: boolean; windowed: boolean }` | `{ fullscreen: false, windowed: true }` |
+| `brand` | 顶部栏左侧品牌区域 | `ReactNode` | `<strong>Liquid Glass</strong>` |
+| `topbarCenter` | 顶部栏居中插槽（可放全局搜索框或状态胶囊） | `ReactNode` | — |
+| `topbarExtra` | 顶部栏右侧扩展操作区 | `ReactNode` | — |
+| `onActiveAppChange` | 当前激活窗口变更回调 | `(id: string \| null) => void` | — |
+
+### GlassAppItem
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | 应用唯一标识 | `string` | — |
+| `label` | 应用显示名称 | `string` | — |
+| `icon` | 应用图标节点 | `ReactNode` | — |
+| `accent` | 应用主题强调色（用于图标底色与高亮） | `string` | — |
+| `group` | 启动台分组名称 | `string` | — |
+| `badge` | Dock 图标右上角角标数量 | `number \| null` | — |
+| `pinned` | 是否常驻显示在 Dock 栏 | `boolean` | `false` |

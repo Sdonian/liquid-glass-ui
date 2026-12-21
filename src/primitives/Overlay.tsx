@@ -1,0 +1,174 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { useFocusTrap } from '../hooks/useFocusTrap';
+import { Button } from './Button';
+import { GlassSurface } from './GlassSurface';
+
+export interface ModalProps {
+  open: boolean;
+  title?: ReactNode;
+  footer?: ReactNode;
+  onClose: () => void;
+  children?: ReactNode;
+}
+
+export function Modal({ open, title, footer, onClose, children }: ModalProps) {
+  const ref = useRef<HTMLDialogElement | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (open && !el.open) el.showModal();
+    else if (!open && el.open) el.close();
+  }, [open]);
+
+  return (
+    <dialog
+      ref={ref}
+      className="lg-modal"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === ref.current) onClose();
+      }}
+    >
+      {title !== undefined && (
+        <div className="lg-modal-head">
+          <h2 className="lg-modal-title">{title}</h2>
+          <Button size="sm" variant="ghost" aria-label="关闭弹窗" onClick={onClose}>
+            ✕
+          </Button>
+        </div>
+      )}
+      <div className="lg-modal-body lg-scroll">{children}</div>
+      {footer !== undefined && <div className="lg-modal-foot">{footer}</div>}
+    </dialog>
+  );
+}
+
+export function Drawer({
+  open,
+  title,
+  onClose,
+  children,
+}: {
+  open: boolean;
+  title?: ReactNode;
+  onClose: () => void;
+  children?: ReactNode;
+}) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  useFocusTrap(open, panelRef);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+  return (
+    <div
+      className="lg-drawer-mask"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div ref={panelRef} className="lg-drawer" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : '抽屉面板'}>
+        <div className="lg-modal-head">
+          <h2 className="lg-modal-title">{title}</h2>
+          <Button size="sm" variant="ghost" aria-label="关闭抽屉" onClick={onClose}>
+            ✕
+          </Button>
+        </div>
+        <div className="lg-modal-body lg-scroll">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export function Banner({
+  tone = 'info',
+  children,
+}: {
+  tone?: 'info' | 'ok' | 'warn' | 'danger';
+  children: ReactNode;
+}) {
+  return (
+    <div className={`lg-banner is-${tone}`} role={tone === 'danger' ? 'alert' : 'status'}>
+      {children}
+    </div>
+  );
+}
+
+export function Empty({
+  title = '暂无数据',
+  description,
+  action,
+}: {
+  title?: ReactNode;
+  description?: ReactNode;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="lg-empty">
+      <div className="lg-empty-title">{title}</div>
+      {description && <div className="lg-empty-desc">{description}</div>}
+      {action && <div>{action}</div>}
+    </div>
+  );
+}
+
+export function StatCard({
+  label,
+  value,
+  hint,
+}: {
+  label: ReactNode;
+  value: ReactNode;
+  hint?: ReactNode;
+}) {
+  return (
+    <GlassSurface level="surface" className="lg-stat">
+      <div className="lg-stat-label">{label}</div>
+      <div className="lg-stat-value">{value}</div>
+      {hint && <div className="lg-stat-hint">{hint}</div>}
+    </GlassSurface>
+  );
+}
+
+export function Progress({ percent }: { percent: number }) {
+  const clamped = Math.max(0, Math.min(100, percent));
+  return (
+    <div className="lg-progress" role="progressbar" aria-valuenow={clamped} aria-valuemin={0} aria-valuemax={100}>
+      <div className="lg-progress-bar" style={{ width: `${clamped}%` }} />
+    </div>
+  );
+}
+
+export function ScrollDock() {
+  return (
+    <div className="lg-scroll-dock" aria-label="快捷滚动">
+      <Button
+        size="sm"
+        variant="ghost"
+        aria-label="回到顶部"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      >
+        ↑
+      </Button>
+      <Button
+        size="sm"
+        variant="ghost"
+        aria-label="滚到底部"
+        onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}
+      >
+        ↓
+      </Button>
+    </div>
+  );
+}

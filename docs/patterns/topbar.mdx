@@ -1,0 +1,21 @@
+# GlassTopBar 悬浮玻璃顶栏
+
+`GlassTopBar` 是独立可用的液态玻璃胶囊顶栏功能组件，提供左 / 中 / 右三段式插槽（推荐在居中插槽直接组合 `SpotlightSearch`），支持 `inline`（流式嵌入）、`sticky`（吸顶悬浮）与 `fixed`（全视口悬浮）三种定位模式，无需依赖多窗口桌面壳即可接入任何后台系统。
+
+## 实时预览
+
+```tsx file="./demos/TopBarDemo.tsx" preview
+```
+
+## API
+
+### GlassTopBarProps
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `left` | 左侧品牌 Logo / 标题区域 | `ReactNode` | — |
+| `center` | 居中功能区域（推荐放置 `SpotlightSearch`） | `ReactNode` | — |
+| `right` | 右侧操作按钮区 | `ReactNode` | — |
+| `position` | 定位方式：`inline`（嵌入容器）/ `sticky`（吸顶）/ `fixed`（全视口悬浮） | `'inline' \| 'sticky' \| 'fixed'` | `'inline'` |
+| `className` | 自定义类名 | `string` | — |
+| `style` | 自定义行内样式 | `CSSProperties` | — |

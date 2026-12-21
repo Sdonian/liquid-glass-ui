@@ -1,0 +1,44 @@
+# GlassSurface & GlassCard
+
+`GlassSurface` 是液态玻璃视觉体系的核心材质容器，提供 4 档透明度与模糊深度（`chrome` / `surface` / `popover` / `solid`），并内置 `GlassDepthContext` 自动嵌套降级：当外层已经是玻璃容器时，内层普通玻璃会自动关闭冗余的 `backdrop-filter`，避免多层叠加导致帧率下降与文字发灰。
+
+`GlassCard` 在 `GlassSurface` 之上封装了标准的标题栏（`title`、`subtitle`、`extra`）与内容区布局。
+
+## 实时预览
+
+```tsx file="./demos/GlassSurfaceDemo.tsx" preview
+```
+
+## 嵌套深度自动降级
+
+`GlassSurface` 内部通过 `GlassDepthContext` 维护当前嵌套深度：
+
+- 当 `depth === 0`（最外层）时，完整渲染 `backdrop-filter` 磨砂与高光描边。
+- 当 `depth > 0` 且 `level !== 'popover'` 时，默认自动添加 `.is-nested` 退化为实色微透明底层，保护滚动与拖拽帧率。
+- 如确需在嵌套容器中保留磨砂效果，可显式传入 `forceBlur={true}`。
+
+## API
+
+### GlassSurface
+
+继承自 `React.HTMLAttributes<HTMLDivElement>`。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `level` | 材质档位：`chrome`（壳层）/ `surface`（内容玻璃）/ `popover`（高实度浮层）/ `solid`（100% 实底） | `'chrome' \| 'surface' \| 'popover' \| 'solid'` | `'surface'` |
+| `forceBlur` | 是否在嵌套深度 `> 0` 时强制保留磨砂效果 | `boolean` | `false` |
+| `className` | 自定义类名 | `string` | — |
+| `children` | 容器内容 | `ReactNode` | — |
+
+### GlassCard
+
+继承自 `Omit<GlassSurfaceProps, 'title'>`。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `title` | 卡片主标题 | `ReactNode` | — |
+| `subtitle` | 卡片副标题说明 | `ReactNode` | — |
+| `extra` | 标题栏右侧操作区 | `ReactNode` | — |
+| `level` | 材质档位，透传至 `GlassSurface` | `'chrome' \| 'surface' \| 'popover' \| 'solid'` | `'surface'` |
+| `bodyClassName` | 卡片主体容器的自定义类名 | `string` | — |
+| `children` | 卡片正文内容 | `ReactNode` | — |

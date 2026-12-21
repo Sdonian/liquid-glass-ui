@@ -1,0 +1,71 @@
+# 浮层与反馈组件
+
+覆盖弹窗、抽屉、全局提示、状态横幅、指标卡、进度条与空状态：`Modal`、`Drawer`、`toast` / `ToastHost`、`Banner`、`StatCard`、`Progress`、`Empty`、`ScrollDock`。
+
+- `Modal` 基于原生 `<dialog>` + `showModal()` 实现，天然处于浏览器 Top Layer，无 `z-index` 遮挡问题，支持 `Escape` 与点击遮罩关闭。
+- `Drawer` 内置 `useFocusTrap` 焦点陷阱与 `Escape` 关闭。
+- `ToastHost` 已内置于 `LiquidGlassProvider` 中，直接在任意组件调用 `toast.success()` / `toast.info()` / `toast.error()` 即可。
+
+## 实时预览
+
+```tsx file="./demos/FeedbackDemo.tsx" preview
+```
+
+## API
+
+### Modal
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `open` | 是否显示弹窗 | `boolean` | — |
+| `title` | 弹窗标题 | `ReactNode` | — |
+| `footer` | 底部操作区 | `ReactNode` | — |
+| `onClose` | 关闭回调（点击遮罩、关闭按钮或按 `Escape` 时触发） | `() => void` | — |
+| `children` | 弹窗正文内容 | `ReactNode` | — |
+
+### Drawer
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `open` | 是否展开右侧抽屉 | `boolean` | — |
+| `title` | 抽屉标题 | `ReactNode` | — |
+| `onClose` | 关闭回调 | `() => void` | — |
+| `children` | 抽屉内容 | `ReactNode` | — |
+
+### toast（命令式 API）
+
+| 方法 | 说明 | 参数 |
+| --- | --- | --- |
+| `toast.show(message, duration?)` | 展示一条普通轻提示 | `message: string`, `duration?: number`（默认 `2600` ms） |
+| `toast.success(message, duration?)` | 展示带 `✓` 前缀的成功提示 | `message: string`, `duration?: number` |
+| `toast.info(message, duration?)` | 展示带 `ℹ` 前缀的信息提示 | `message: string`, `duration?: number` |
+| `toast.error(message, duration?)` | 展示带 `✕` 前缀的错误提示 | `message: string`, `duration?: number` |
+
+### Banner
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `tone` | 语义状态（`danger` 自动设置 `role="alert"`，其余为 `role="status"`） | `'info' \| 'ok' \| 'warn' \| 'danger'` | `'info'` |
+| `children` | 提示内容 | `ReactNode` | — |
+
+### StatCard
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `label` | 指标名称 | `ReactNode` | — |
+| `value` | 核心指标数值 | `ReactNode` | — |
+| `hint` | 趋势或补充说明 | `ReactNode` | — |
+
+### Progress
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `percent` | 进度百分比（自动钳制在 `0` ~ `100`） | `number` | — |
+
+### Empty
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `title` | 空状态主标题 | `ReactNode` | `'暂无数据'` |
+| `description` | 补充描述 | `ReactNode` | — |
+| `action` | 引导操作按钮 | `ReactNode` | — |

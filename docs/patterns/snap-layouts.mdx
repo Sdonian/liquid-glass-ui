@@ -1,0 +1,25 @@
+# SnapLayoutsBar 分屏排版条
+
+`SnapLayoutsBar` 是 Windows 11 风格的 6 种分屏模板可视化选择器，内置「逐格选窗」与「一键排满」双模式，支持 `position="inline"` 独立嵌入工具栏或 `position="fixed"` 悬浮于桌面顶部。
+
+## 实时预览
+
+```tsx file="./demos/SnapLayoutsDemo.tsx" preview
+```
+
+## API
+
+### SnapLayoutsBarProps
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `open` | 是否显示排版条 | `boolean` | — |
+| `dragMode` | 是否处于窗口拖到顶部触发的极简拖拽吸附态 | `boolean` | `false` |
+| `activeId` | 当前焦点窗口 ID（为空时禁用「逐格选窗」） | `string \| null` | `null` |
+| `highlightSlot` | 当前高亮的预览槽位 | `SnapPreviewZone` | `null` |
+| `position` | 定位方式：`fixed`（顶部悬浮）/ `inline`（流式嵌入） | `'fixed' \| 'inline'` | `'fixed'` |
+| `ignoreOutsideSelector` | 点击外部关闭时忽略的选择器 | `string` | — |
+| `onSelectSlot` | 点击某布局的单个槽位回调 | `(layoutId: SnapLayoutId, slotIndex: number) => void` | — |
+| `onApplyAll` | 一键排满模式点击某布局回调 | `(layoutId: SnapLayoutId) => void` | — |
+| `onHoverPreview` | 悬停某槽位时的预览回调 | `(zone: SnapPreviewZone) => void` | — |
+| `onClose` | 按 `Esc` 或点击外部关闭回调 | `() => void` | — |

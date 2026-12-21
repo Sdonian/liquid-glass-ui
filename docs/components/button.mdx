@@ -1,0 +1,38 @@
+# Button & IconButton
+
+玻璃态按钮提供 4 种语义变体与 3 档尺寸，完整内置 `:hover`、`:active`、`:focus-visible` 与去饱和 `:disabled` 状态，并兼容 Windows 高对比度模式（`forced-colors`）及减弱透明度偏好。
+
+## 实时预览
+
+```tsx file="./demos/ButtonDemo.tsx" preview
+```
+
+## 无障碍规范
+
+- `Button` 默认 `type="button"`，避免放在 `<form>` 中误触发表单提交。
+- `IconButton` 强制要求传入 `aria-label`，确保屏幕阅读器能够准确播报纯图标按钮的用途。
+- 键盘 Tab 聚焦时会渲染清晰的双环 `:focus-visible` 轮廓，不依赖鼠标悬停提示。
+
+## API
+
+### Button
+
+支持 `ref` 转发，继承自 `React.ButtonHTMLAttributes<HTMLButtonElement>`。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `variant` | 按钮语义样式 | `'default' \| 'primary' \| 'ghost' \| 'danger'` | `'default'` |
+| `size` | 按钮尺寸 | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `icon` | 按钮前缀图标 | `ReactNode` | — |
+| `type` | 原生按钮类型 | `'button' \| 'submit' \| 'reset'` | `'button'` |
+| `disabled` | 禁用状态（自动应用去饱和玻璃态） | `boolean` | `false` |
+
+### IconButton
+
+基于 `Button` 封装的正方形图标按钮，支持 `ref` 转发，继承自 `Omit<ButtonProps, 'icon'>`。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `aria-label` | 无障碍标签（必填） | `string` | — |
+| `variant` | 按钮语义样式 | `'default' \| 'primary' \| 'ghost' \| 'danger'` | `'default'` |
+| `size` | 按钮尺寸 | `'sm' \| 'md' \| 'lg'` | `'md'` |

@@ -1,0 +1,37 @@
+# 主题、材质与无障碍
+
+## `<LiquidGlassProvider>` 配置
+
+`<LiquidGlassProvider>` 对标 Ant Design 的 `<ConfigProvider>`，统一管理主题、品牌色、SVG 光学折射性能档位与全局 `ToastHost`。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `theme` | `'light' \| 'dark' \| 'system'` | - | 受控主题模式 |
+| `defaultTheme` | `'light' \| 'dark' \| 'system'` | `'light'` | 非受控默认主题 |
+| `onThemeChange` | `(theme) => void` | - | 主题变更回调 |
+| `accent` | `string` | `'#0284c7'` | 品牌主色种子，自动派生渐变与高亮边框 |
+| `refract` | `'auto' \| 'on' \| 'off'` | `'auto'` | SVG 光学折射开关；`auto` 在系统开启减弱动态效果时自动降级为纯 blur |
+| `withToastHost` | `boolean` | `true` | 是否自动挂载全局 Toast 容器 |
+
+## CSS `@layer` 分层隔离
+
+样式入口 `@liquid-glass/ui/styles.css` 声明了严格的 5 层顺序：
+
+```css
+@layer lg-tokens, lg-base, lg-components, lg-wm, lg-a11y;
+```
+
+你在宿主项目中直接覆盖任意 `--lg-*` 令牌即可无缝定制品牌皮肤，无需写 `!important`：
+
+```css
+.lg-root {
+  --lg-accent-solid: #7c3aed;
+  --lg-r-lg: 24px;
+}
+```
+
+## 内置无障碍与样式门禁
+
+- **键盘与焦点**：全部交互控件配备高对比 `:focus-visible` 焦点环；`Modal` 与 `MissionControl` 基于原生 `<dialog>`，`Drawer`、`Launchpad` 与 `SnapAssistOverlay` 内置焦点陷阱（`useFocusTrap`）。
+- **系统偏好自动回退**：自动响应 `prefers-reduced-transparency`、`prefers-reduced-motion`、`forced-colors` 与 `@supports not (backdrop-filter)`。
+- **静态样式守卫**：执行 `pnpm check:style` 自动拦截裸 `z-index`、`<12px` 字号、禁用态 `opacity` 淡出及无障碍白名单遗漏。

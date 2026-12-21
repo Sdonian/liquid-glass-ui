@@ -1,0 +1,68 @@
+# 表单与数据控件
+
+包含日常高频使用的 7 个基础控件：`Tag`、`Badge`、`Input`、`SearchInput`、`Switch`、`Segmented`、`Tabs`，所有组件均遵循 ≥ 12px 可读字号底线与统一聚焦环规范。
+
+## 实时预览
+
+```tsx file="./demos/ControlsDemo.tsx" preview
+```
+
+## API
+
+### Tag
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `tone` | 语义色调 | `'neutral' \| 'accent' \| 'ok' \| 'warn' \| 'danger'` | `'neutral'` |
+| `className` | 自定义类名 | `string` | — |
+| `children` | 标签文本 | `ReactNode` | — |
+
+### Badge
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `count` | 展示的数字；`<= 0` 时自动隐藏 | `number` | — |
+| `max` | 封顶数字，超出显示 `${max}+` | `number` | `99` |
+| `className` | 自定义类名 | `string` | — |
+
+### Input / SearchInput
+
+支持 `ref` 转发，继承自 `Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'>`。`SearchInput` 默认带放大镜前缀图标并将 `type` 设为 `"search"`。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `prefix` | 输入框前置图标或节点 | `ReactNode` | — |
+| `suffix` | 输入框后置图标或操作节点 | `ReactNode` | — |
+| `wrapperClassName` | 外层 `<label>` 容器的自定义类名 | `string` | — |
+
+### Switch
+
+内置 `role="switch"` 与 `aria-checked`。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `checked` | 是否开启 | `boolean` | — |
+| `onChange` | 状态切换回调 | `(checked: boolean) => void` | — |
+| `disabled` | 是否禁用 | `boolean` | `false` |
+| `aria-label` | 无障碍名称 | `string` | — |
+
+### Segmented
+
+泛型分段控制器，内置 `role="group"` 与 `aria-pressed`。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `value` | 当前选中值 | `T extends string` | — |
+| `options` | 选项列表 | `Array<{ value: T; label: ReactNode; disabled?: boolean }>` | — |
+| `onChange` | 切换回调 | `(value: T) => void` | — |
+| `aria-label` | 无障碍分组名称 | `string` | — |
+
+### Tabs
+
+内置 `role="tablist"`、`role="tab"`、`role="tabpanel"`。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `activeKey` | 当前激活面板的 `key` | `string` | — |
+| `items` | 面板配置列表 | `Array<{ key: string; label: ReactNode; content: ReactNode; disabled?: boolean }>` | — |
+| `onChange` | 切换面板回调 | `(key: string) => void` | — |

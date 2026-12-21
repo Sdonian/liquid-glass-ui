@@ -1,0 +1,7 @@
+@layer lg-tokens, lg-base, lg-components, lg-wm, lg-a11y;
+
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './desktop.css';
+@import './a11y.css';
