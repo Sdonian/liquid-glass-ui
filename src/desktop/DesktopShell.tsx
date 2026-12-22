@@ -90,6 +90,112 @@ export function DesktopShell({
 
   const [launchpadOpen, setLaunchpadOpen] = useState(false);
   const [mcOpen, setMcOpen] = useState(false);
+  const mcOpenRef = useRef(mcOpen);
+  mcOpenRef.current = mcOpen;
+  const dockAutoHideRef = useRef(dockAutoHide);
+  dockAutoHideRef.current = dockAutoHide;
+  const [arrangeFx, setArrangeFx] = useState<'tile' | 'cascade' | 'minimize' | 'minimize-one' | 'snap' | null>(null);
+  const [dockForceVisible, setDockForceVisible] = useState(false);
+  const arrangeDelayRef = useRef<number | null>(null);
+  const arrangeStepRef = useRef<number | null>(null);
+  const arrangeClearRef = useRef<number | null>(null);
+  const dockHoldTimerRef = useRef<number | null>(null);
+  const clearMotionTimers = useCallback(() => {
+    if (arrangeDelayRef.current !== null) { window.clearTimeout(arrangeDelayRef.current); arrangeDelayRef.current = null; }
+    if (arrangeStepRef.current !== null) { window.clearTimeout(arrangeStepRef.current); arrangeStepRef.current = null; }
+    if (arrangeClearRef.current !== null) { window.clearTimeout(arrangeClearRef.current); arrangeClearRef.current = null; }
+    if (dockHoldTimerRef.current !== null) { window.clearTimeout(dockHoldTimerRef.current); dockHoldTimerRef.current = null; }
+  }, []);
+  useEffect(() => () => clearMotionTimers(), [clearMotionTimers]);
+  const applyMinimizeTargets = useCallback((ids: string[]) => {
+    const fallbackEl =
+      document.querySelector<HTMLElement>('.lg-dock-shell .lg-dock-item-more')
+      ?? document.querySelector<HTMLElement>('.lg-dock-shell .lg-dock');
+    const fallbackRect = fallbackEl?.getBoundingClientRect() ?? null;
+    for (const id of ids) {
+      const safe = typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
+        ? CSS.escape(id)
+        : id.replace(/"/g, '\\"');
+      const winEl = document.querySelector<HTMLElement>(`[data-win-route="${safe}"]`);
+      if (!winEl) continue;
+      const wr = winEl.getBoundingClientRect();
+      if (wr.width === 0 || wr.height === 0) continue;
+      const iconEl = document.querySelector<HTMLElement>(`.lg-dock-shell [data-dock-key="${safe}"]`);
+      const ir = iconEl?.getBoundingClientRect() ?? fallbackRect;
+      if (!ir || (ir.width === 0 && ir.height === 0)) continue;
+      const dx = Math.round(ir.left + ir.width / 2 - (wr.left + wr.width / 2));
+      const dy = Math.round(ir.top + ir.height / 2 - (wr.top + wr.height / 2));
+      winEl.style.setProperty('--lg-min-tx', `${dx}px`);
+      winEl.style.setProperty('--lg-min-ty', `${dy}px`);
+    }
+  }, []);
+  const runArranged = useCallback((fx: 'tile' | 'cascade' | 'snap', apply: () => void, waitForOverlay = false) => {
+    clearMotionTimers();
+    setDockForceVisible(false);
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setArrangeFx(null);
+      apply();
+      return;
+    }
+    setArrangeFx(fx);
+    const startDelay = waitForOverlay && mcOpenRef.current ? 200 : 16;
+    const clearAfter = fx === 'snap' ? 380 : 820;
+    arrangeDelayRef.current = window.setTimeout(() => {
+      arrangeDelayRef.current = null;
+      apply();
+      arrangeClearRef.current = window.setTimeout(() => {
+        arrangeClearRef.current = null;
+        setArrangeFx(null);
+      }, clearAfter);
+    }, startDelay);
+  }, [clearMotionTimers]);
+  const runMinimize = useCallback((ids: string[], apply: () => void, waitForOverlay = false) => {
+    clearMotionTimers();
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || ids.length === 0) {
+      setArrangeFx(null);
+      setDockForceVisible(false);
+      apply();
+      return;
+    }
+    const overlayWait = waitForOverlay && mcOpenRef.current ? 200 : 0;
+    const isBatch = ids.length > 1;
+    const fx: 'minimize' | 'minimize-one' = isBatch ? 'minimize' : 'minimize-one';
+    const startAfterOverlay = () => {
+      const needRevealDock = dockAutoHideRef.current;
+      if (needRevealDock) setDockForceVisible(true);
+      const dockWait = needRevealDock ? 250 : 16;
+      arrangeStepRef.current = window.setTimeout(() => {
+        arrangeStepRef.current = null;
+        setArrangeFx(fx);
+        applyMinimizeTargets(ids);
+        arrangeDelayRef.current = window.setTimeout(() => {
+          arrangeDelayRef.current = null;
+          apply();
+          const animMs = 380 + (isBatch ? Math.min(ids.length - 1, 8) * 32 : 0);
+          arrangeClearRef.current = window.setTimeout(() => {
+            arrangeClearRef.current = null;
+            setArrangeFx(null);
+          }, animMs + 80);
+          if (needRevealDock) {
+            dockHoldTimerRef.current = window.setTimeout(() => {
+              dockHoldTimerRef.current = null;
+              setDockForceVisible(false);
+            }, animMs + 1000);
+          }
+        }, 16);
+      }, dockWait);
+    };
+    if (overlayWait > 0) {
+      arrangeDelayRef.current = window.setTimeout(() => {
+        arrangeDelayRef.current = null;
+        startAfterOverlay();
+      }, overlayWait);
+    } else {
+      startAfterOverlay();
+    }
+  }, [clearMotionTimers, applyMinimizeTargets]);
   const [layoutBarOpen, setLayoutBarOpen] = useState(false);
   const [dragTopBarOpen, setDragTopBarOpen] = useState(false);
   const [snapPreview, setSnapPreview] = useState<SnapPreviewZone>(null);
@@ -155,13 +261,13 @@ export function DesktopShell({
 
   const handleMinimize = useCallback((id: string) => {
     setSnapAssist(null);
-    setWm((prev) => minimizeWindow(prev, id));
-  }, []);
+    runMinimize([id], () => setWm((prev) => minimizeWindow(prev, id)));
+  }, [runMinimize]);
 
   const handleSnap = useCallback((id: string, snap: SnapState, toggle = true) => {
     setSnapAssist(null);
-    setWm((prev) => snapWindow(prev, id, snap, toggle));
-  }, []);
+    runArranged('snap', () => setWm((prev) => snapWindow(prev, id, snap, toggle)), true);
+  }, [runArranged]);
 
   const handleCommitRect = useCallback(
     (id: string, rect: WindowRect, clearSnap = true) => {
@@ -172,42 +278,49 @@ export function DesktopShell({
 
   const handleSnapSlot = useCallback(
     (id: string, layoutId: SnapLayoutId, slotIndex: number) => {
-      setWm((prev) => applyLayoutSlotToWindow(prev, id, layoutId, slotIndex, vp.w, vp.h, dockAutoHide));
       setLayoutBarOpen(false);
-      const def = SNAP_LAYOUTS.find((l) => l.id === layoutId);
-      if (def && def.slots.length > 1) {
-        const nextSlot = def.slots.findIndex((_, i) => i !== slotIndex);
-        if (nextSlot >= 0) setSnapAssist({ layoutId, filled: { [slotIndex]: id }, activeSlot: nextSlot });
-      }
+      runArranged('snap', () => {
+        setWm((prev) => applyLayoutSlotToWindow(prev, id, layoutId, slotIndex, vp.w, vp.h, dockAutoHide));
+        const def = SNAP_LAYOUTS.find((l) => l.id === layoutId);
+        if (def && def.slots.length > 1) {
+          const nextSlot = def.slots.findIndex((_, i) => i !== slotIndex);
+          if (nextSlot >= 0) setSnapAssist({ layoutId, filled: { [slotIndex]: id }, activeSlot: nextSlot });
+        }
+      });
     },
-    [vp.w, vp.h, dockAutoHide],
+    [runArranged, vp.w, vp.h, dockAutoHide],
   );
 
   const handleSnapAssistPick = useCallback(
     (slotIndex: number, id: string) => {
       if (!snapAssist) return;
-      setWm((prev) => applyLayoutSlotToWindow(prev, id, snapAssist.layoutId, slotIndex, vp.w, vp.h, dockAutoHide));
-      const def = SNAP_LAYOUTS.find((l) => l.id === snapAssist.layoutId);
-      const filled = { ...snapAssist.filled, [slotIndex]: id };
-      const nextEmpty = def ? def.slots.findIndex((_, i) => !filled[i]) : -1;
-      if (nextEmpty >= 0) {
-        setSnapAssist({ layoutId: snapAssist.layoutId, filled, activeSlot: nextEmpty });
-      } else {
-        setSnapAssist(null);
-        toast.success(`已完成「${def?.label ?? '快速排版'}」布局`);
-      }
+      const curAssist = snapAssist;
+      runArranged('snap', () => {
+        setWm((prev) => applyLayoutSlotToWindow(prev, id, curAssist.layoutId, slotIndex, vp.w, vp.h, dockAutoHide));
+        const def = SNAP_LAYOUTS.find((l) => l.id === curAssist.layoutId);
+        const filled = { ...curAssist.filled, [slotIndex]: id };
+        const nextEmpty = def ? def.slots.findIndex((_, i) => !filled[i]) : -1;
+        if (nextEmpty >= 0) {
+          setSnapAssist({ layoutId: curAssist.layoutId, filled, activeSlot: nextEmpty });
+        } else {
+          setSnapAssist(null);
+          toast.success(`已完成「${def?.label ?? '快速排版'}」布局`);
+        }
+      });
     },
-    [snapAssist, vp.w, vp.h, dockAutoHide],
+    [snapAssist, runArranged, vp.w, vp.h, dockAutoHide],
   );
 
   const handleApplyAll = useCallback(
     (layoutId: SnapLayoutId) => {
-      const { state, placed } = applyLayoutPresetToAll(wmRef.current, layoutId, vp.w, vp.h, dockAutoHide);
-      setWm(state);
       setLayoutBarOpen(false);
-      if (placed > 0) toast.success(`已一键排版 ${placed} 个窗口`);
+      runArranged('tile', () => {
+        const { state, placed } = applyLayoutPresetToAll(wmRef.current, layoutId, vp.w, vp.h, dockAutoHide);
+        setWm(state);
+        if (placed > 0) toast.success(`已一键排版 ${placed} 个窗口`);
+      });
     },
-    [vp.w, vp.h, dockAutoHide],
+    [runArranged, vp.w, vp.h, dockAutoHide],
   );
 
   const snapPreviewRect = snapPreview ? resolveSnapPreviewRect(snapPreview, vp.w, vp.h, dockAutoHide) : null;
@@ -247,7 +360,7 @@ export function DesktopShell({
       />
 
       {windowedMode ? (
-        <main className="lg-desktop-stage" aria-label="多窗口桌面">
+        <main className="lg-desktop-stage" data-arrange={arrangeFx ?? undefined} aria-label="多窗口桌面">
           {snapPreviewRect && (
             <div
               className="lg-snap-preview"
@@ -255,7 +368,7 @@ export function DesktopShell({
               aria-hidden="true"
             />
           )}
-          {wm.order.map((id) => {
+          {wm.order.map((id, idx) => {
             const win = wm.windows[id];
             const app = appMap.get(id);
             if (!win || !app) return null;
@@ -268,6 +381,7 @@ export function DesktopShell({
                 vw={vp.w}
                 vh={vp.h}
                 dockAutoHide={dockAutoHide}
+                arrangeIndex={idx}
                 onFocus={handleFocus}
                 onClose={handleCloseWin}
                 onMinimize={handleMinimize}
@@ -314,6 +428,7 @@ export function DesktopShell({
         windowedMode={windowedMode}
         wm={wm}
         autoHide={dockAutoHide}
+        forceVisible={dockForceVisible}
         onSelect={handleDockSelect}
         onOpenLaunchpad={() => setLaunchpadOpen(true)}
         onToggleAutoHide={toggleDockAutoHide}
@@ -325,7 +440,7 @@ export function DesktopShell({
         apps={apps}
         onFocus={handleFocus}
         onCloseWin={handleCloseWin}
-        onCascade={() => setWm((prev) => cascadeAllWindows(prev, vp.w, vp.h, dockAutoHide))}
+        onCascade={() => runArranged('cascade', () => setWm((prev) => cascadeAllWindows(prev, vp.w, vp.h, dockAutoHide)), true)}
         onClose={() => setMcOpen(false)}
       />
 

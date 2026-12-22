@@ -32,6 +32,8 @@ export interface DockProps {
   labelMode?: 'hover' | 'always' | 'responsive';
   /** 是否开启贴边自动隐藏（仅 position="fixed" 生效） */
   autoHide?: boolean;
+  /** 临时强制展开自动隐藏的 Dock（例如最小化窗口飞入 Dock 动效期间） */
+  forceVisible?: boolean;
   /** 启动台是否处于打开状态（用于高亮启动台图标并保持 Dock 展开） */
   launchpadOpen?: boolean;
   /** 不允许关闭的应用 ID 列表（例如单页模式下的首页） */
@@ -64,6 +66,7 @@ export const Dock = memo(function Dock({
   showLabels = false,
   labelMode,
   autoHide = false,
+  forceVisible = false,
   launchpadOpen = false,
   unclosableIds = [],
   unpinnableIds = [],
@@ -301,7 +304,7 @@ export const Dock = memo(function Dock({
     };
   }, [effectiveAutoHide, clearHideTimer, revealDock, scheduleHideDock]);
 
-  const dockVisible = !effectiveAutoHide || dockRevealed || moreOpen || launchpadOpen || !!dragKey;
+  const dockVisible = !effectiveAutoHide || dockRevealed || forceVisible || moreOpen || launchpadOpen || !!dragKey;
 
   const renderDockItem = (id: string, isDynamic: boolean) => {
     const app = appMap.get(id);

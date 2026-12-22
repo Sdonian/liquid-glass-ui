@@ -71,27 +71,35 @@ const CENTER_FOCUS_NARROW: SnapLayoutSlot[] = [
   { x: 0.75, y: 0, w: 0.25, h: 1 },
 ];
 
+const finiteOr = (v: number, fallback: number): number => (Number.isFinite(v) ? v : fallback);
+
 export function getWorkArea(vw: number, vh: number, dockAutoHide = false) {
+  const safeVw = Math.max(0, finiteOr(vw, 1280));
+  const safeVh = Math.max(0, finiteOr(vh, 800));
   const bottom = dockAutoHide ? BOTTOM_INSET_AUTOHIDE : BOTTOM_INSET_PINNED;
   return {
     left: SIDE_INSET,
     top: TOP_INSET,
-    width: Math.max(360, vw - SIDE_INSET * 2),
-    height: Math.max(260, vh - TOP_INSET - bottom),
+    width: Math.max(360, safeVw - SIDE_INSET * 2),
+    height: Math.max(260, safeVh - TOP_INSET - bottom),
   };
 }
 
 export function clampRect(rect: WindowRect, vw: number, vh: number, dockAutoHide = false): WindowRect {
   const area = getWorkArea(vw, vh, dockAutoHide);
-  const w = Math.max(Math.min(WM_MIN_W, area.width), Math.min(Math.round(rect.w), area.width));
-  const h = Math.max(Math.min(WM_MIN_H, area.height), Math.min(Math.round(rect.h), area.height));
+  const rawW = finiteOr(rect?.w, Math.min(960, area.width));
+  const rawH = finiteOr(rect?.h, Math.min(640, area.height));
+  const w = Math.max(Math.min(WM_MIN_W, area.width), Math.min(Math.round(rawW), area.width));
+  const h = Math.max(Math.min(WM_MIN_H, area.height), Math.min(Math.round(rawH), area.height));
   const minX = area.left - Math.max(0, w - 140);
   const maxX = area.left + area.width - Math.min(140, w);
   const minY = area.top;
   const maxY = Math.max(area.top, area.top + area.height - 56);
+  const rawX = finiteOr(rect?.x, area.left);
+  const rawY = finiteOr(rect?.y, area.top);
   return {
-    x: Math.max(minX, Math.min(Math.round(rect.x), maxX)),
-    y: Math.max(minY, Math.min(Math.round(rect.y), maxY)),
+    x: Math.max(minX, Math.min(Math.round(rawX), maxX)),
+    y: Math.max(minY, Math.min(Math.round(rawY), maxY)),
     w,
     h,
   };

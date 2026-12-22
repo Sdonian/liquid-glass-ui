@@ -1,4 +1,4 @@
-import { memo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { memo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { GlassDepthProvider } from '../provider/LiquidGlassProvider';
 import type { GlassAppItem, SnapLayoutId, SnapPreviewZone, SnapState, WindowItem, WindowRect } from './types';
 import { WM_MIN_H, WM_MIN_W, getWorkArea, resolveWindowBounds } from './windowManager';
@@ -48,6 +48,8 @@ export interface WindowFrameProps {
   vw: number;
   vh: number;
   dockAutoHide?: boolean;
+  /** 窗口排布动效的错峰序号（0 起步，供自动平铺/层叠整理/全部最小化交错动画使用） */
+  arrangeIndex?: number;
   onFocus: (id: string) => void;
   onClose: (id: string) => void;
   onMinimize: (id: string) => void;
@@ -67,6 +69,7 @@ export const WindowFrame = memo(function WindowFrame({
   vw,
   vh,
   dockAutoHide = false,
+  arrangeIndex = 0,
   onFocus,
   onClose,
   onMinimize,
@@ -288,7 +291,7 @@ export const WindowFrame = memo(function WindowFrame({
       role="region"
       aria-label={`${app.label} 窗口`}
       className={`lg-win${active ? ' is-active' : ''}${win.minimized ? ' is-minimized' : ''}${isMax ? ' is-maximized' : ''}${win.snap === 'left' || win.snap === 'right' ? ' is-snapped' : ''}${interacting ? ' is-interacting' : ''}`}
-      style={{ left: bounds.x, top: bounds.y, width: bounds.w, height: bounds.h, zIndex: win.z }}
+      style={{ left: bounds.x, top: bounds.y, width: bounds.w, height: bounds.h, zIndex: win.z, '--lg-win-i': Math.min(Math.max(0, arrangeIndex), 8) } as CSSProperties}
       onPointerDownCapture={() => { if (!active) onFocus(win.id); }}
       onFocusCapture={() => { if (!active) onFocus(win.id); }}
     >

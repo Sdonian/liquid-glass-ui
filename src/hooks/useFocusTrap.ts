@@ -36,6 +36,11 @@ export function useFocusTrap(
       if (focusables.length === 0) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
+      if (!root.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
@@ -48,8 +53,8 @@ export function useFocusTrap(
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      if (restore) {
-        prevFocused?.focus?.({ preventScroll: true });
+      if (restore && prevFocused?.isConnected) {
+        prevFocused.focus({ preventScroll: true });
       }
     };
   }, [active, containerRef, restore]);

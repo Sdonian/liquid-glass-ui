@@ -2,7 +2,8 @@ import { memo, useEffect, useMemo, useRef, type MouseEvent as ReactMouseEvent } 
 import type { GlassAppItem, SnapState, WmState } from './types';
 import { getWorkArea, resolveWindowBounds } from './windowManager';
 
-function statusText(minimized: boolean, active: boolean, snap: SnapState): string {
+function statusText(minimized: boolean, active: boolean, snap: SnapState, hibernated: boolean): string {
+  if (hibernated) return '已休眠 · 点击恢复';
   if (minimized) return '已最小化';
   if (snap === 'maximized') return active ? '前台 · 最大化' : '最大化';
   if (snap === 'left') return active ? '前台 · 左半屏' : '左半屏';
@@ -35,6 +36,10 @@ export interface MissionControlProps {
   /** 可选：空状态快捷打开的默认应用 ID 与文案 */
   defaultAppId?: string;
   defaultAppLabel?: string;
+  /** 可选：动态窗口上限与系统负载说明（如「动态上限 8 · 负载正常」） */
+  budgetNote?: string;
+  /** 可选：已自动休眠（卸载视图以省内存）的窗口 ID 集合 */
+  hibernatedIds?: ReadonlySet<string>;
 }
 
 export const MissionControl = memo(function MissionControl({
@@ -55,6 +60,8 @@ export const MissionControl = memo(function MissionControl({
   onOpenLaunchpad,
   defaultAppId,
   defaultAppLabel = '打开总览窗口',
+  budgetNote,
+  hibernatedIds,
 }: MissionControlProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const appMap = useMemo(() => new Map(apps.map((a) => [a.id, a])), [apps]);
@@ -105,7 +112,10 @@ export const MissionControl = memo(function MissionControl({
         <div className="lg-mc-head-left">
           <h2 id="lg-mc-title" className="lg-mc-title">多任务调度中心</h2>
           <span className="lg-mc-sub">
-            已开 {ids.length} 个窗口{minimizedCount > 0 ? ` · ${minimizedCount} 个已最小化` : ''}
+            已开 {ids.length} 个窗口
+            {hibernatedIds && hibernatedIds.size > 0 ? ` · ${hibernatedIds.size} 个已休眠` : ''}
+            {minimizedCount > (hibernatedIds?.size ?? 0) ? ` · ${minimizedCount - (hibernatedIds?.size ?? 0)} 个已最小化` : ''}
+            {budgetNote ? ` · ${budgetNote}` : ''}
           </span>
         </div>
 
@@ -217,7 +227,7 @@ export const MissionControl = memo(function MissionControl({
                             <em className="lg-mc-cnt">{app.badge > 99 ? '99+' : app.badge}</em>
                           )}
                         </span>
-                        <span className="lg-mc-state">{statusText(win.minimized, isActive, win.snap)}</span>
+                        <span className="lg-mc-state">{statusText(win.minimized, isActive, win.snap, !!hibernatedIds?.has(id))}</span>
                       </div>
                     </div>
 

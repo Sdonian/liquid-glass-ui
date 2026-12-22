@@ -9,8 +9,8 @@ export default defineConfig({
     cssCodeSplit: false,
     lib: {
       entry: {
-        index: path.resolve(__dirname, 'src/index.ts'),
-        desktop: path.resolve(__dirname, 'src/desktop.ts'),
+        index: path.resolve(import.meta.dirname, 'src/index.ts'),
+        desktop: path.resolve(import.meta.dirname, 'src/desktop.ts'),
       },
       formats: ['es', 'cjs'],
       fileName: (format, entryName) => (format === 'es' ? `${entryName}.js` : `${entryName}.cjs`),

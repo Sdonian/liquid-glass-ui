@@ -85,7 +85,10 @@
     box-shadow: var(--lg-shadow-md), var(--lg-inset);
     container-type: inline-size;
     container-name: lg-win;
-    transition: box-shadow 160ms var(--lg-ease), border-color 160ms ease, opacity 140ms ease, transform 140ms var(--lg-ease);
+    transition-property: box-shadow, border-color, opacity, transform, display;
+    transition-duration: 180ms;
+    transition-timing-function: var(--lg-ease);
+    transition-behavior: allow-discrete;
   }
   .lg-win.is-active {
     border-color: var(--lg-line-strong);
@@ -94,10 +97,74 @@
   .lg-win.is-minimized {
     display: none;
     opacity: 0;
+    transition-duration: 160ms;
   }
-  .lg-win.is-interacting {
+  @media (prefers-reduced-motion: no-preference) {
+    .lg-win {
+      transform: translateY(0) scale(1);
+    }
+    @starting-style {
+      .lg-win {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+      }
+    }
+    .lg-win.is-minimized {
+      transform: translateY(18px) scale(0.92);
+    }
+    .lg-desktop-stage[data-arrange="tile"] .lg-win {
+      transition-property: left, top, width, height, box-shadow, border-color, opacity, transform, display;
+      transition-duration: 420ms;
+      transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+      transition-delay: calc(var(--lg-win-i, 0) * 26ms);
+      transition-behavior: allow-discrete;
+      will-change: left, top, width, height, transform, opacity;
+    }
+    .lg-desktop-stage[data-arrange="cascade"] .lg-win {
+      transition-property: left, top, width, height, box-shadow, border-color, opacity, transform, display;
+      transition-duration: 460ms;
+      transition-timing-function: cubic-bezier(.2, 1.08, .32, 1);
+      transition-delay: calc(var(--lg-win-i, 0) * 36ms);
+      transition-behavior: allow-discrete;
+      will-change: left, top, width, height, transform, opacity;
+    }
+    .lg-desktop-stage[data-arrange="snap"] .lg-win {
+      transition-property: left, top, width, height, box-shadow, border-color, opacity, transform, display;
+      transition-duration: 300ms;
+      transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+      transition-behavior: allow-discrete;
+      will-change: left, top, width, height, transform, opacity;
+    }
+    @starting-style {
+      .lg-desktop-stage[data-arrange="tile"] .lg-win,
+      .lg-desktop-stage[data-arrange="cascade"] .lg-win {
+        opacity: 0;
+        transform: translateY(34px) scale(0.88);
+      }
+    }
+    .lg-desktop-stage[data-arrange="minimize"] .lg-win.is-minimized,
+    .lg-desktop-stage[data-arrange="minimize-one"] .lg-win.is-minimized {
+      display: none;
+      opacity: 0;
+      transform: translate3d(var(--lg-min-tx, 0px), var(--lg-min-ty, min(30vh, 220px)), 0) scale(0.08);
+      transition-property: transform, opacity, display;
+      transition-duration: 380ms;
+      transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+      transition-behavior: allow-discrete;
+      will-change: transform, opacity;
+    }
+    .lg-desktop-stage[data-arrange="minimize"] .lg-win.is-minimized {
+      transition-delay: calc(var(--lg-win-i, 0) * 32ms);
+    }
+    .lg-desktop-stage[data-arrange="minimize-one"] .lg-win.is-minimized {
+      transition-delay: 0ms;
+    }
+  }
+  .lg-win.is-interacting,
+  .lg-desktop-stage[data-arrange] .lg-win.is-interacting {
     user-select: none;
-    transition: none;
+    transition: none !important;
+    transition-delay: 0ms !important;
   }
 
   .lg-win-bar {
@@ -627,8 +694,8 @@
   }
   .lg-spot-clear {
     flex: none;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     border: 0;
     background: color-mix(in srgb, var(--lg-txt) 10%, transparent);
@@ -766,7 +833,10 @@
   .lg-ticker {
     position: relative;
     height: 32px;
-    max-width: 100%;
+    flex: 0 1 auto;
+    width: fit-content;
+    max-width: min(100%, 34vw);
+    min-width: 0;
     padding: 0 12px;
     border-radius: var(--lg-r-pill);
     border: 1px solid var(--lg-line);
@@ -789,23 +859,28 @@
   .lg-ticker-stage {
     position: relative;
     display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
+    max-width: 100%;
+    min-width: 0;
     height: 22px;
     overflow: hidden;
   }
   .lg-ticker-row {
     grid-area: 1 / 1;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 7px;
+    min-width: 0;
+    max-width: 100%;
     white-space: nowrap;
     font-size: 12px;
     line-height: 1;
   }
   .lg-ticker-row.in-up { animation: lg-ticker-in-up 340ms var(--lg-ease) both; }
-  .lg-ticker-row.out-up { animation: lg-ticker-out-up 340ms var(--lg-ease) both; }
+  .lg-ticker-row.out-up { position: absolute; inset: 0; animation: lg-ticker-out-up 340ms var(--lg-ease) both; }
   .lg-ticker-row.in-down { animation: lg-ticker-in-down 340ms var(--lg-ease) both; }
-  .lg-ticker-row.out-down { animation: lg-ticker-out-down 340ms var(--lg-ease) both; }
+  .lg-ticker-row.out-down { position: absolute; inset: 0; animation: lg-ticker-out-down 340ms var(--lg-ease) both; }
   .lg-ticker-dot {
     width: 7px;
     height: 7px;
@@ -825,9 +900,11 @@
   .lg-ticker-tag.tone-warn { color: var(--lg-warn); }
   .lg-ticker-tag.tone-err { color: var(--lg-danger); }
   .lg-ticker-txt {
+    min-width: 0;
     color: var(--lg-sub);
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
   @keyframes lg-ticker-in-up {
     from { opacity: 0; transform: translateY(100%); }
