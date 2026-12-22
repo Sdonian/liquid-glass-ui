@@ -5,7 +5,7 @@ import {
   LiveTicker,
   toast,
   type LiveTickerItem,
-} from '@liquid-glass/ui';
+} from '@sdonian/liquid-glass-ui';
 
 const RESIDENT: LiveTickerItem = {
   id: 'sys-resident',

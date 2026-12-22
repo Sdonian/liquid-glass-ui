@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * @liquid-glass/ui 独立组件库静态样式门禁：
+ * @sdonian/liquid-glass-ui 独立组件库静态样式门禁：
  *  1. 零裸 z-index 数字（须走 var(--lg-z-*)）
  *  2. 零 < 12px 字号
  *  3. :disabled 禁止 opacity < 0.8 淡出
@@ -74,9 +74,9 @@ for (const sel of requiredOverlays) {
 }
 
 if (violations.length) {
-  console.error(`✗ @liquid-glass/ui 样式门禁失败（${violations.length} 处）：`);
+  console.error(`✗ @sdonian/liquid-glass-ui 样式门禁失败（${violations.length} 处）：`);
   violations.forEach((v) => console.error('  -', v));
   process.exit(1);
 }
 
-console.log(`✓ @liquid-glass/ui 样式门禁通过（已扫描 ${cssFiles.length} 个分层 CSS 文件）`);
+console.log(`✓ @sdonian/liquid-glass-ui 样式门禁通过（已扫描 ${cssFiles.length} 个分层 CSS 文件）`);

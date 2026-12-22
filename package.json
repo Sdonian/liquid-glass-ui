@@ -1,9 +1,27 @@
 {
-  "name": "@liquid-glass/ui",
+  "name": "@sdonian/liquid-glass-ui",
   "version": "0.1.0",
   "description": "Liquid Glass (macOS Tahoe / Windows 11 Snap) React UI Component Library & Multi-Window Desktop OS Suite",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://sdonian.github.io/liquid-glass-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sdonian/liquid-glass-ui.git"
+  },
+  "keywords": [
+    "react",
+    "liquid-glass",
+    "macos",
+    "glassmorphism",
+    "ui",
+    "desktop",
+    "window-manager"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -35,7 +53,8 @@
     "check:style": "node scripts/style-guard.mjs",
     "docs:dev": "rspress dev",
     "docs:build": "rspress build",
-    "docs:preview": "rspress preview"
+    "docs:preview": "rspress preview",
+    "prepublishOnly": "pnpm check:style && pnpm build"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

@@ -106,6 +106,8 @@
     box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--lg-accent-solid) 45%, transparent);
   }
   .lg-btn.is-primary:hover:not(:disabled) {
+    background: var(--lg-grad-main);
+    border-color: transparent;
     filter: brightness(1.06);
     color: #ffffff;
   }

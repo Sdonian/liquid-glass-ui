@@ -1,4 +1,4 @@
-# @liquid-glass/ui
+# @sdonian/liquid-glass-ui
 
 一套 **macOS Tahoe + Windows 11 Snap** 风格的独立 React 液态玻璃组件库与多窗口桌面套件（对标 Ant Design 使用体验），零业务耦合、零路由框架绑定、CSS `@layer` 严格隔离，开箱即用。
 
@@ -7,8 +7,8 @@
 ## 核心特性
 
 - **双入口按需引入**：
-  - `@liquid-glass/ui`：`<LiquidGlassProvider>` + 基础组件（`GlassSurface`、`GlassCard`、`Button`、`IconButton`、`Tag`、`Badge`、`Input`、`SearchInput`、`Switch`、`Segmented`、`Tabs`、`Modal`、`Drawer`、`Banner`、`Empty`、`StatCard`、`Progress`、`ScrollDock`、`toast`）。
-  - `@liquid-glass/ui/desktop`：多窗口桌面 OS 套件（`DesktopShell`、`WindowFrame`、`Dock`、`SnapLayoutsBar`、`SnapAssistOverlay`、`MissionControl`、`Launchpad`、纯函数 `windowManager`）。
+  - `@sdonian/liquid-glass-ui`：`<LiquidGlassProvider>` + 基础组件（`GlassSurface`、`GlassCard`、`Button`、`IconButton`、`Tag`、`Badge`、`Input`、`SearchInput`、`Switch`、`Segmented`、`Tabs`、`Modal`、`Drawer`、`Banner`、`Empty`、`StatCard`、`Progress`、`ScrollDock`、`toast`）。
+  - `@sdonian/liquid-glass-ui/desktop`：多窗口桌面 OS 套件（`DesktopShell`、`WindowFrame`、`Dock`、`SnapLayoutsBar`、`SnapAssistOverlay`、`MissionControl`、`Launchpad`、纯函数 `windowManager`）。
 - **自动嵌套去模糊（`GlassDepthContext`）**：在玻璃容器或实底多窗口内部自动禁用二层 `backdrop-filter`，避免多层合成掉帧。
 - **完整无障碍与样式门禁**：内置 `:focus-visible`、原生 `<dialog>`、焦点陷阱 `useFocusTrap`、`prefers-reduced-transparency` / `prefers-reduced-motion` / `forced-colors` 完整回退，以及 `scripts/style-guard.mjs` 静态检查。
 - **CSS `@layer` 隔离**：声明 `@layer lg-tokens, lg-base, lg-components, lg-wm, lg-a11y;`，不污染宿主全局样式。
@@ -16,9 +16,9 @@
 ## 快速上手
 
 ```tsx
-import '@liquid-glass/ui/styles.css';
-import { LiquidGlassProvider, GlassCard, Button, toast } from '@liquid-glass/ui';
-import { DesktopShell, type GlassAppItem } from '@liquid-glass/ui/desktop';
+import '@sdonian/liquid-glass-ui/styles.css';
+import { LiquidGlassProvider, GlassCard, Button, toast } from '@sdonian/liquid-glass-ui';
+import { DesktopShell, type GlassAppItem } from '@sdonian/liquid-glass-ui/desktop';
 
 const apps: GlassAppItem[] = [
   { id: 'home', label: '概览', icon: '◫', accent: '#0284c7', pinned: true },

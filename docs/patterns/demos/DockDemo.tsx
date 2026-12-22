@@ -7,7 +7,7 @@ import {
   Tag,
   toast,
   type GlassAppItem,
-} from '@liquid-glass/ui';
+} from '@sdonian/liquid-glass-ui';
 
 const APPS: GlassAppItem[] = [
   { id: 'overview', label: '总览', icon: '◫', accent: 'linear-gradient(135deg, #38bdf8, #0284c7)', pinned: true },

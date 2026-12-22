@@ -7,7 +7,7 @@ import {
   Tag,
   toast,
   type SpotlightItem,
-} from '@liquid-glass/ui';
+} from '@sdonian/liquid-glass-ui';
 
 const SEARCH_ITEMS: SpotlightItem[] = [
   { id: 'overview', label: '工作台总览', description: '今日关键指标与待办', group: '页面', icon: '◫', accent: '#0284c7' },

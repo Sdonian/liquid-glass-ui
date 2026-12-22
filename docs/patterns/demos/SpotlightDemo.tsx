@@ -5,7 +5,7 @@ import {
   Tag,
   toast,
   type SpotlightItem,
-} from '@liquid-glass/ui';
+} from '@sdonian/liquid-glass-ui';
 
 const ITEMS: SpotlightItem[] = [
   { id: 'dashboard', label: '数据总览', description: '实时监控与核心指标', group: '应用导航', icon: '◫', accent: '#0284c7', keywords: ['home', 'overview'] },

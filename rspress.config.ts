@@ -4,10 +4,10 @@ import { pluginPreview } from '@rspress/plugin-preview';
 import { pluginPlayground } from '@rspress/plugin-playground';
 
 const lgAlias = {
-  '@liquid-glass/ui/desktop': path.resolve(__dirname, 'src/desktop.ts'),
-  '@liquid-glass/ui/styles.css': path.resolve(__dirname, 'src/styles/index.css'),
-  '@liquid-glass/ui/tokens.css': path.resolve(__dirname, 'src/styles/tokens.css'),
-  '@liquid-glass/ui': path.resolve(__dirname, 'src/index.ts'),
+  '@sdonian/liquid-glass-ui/desktop': path.resolve(__dirname, 'src/desktop.ts'),
+  '@sdonian/liquid-glass-ui/styles.css': path.resolve(__dirname, 'src/styles/index.css'),
+  '@sdonian/liquid-glass-ui/tokens.css': path.resolve(__dirname, 'src/styles/tokens.css'),
+  '@sdonian/liquid-glass-ui': path.resolve(__dirname, 'src/index.ts'),
 };
 
 export default defineConfig({
@@ -38,7 +38,7 @@ export default defineConfig({
     }),
     pluginPlayground({
       include: [
-        ['@liquid-glass/ui', path.resolve(__dirname, 'src/index.ts')],
+        ['@sdonian/liquid-glass-ui', path.resolve(__dirname, 'src/index.ts')],
       ],
     }),
   ],
@@ -114,7 +114,7 @@ export default defineConfig({
     nextPageText: '下一篇',
     searchPlaceholderText: '搜索组件、令牌或桌面能力...',
     footer: {
-      message: 'MIT Licensed · @liquid-glass/ui',
+      message: 'MIT Licensed · @sdonian/liquid-glass-ui',
     },
   },
 });

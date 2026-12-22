@@ -1,23 +1,23 @@
 # 快速上手
 
-`@liquid-glass/ui` 拆分为两个按需入口：
+`@sdonian/liquid-glass-ui` 拆分为两个按需入口：
 
-- **`@liquid-glass/ui`**：`<LiquidGlassProvider>` 与通用基础组件（`GlassSurface`、`GlassCard`、`Button`、`Input`、`Switch`、`Segmented`、`Tabs`、`Modal`、`Drawer`、`Toast` 等）。
-- **`@liquid-glass/ui/desktop`**：多窗口桌面 OS 套件（`DesktopShell`、`WindowFrame`、`Dock`、`SnapLayoutsBar`、`SnapAssistOverlay`、`MissionControl`、`Launchpad` 与纯函数 `windowManager`）。
+- **`@sdonian/liquid-glass-ui`**：`<LiquidGlassProvider>` 与通用基础组件（`GlassSurface`、`GlassCard`、`Button`、`Input`、`Switch`、`Segmented`、`Tabs`、`Modal`、`Drawer`、`Toast` 等）。
+- **`@sdonian/liquid-glass-ui/desktop`**：多窗口桌面 OS 套件（`DesktopShell`、`WindowFrame`、`Dock`、`SnapLayoutsBar`、`SnapAssistOverlay`、`MissionControl`、`Launchpad` 与纯函数 `windowManager`）。
 
 ## 安装
 
 ```bash
-pnpm add @liquid-glass/ui
+pnpm add @sdonian/liquid-glass-ui
 ```
 
-在当前 Monorepo 内，子工程可直接在 `package.json` 中声明 `"@liquid-glass/ui": "workspace:*"`。
+在当前 Monorepo 内，子工程可直接在 `package.json` 中声明 `"@sdonian/liquid-glass-ui": "workspace:*"`。
 
 ## 最小接入示例
 
 ```tsx
-import '@liquid-glass/ui/styles.css';
-import { LiquidGlassProvider, GlassCard, Button, toast } from '@liquid-glass/ui';
+import '@sdonian/liquid-glass-ui/styles.css';
+import { LiquidGlassProvider, GlassCard, Button, toast } from '@sdonian/liquid-glass-ui';
 
 export function App() {
   return (
@@ -34,12 +34,12 @@ export function App() {
 
 ## 开启双模式多窗口桌面
 
-如需完整的单页全屏 ↔ 多窗口桌面体验，引入 `@liquid-glass/ui/desktop`：
+如需完整的单页全屏 ↔ 多窗口桌面体验，引入 `@sdonian/liquid-glass-ui/desktop`：
 
 ```tsx
-import '@liquid-glass/ui/styles.css';
-import { LiquidGlassProvider, GlassCard } from '@liquid-glass/ui';
-import { DesktopShell, type GlassAppItem } from '@liquid-glass/ui/desktop';
+import '@sdonian/liquid-glass-ui/styles.css';
+import { LiquidGlassProvider, GlassCard } from '@sdonian/liquid-glass-ui';
+import { DesktopShell, type GlassAppItem } from '@sdonian/liquid-glass-ui/desktop';
 
 const apps: GlassAppItem[] = [
   { id: 'overview', label: '总览', icon: '◫', accent: '#0284c7', pinned: true },

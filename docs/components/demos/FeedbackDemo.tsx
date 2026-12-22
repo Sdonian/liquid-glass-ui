@@ -9,7 +9,7 @@ import {
   Progress,
   StatCard,
   toast,
-} from '@liquid-glass/ui';
+} from '@sdonian/liquid-glass-ui';
 
 export default function FeedbackDemo() {
   const [modalOpen, setModalOpen] = useState(false);

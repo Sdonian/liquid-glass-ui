@@ -33,7 +33,7 @@ export default function PlaygroundApp() {
         apps={DEMO_APPS}
         defaultAppId="overview"
         defaultMode="windowed"
-        brand={<strong>@liquid-glass/ui Playground</strong>}
+        brand={<strong>@sdonian/liquid-glass-ui Playground</strong>}
         renderApp={(id) => {
           if (id === 'overview') {
             return (
@@ -82,7 +82,7 @@ export default function PlaygroundApp() {
           }
 
           return (
-            <GlassCard title="关于 @liquid-glass/ui">
+            <GlassCard title="关于 @sdonian/liquid-glass-ui">
               <p style={{ margin: 0, color: 'var(--lg-sub)' }}>
                 零路由绑定、零业务耦合、CSS @layer 完全隔离，可直接发布至 npm 或通过 pnpm workspace 被任意 React 18/19 项目消费。
               </p>

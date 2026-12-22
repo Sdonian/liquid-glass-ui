@@ -1,6 +1,6 @@
 # WindowManager 窗口状态机
 
-`windowManager` 是 `@liquid-glass/ui/desktop` 的纯函数状态机核心，**零模块级可变状态**，天然支持多桌面实例、SSR 预计算与无头单元测试。如果你希望自定义自己的桌面 UI 外壳，可以直接导入这些纯函数来驱动窗口布局。
+`windowManager` 是 `@sdonian/liquid-glass-ui/desktop` 的纯函数状态机核心，**零模块级可变状态**，天然支持多桌面实例、SSR 预计算与无头单元测试。如果你希望自定义自己的桌面 UI 外壳，可以直接导入这些纯函数来驱动窗口布局。
 
 ## 内置 6 种分屏布局（`SNAP_LAYOUTS`）
 
@@ -39,7 +39,7 @@ import {
   getWorkArea,
   resolveWindowBounds,
   resolveLayoutSlotRect,
-} from '@liquid-glass/ui/desktop';
+} from '@sdonian/liquid-glass-ui/desktop';
 ```
 
 ### 状态变更函数

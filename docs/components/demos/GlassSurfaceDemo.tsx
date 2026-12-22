@@ -1,4 +1,4 @@
-import { GlassCard, GlassSurface, LiquidGlassProvider, Tag } from '@liquid-glass/ui';
+import { GlassCard, GlassSurface, LiquidGlassProvider, Tag } from '@sdonian/liquid-glass-ui';
 
 export default function GlassSurfaceDemo() {
   return (

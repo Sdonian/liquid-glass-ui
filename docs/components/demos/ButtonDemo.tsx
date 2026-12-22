@@ -1,4 +1,4 @@
-import { Button, IconButton, LiquidGlassProvider, toast } from '@liquid-glass/ui';
+import { Button, IconButton, LiquidGlassProvider, toast } from '@sdonian/liquid-glass-ui';
 
 export default function ButtonDemo() {
   return (

@@ -5,7 +5,7 @@ import {
   Tag,
   toast,
   type SnapPreviewZone,
-} from '@liquid-glass/ui';
+} from '@sdonian/liquid-glass-ui';
 
 export default function SnapLayoutsDemo() {
   const [hoverZone, setHoverZone] = useState<SnapPreviewZone>(null);

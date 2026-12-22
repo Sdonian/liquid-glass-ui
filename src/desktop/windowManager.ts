@@ -1,4 +1,4 @@
-/** @liquid-glass/ui 纯函数多窗口状态机（零模块级可变状态，支持多实例与 SSR） */
+/** @sdonian/liquid-glass-ui 纯函数多窗口状态机（零模块级可变状态，支持多实例与 SSR） */
 import type {
   SnapLayoutDef,
   SnapLayoutId,

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * @liquid-glass/ui 独立包与宿主接线门禁：
+ * @sdonian/liquid-glass-ui 独立包与宿主接线门禁：
  *  1. 校验 package.json 必要字段（sideEffects、双入口 exports、styles.css）
  *  2. 校验 src/styles/index.css 具备 @layer 隔离声明
- *  3. 校验宿主 skins/liquid-glass 核心组件均已消费 @liquid-glass/ui（防止回退到双轨平行实现）
+ *  3. 校验宿主 skins/liquid-glass 核心组件均已消费 @sdonian/liquid-glass-ui（防止回退到双轨平行实现）
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,20 +49,20 @@ for (const file of hostFiles) {
     continue;
   }
   const src = fs.readFileSync(full, 'utf8');
-  if (!src.includes('@liquid-glass/ui')) {
-    errors.push(`宿主组件 ${file} 未引用 @liquid-glass/ui（存在回退双轨实现风险）`);
+  if (!src.includes('@sdonian/liquid-glass-ui')) {
+    errors.push(`宿主组件 ${file} 未引用 @sdonian/liquid-glass-ui（存在回退双轨实现风险）`);
   }
 }
 
 const hostCss = fs.readFileSync(path.join(hostSkinDir, 'liquid-glass.css'), 'utf8');
-if (!hostCss.includes("@liquid-glass/ui/styles.css")) {
-  errors.push('宿主 liquid-glass.css 未 @import "@liquid-glass/ui/styles.css"');
+if (!hostCss.includes("@sdonian/liquid-glass-ui/styles.css")) {
+  errors.push('宿主 liquid-glass.css 未 @import "@sdonian/liquid-glass-ui/styles.css"');
 }
 
 if (errors.length) {
-  console.error(`✗ @liquid-glass/ui 门禁失败（${errors.length} 项）：`);
+  console.error(`✗ @sdonian/liquid-glass-ui 门禁失败（${errors.length} 项）：`);
   for (const e of errors) console.error('  -', e);
   process.exit(1);
 }
 
-console.log(`✓ @liquid-glass/ui 门禁通过（exports / @layer / ${hostFiles.length} 个宿主组件与样式全量单轨接入）`);
+console.log(`✓ @sdonian/liquid-glass-ui 门禁通过（exports / @layer / ${hostFiles.length} 个宿主组件与样式全量单轨接入）`);

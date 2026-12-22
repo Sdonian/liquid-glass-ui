@@ -1065,6 +1065,8 @@
     color: #ffffff;
   }
   .lg-mc-tool.is-accent:hover:not(:disabled) {
+    background: var(--lg-grad-main);
+    border-color: transparent;
     filter: brightness(1.06);
     color: #ffffff;
   }

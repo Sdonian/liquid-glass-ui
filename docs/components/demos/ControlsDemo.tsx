@@ -9,7 +9,7 @@ import {
   Switch,
   Tabs,
   Tag,
-} from '@liquid-glass/ui';
+} from '@sdonian/liquid-glass-ui';
 
 export default function ControlsDemo() {
   const [checked, setChecked] = useState(true);

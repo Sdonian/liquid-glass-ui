@@ -9,8 +9,8 @@ import {
   Tag,
   toast,
   type SpotlightItem,
-} from '@liquid-glass/ui';
-import { DesktopShell, type GlassAppItem } from '@liquid-glass/ui/desktop';
+} from '@sdonian/liquid-glass-ui';
+import { DesktopShell, type GlassAppItem } from '@sdonian/liquid-glass-ui/desktop';
 
 const APPS: GlassAppItem[] = [
   { id: 'dashboard', label: '数据总览', icon: '◫', accent: '#0284c7', pinned: true },

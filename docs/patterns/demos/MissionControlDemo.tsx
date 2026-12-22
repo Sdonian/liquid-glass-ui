@@ -7,7 +7,7 @@ import {
   toast,
   type GlassAppItem,
   type WmState,
-} from '@liquid-glass/ui';
+} from '@sdonian/liquid-glass-ui';
 
 const APPS: GlassAppItem[] = [
   { id: 'overview', label: '数据总览', icon: '◫', accent: '#0284c7' },
