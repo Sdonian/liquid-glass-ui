@@ -4,9 +4,24 @@
     .lg-btn,
     .lg-select,
     .lg-select-opt,
+    .lg-select-clear,
+    .lg-pwd-toggle,
     .lg-switch,
     .lg-seg-btn,
     .lg-tab-btn,
+    .lg-chip-item,
+    .lg-hscroller-arrow,
+    .lg-dropdown-item,
+    .lg-collapse-head,
+    .lg-table-sort,
+    .lg-table-pagesize,
+    .lg-breadcrumb-link,
+    .lg-menu-item,
+    .lg-step-trigger,
+    .lg-slider,
+    .lg-upload-drop,
+    .lg-upload-rm,
+    .lg-notif-close,
     .lg-dock-btn,
     .lg-dock-pin-btn,
     .lg-lp-tile,
@@ -21,7 +36,14 @@
     .lg-spot-clear,
     .lg-ticker
   ):focus-visible,
-  :is(.lg-select-opt, .lg-lp-tile, .lg-lp-clr, .lg-lp-close, .lg-spot-item, .lg-spot-clear):focus-visible {
+  :is(.lg-select-opt, .lg-select-clear, .lg-lp-tile, .lg-lp-clr, .lg-lp-close, .lg-spot-item, .lg-spot-clear):focus-visible {
+    outline: 2px solid var(--lg-accent-solid);
+    outline-offset: 2px;
+  }
+
+  /* 隐藏原生 input 的 Checkbox / Radio 焦点环回显到视觉框上 */
+  :is(.lg-root, [data-lg-theme]) .lg-checkbox-native:focus-visible + .lg-checkbox-box,
+  :is(.lg-root, [data-lg-theme]) .lg-radio-item input:focus-visible + .lg-radio-dot {
     outline: 2px solid var(--lg-accent-solid);
     outline-offset: 2px;
   }
@@ -50,6 +72,10 @@
       .lg-dock-tip,
       .lg-spot-pop,
       .lg-select-pop,
+      .lg-dropdown-menu,
+      .lg-popover-panel,
+      .lg-notif-item,
+      .lg-hscroller-arrow,
       .lg-scroll-dock,
       .lg-lp-mask,
       .lg-lp-panel,
@@ -62,19 +88,21 @@
       .lg-mc-dialog::backdrop,
       .lg-modal,
       .lg-modal::backdrop,
-      .lg-drawer-mask
+      .lg-drawer-mask,
+      .lg-drawer,
+      .lg-table-loading
     ) {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    :is(.lg-select-pop, .lg-spot-pop, .lg-lp-panel, .lg-mc-dialog, .lg-modal) {
+    :is(.lg-select-pop, .lg-dropdown-menu, .lg-popover-panel, .lg-notif-item, .lg-spot-pop, .lg-lp-panel, .lg-mc-dialog, .lg-modal) {
       background: var(--lg-solid);
     }
   }
 
   /* 系统「减弱动态效果」完整回退 */
   @media (prefers-reduced-motion: reduce) {
-    :is(.lg-snap-bar, .lg-sa-panel, .lg-toast-item, .lg-select-pop) {
+    :is(.lg-snap-bar, .lg-sa-panel, .lg-toast-item, .lg-notif-item, .lg-select-pop, .lg-spinner-ring, .lg-skeleton) {
       animation: none;
     }
     :is(.lg-dock-btn:hover, .lg-sa-card:hover, .lg-btn:active, .lg-select:active, .lg-seg-btn:active, .lg-tab-btn:active) {
@@ -95,6 +123,11 @@
       .lg-dock-handle,
       .lg-spot-pop,
       .lg-select-pop,
+      .lg-dropdown-menu,
+      .lg-popover-panel,
+      .lg-notif-item,
+      .lg-tooltip,
+      .lg-hscroller-arrow,
       .lg-lp-panel,
       .lg-win,
       .lg-snap-bar,
@@ -102,7 +135,8 @@
       .lg-sa-panel,
       .lg-sa-card,
       .lg-mc-dialog,
-      .lg-modal
+      .lg-modal,
+      .lg-drawer
     ) {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;

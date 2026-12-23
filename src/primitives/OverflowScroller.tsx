@@ -55,7 +55,10 @@ export function OverflowScroller({
     const el = trackRef.current;
     if (!el) return;
     const step = Math.max(minStepPx, Math.round(el.clientWidth * stepRatio));
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    const reduce =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
   };
 
   return (

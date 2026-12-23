@@ -1,0 +1,79 @@
+# 表单与输入组件
+
+统一液态玻璃表单与输入原语，覆盖数字步进、多行文本、字段校验包装、单多选、滑块、日期与文件上传场景。
+
+## NumberInput 数字输入框
+
+受控数值输入，支持范围限制、小数精度、单位后缀以及上下步进按钮与键盘微调（`ArrowUp` / `ArrowDown`）。失焦时自动执行 `clampAndRound`（仅在值变化时触发 `onChange`）。
+
+```tsx
+import { useState } from 'react';
+import { NumberInput } from '@sdonian/liquid-glass-ui';
+
+const [timeoutMs, setTimeoutMs] = useState<number | null>(500);
+<NumberInput value={timeoutMs} onChange={setTimeoutMs} min={0} max={10000} step={50} suffix="ms" />
+```
+
+## Textarea 多行文本域
+
+支持等宽字体（适用于载荷、代码、日志）与缩放模式控制。
+
+```tsx
+import { Textarea } from '@sdonian/liquid-glass-ui';
+
+<Textarea value={payload} onChange={(e) => setPayload(e.target.value)} rows={5} monospace resize="vertical" />
+```
+
+## FormField 表单字段包装
+
+轻量布局与无障碍包装：自动向子控件注入 `id`、`aria-invalid` 与 `aria-describedby`（校验逻辑保持在业务层）。
+
+```tsx
+import { FormField, Input } from '@sdonian/liquid-glass-ui';
+
+<FormField label="用户名" required error={err} hint="3–20 个字符" layout="vertical">
+  <Input value={name} onChange={(e) => setName(e.target.value)} />
+</FormField>
+```
+
+## RadioGroup / Checkbox / CheckboxGroup
+
+原生语义单选组与多选框（支持 `indeterminate` 半选态），隐藏原生 `<input>` 并通过 `a11y.css` 将 `:focus-visible` 焦点环回显到视觉框上。
+
+```tsx
+import { Checkbox, CheckboxGroup, RadioGroup } from '@sdonian/liquid-glass-ui';
+
+<RadioGroup value={mode} onChange={setMode} options={[{ value: 'fast', label: '快速' }, { value: 'full', label: '全量' }]} />
+<Checkbox checked={agree} indeterminate={false} onChange={setAgree} label="我已阅读说明" />
+<CheckboxGroup values={tags} onChange={setTags} options={[{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }]} />
+```
+
+## Slider 滑块
+
+基于原生 `<input type="range">` 封装，使用 `--lg-slider-pct` 绘制液态玻璃主色进度轨道，可选 `showValue` 与 `formatValue`。
+
+```tsx
+import { Slider } from '@sdonian/liquid-glass-ui';
+
+<Slider value={ratio} min={0} max={100} showValue formatValue={(v) => `${v}%`} onChange={setRatio} />
+```
+
+## DatePicker 日期/时间选择器
+
+封装原生 `date` / `time` / `datetime-local`，支持 `min` / `max`、`clearable` 一键清空（使用内联 SVG 关闭图标）与无障碍属性透传。
+
+```tsx
+import { DatePicker } from '@sdonian/liquid-glass-ui';
+
+<DatePicker value={date} mode="date" clearable onChange={setDate} aria-label="选择日期" />
+```
+
+## Upload 文件上传
+
+支持普通按钮模式与 `dragger` 拖拽区模式（完整支持键盘 `Enter`/`Space` 触发），并内置文件列表与移除操作。
+
+```tsx
+import { Upload } from '@sdonian/liquid-glass-ui';
+
+<Upload dragger accept=".json,.csv" multiple label="拖拽或点击上传" hint="支持 JSON / CSV" files={files} onFilesSelected={handleAdd} onRemove={handleRemove} />
+```

@@ -1,0 +1,57 @@
+# 导航与菜单组件
+
+覆盖面包屑、独立分页器、步骤条、导航菜单与下拉菜单。
+
+## Breadcrumb 面包屑
+
+基于 `<nav>` + `<ol>` 语义结构，末项自动标注 `aria-current="page"`，支持链接、点击按钮与纯文本混合项。
+
+```tsx
+import { Breadcrumb } from '@sdonian/liquid-glass-ui';
+
+<Breadcrumb items={[{ key: 'home', label: '首页', onClick: goHome }, { key: 'detail', label: '详情' }]} />
+```
+
+## Pagination 分页器
+
+独立分页条，与 `DataTable` 复用相同视觉与液态玻璃 `Select` 每页条数选择器。
+
+```tsx
+import { Pagination } from '@sdonian/liquid-glass-ui';
+
+<Pagination current={page} pageSize={pageSize} total={total} pageSizeOptions={[10, 20, 50]} onChange={onPageChange} />
+```
+
+## Steps 步骤条
+
+支持横向/纵向布局、受控 `current` 以及单项 `status`（`wait` / `process` / `finish` / `error`）覆盖；传入 `onChange` 时支持点击切换步骤。
+
+```tsx
+import { Steps } from '@sdonian/liquid-glass-ui';
+
+<Steps current={1} items={[{ key: '1', title: '配置' }, { key: '2', title: '校验' }, { key: '3', title: '完成' }]} />
+```
+
+## Menu 导航菜单
+
+支持 `vertical` / `horizontal` 双模式、`icon`、`badge`、`danger`、`disabled` 与 `divider` 分隔线，选中项自动标注 `aria-current="page"`。
+
+```tsx
+import { Menu } from '@sdonian/liquid-glass-ui';
+
+<Menu selectedKey={active} onSelect={setActive} items={[{ key: 'dash', label: '概览' }, { key: 'set', label: '设置' }]} />
+```
+
+## Dropdown 下拉菜单
+
+高实度液态玻璃浮层（含 `-webkit-backdrop-filter`），支持键盘上下选择、`Enter` 确认、`Escape` 与点击外部关闭。
+
+```tsx
+import { Button, Dropdown } from '@sdonian/liquid-glass-ui';
+
+<Dropdown
+  trigger={<Button>更多操作</Button>}
+  items={[{ key: 'export', label: '导出 CSV' }, { key: 'sep', divider: true }, { key: 'del', label: '删除', danger: true }]}
+  onSelect={handleAction}
+/>
+```

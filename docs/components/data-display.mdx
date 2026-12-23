@@ -1,0 +1,73 @@
+# 数据展示与布局组件
+
+覆盖表格、描述列表、折叠面板、时间轴、头像、骨架屏、结果页以及分割线和间距布局原语。
+
+## DataTable 数据表格
+
+支持受控分页（内置液态玻璃 `Select` 切换每页条数）、多选/全选（含半选态）、本地列排序、`stickyHeader`（外层容器限制 `max-height` 时生效）、横向滚动、加载遮罩与空状态。
+
+```tsx
+import { DataTable } from '@sdonian/liquid-glass-ui';
+
+<DataTable
+  rowKey="id"
+  columns={[
+    { key: 'name', title: '名称', dataIndex: 'name', sorter: true },
+    { key: 'count', title: '数量', dataIndex: 'count', align: 'right', sorter: (a, b) => a.count - b.count },
+  ]}
+  dataSource={rows}
+  loading={loading}
+  pagination={{ current: page, pageSize, total, pageSizeOptions: [10, 20, 50], onChange: onPageChange }}
+/>
+```
+
+> 说明：分页模式下 `rowSelection.onChange` 的 `selectedRows` 仅包含当前页匹配 `selectedRowKeys` 的行对象；若需跨页导出完整行对象，请在业务层缓存。
+
+## Descriptions 描述列表
+
+响应式键值对网格，基于 `<dl>` / `<dt>` / `<dd>` 语义标签构建，支持 `columns`、`compact` 与单项 `span`。
+
+```tsx
+import { Descriptions } from '@sdonian/liquid-glass-ui';
+
+<Descriptions columns={2} items={[{ label: '状态', value: '运行中' }, { label: '版本', value: '0.1.0' }]} />
+```
+
+## Collapse 折叠面板
+
+支持受控 `activeKey` 与非受控 `defaultActiveKey`，展开箭头使用统一内联 SVG 图标并带平滑旋转过渡。
+
+```tsx
+import { Collapse } from '@sdonian/liquid-glass-ui';
+
+<Collapse defaultActiveKey={['1']} items={[{ key: '1', label: '诊断详情', extra: '3 项', children: <div>内容</div> }]} />
+```
+
+## Timeline 时间轴
+
+有序列表 `<ol>` 渲染的阶段/事件时间轴，支持 `neutral` / `info` / `success` / `warning` / `danger` 五种语义色调。
+
+```tsx
+import { Timeline } from '@sdonian/liquid-glass-ui';
+
+<Timeline items={[{ key: '1', title: '已启动', timestamp: '10:00', tone: 'success' }]} />
+```
+
+## Avatar / Skeleton / Result
+
+- `Avatar`：玻璃圆章头像，支持 `text`（自动取前两字符大写）、`icon` 与 `sm` / `md` / `lg`。
+- `Skeleton`：支持 `text`（可配置 `lines` 多行）、`rect`、`circle`，自动适配 `prefers-reduced-motion`。
+- `Result`：状态结果页（`success` / `info` / `warning` / `error` / `403` / `404` / `500`），图标带液态玻璃高光描边与内阴影。
+
+```tsx
+import { Avatar, Result, Skeleton } from '@sdonian/liquid-glass-ui';
+
+<Avatar text="admin" size="md" />
+<Skeleton variant="text" lines={3} />
+<Result status="success" title="操作完成" subTitle="配置已生效" />
+```
+
+## Divider / Space
+
+- `Divider`：支持 `horizontal` / `vertical` 以及居中文本标签 `label`。
+- `Space`：轻量弹性间距容器，支持 `direction`、`size`（`'xs' | 'sm' | 'md' | 'lg' | number`）、`wrap`、`align` 与 `justify`。

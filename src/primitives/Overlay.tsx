@@ -1,7 +1,8 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { Button } from './Button';
 import { GlassSurface } from './GlassSurface';
+import { IconClose } from './icons';
 
 export interface ModalProps {
   open: boolean;
@@ -37,7 +38,7 @@ export function Modal({ open, title, footer, onClose, children }: ModalProps) {
         <div className="lg-modal-head">
           <h2 className="lg-modal-title">{title}</h2>
           <Button size="sm" variant="ghost" aria-label="关闭弹窗" onClick={onClose}>
-            ✕
+            <IconClose size={14} />
           </Button>
         </div>
       )}
@@ -82,7 +83,7 @@ export function Drawer({
         <div className="lg-modal-head">
           <h2 className="lg-modal-title">{title}</h2>
           <Button size="sm" variant="ghost" aria-label="关闭抽屉" onClick={onClose}>
-            ✕
+            <IconClose size={14} />
           </Button>
         </div>
         <div className="lg-modal-body lg-scroll">{children}</div>
@@ -98,7 +99,7 @@ export function Banner({
   children,
 }: {
   tone?: 'info' | 'ok' | 'warn' | 'danger';
-  style?: import('react').CSSProperties;
+  style?: CSSProperties;
   className?: string;
   children: ReactNode;
 }) {
@@ -161,13 +162,19 @@ export function Progress({ percent }: { percent: number }) {
 }
 
 export function ScrollDock() {
+  const scrollToPos = (top: number) => {
+    if (typeof window === 'undefined') return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
   return (
     <div className="lg-scroll-dock" aria-label="快捷滚动">
       <Button
         size="sm"
         variant="ghost"
         aria-label="回到顶部"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={() => scrollToPos(0)}
       >
         ↑
       </Button>
@@ -175,7 +182,7 @@ export function ScrollDock() {
         size="sm"
         variant="ghost"
         aria-label="滚到底部"
-        onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}
+        onClick={() => scrollToPos(document.documentElement.scrollHeight)}
       >
         ↓
       </Button>

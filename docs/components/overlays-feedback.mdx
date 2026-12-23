@@ -1,0 +1,56 @@
+# 浮层与反馈组件
+
+覆盖文字提示、气泡卡片、气泡确认框、加载指示器与命令式系统通知。
+
+## Tooltip / Popover
+
+- `Tooltip`：hover + focus 可达，自动通过 `aria-describedby` 关联提示气泡，支持四向定位。
+- `Popover`：支持 `click` / `hover` 触发、富文本内容、`Escape` 与点击外部关闭，采用 `--lg-popover` 毛玻璃浮层。
+
+```tsx
+import { Button, Popover, Tooltip } from '@sdonian/liquid-glass-ui';
+
+<Tooltip content="刷新当前数据" placement="top">
+  <Button>刷新</Button>
+</Tooltip>
+
+<Popover title="指标说明" content="统计近 24 小时 P95 延迟" placement="bottom">
+  <Button variant="ghost">口径</Button>
+</Popover>
+```
+
+## Popconfirm 气泡确认框
+
+就地轻确认浮层，适合表格行内删除或低打断的二次确认操作。
+
+```tsx
+import { Button, Popconfirm } from '@sdonian/liquid-glass-ui';
+
+<Popconfirm title="确认删除这条记录？" danger onConfirm={handleDelete}>
+  <Button variant="danger" size="sm">删除</Button>
+</Popconfirm>
+```
+
+## Spinner 加载指示器
+
+支持行内指示器与包裹子元素的容器遮罩两种形态，自动适配 `prefers-reduced-motion`。
+
+```tsx
+import { Spinner } from '@sdonian/liquid-glass-ui';
+
+<Spinner size="sm" tip="加载中..." />
+<Spinner spinning={loading} tip="刷新数据">
+  <YourContent />
+</Spinner>
+```
+
+## Notification 系统通知
+
+命令式 API，由 `LiquidGlassProvider` 默认自动挂载 `<NotificationHost />`（支持 SSR 守卫与先触发后挂载记录同步）。
+
+```tsx
+import { notification } from '@sdonian/liquid-glass-ui';
+
+notification.success({ title: '发布成功', description: '新版本已部署完成。' });
+notification.error({ title: '请求失败', description: '请稍后重试。', duration: 0 });
+```

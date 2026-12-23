@@ -218,9 +218,13 @@ export const Dock = memo(function Dock({
     const left = cr.left - dr.left + dock.scrollLeft;
     const right = left + cr.width;
     const pad = 10;
-    if (left - pad < dock.scrollLeft) dock.scrollTo({ left: Math.max(0, left - pad), behavior: 'smooth' });
+    const reduce =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = reduce ? 'auto' : 'smooth';
+    if (left - pad < dock.scrollLeft) dock.scrollTo({ left: Math.max(0, left - pad), behavior });
     else if (right + pad > dock.scrollLeft + dock.clientWidth) {
-      dock.scrollTo({ left: right + pad - dock.clientWidth, behavior: 'smooth' });
+      dock.scrollTo({ left: right + pad - dock.clientWidth, behavior });
     }
   }, [compact, currentKey, fitKey]);
 

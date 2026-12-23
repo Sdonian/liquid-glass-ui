@@ -3,6 +3,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -10,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { IconClose } from './icons';
 
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -17,12 +19,26 @@ export interface SelectOption<T extends string | number = string> {
   value: T;
   label: ReactNode;
   disabled?: boolean;
+  /** 可选：用于 searchable 本地搜索的纯文本关键字（默认读取 label 字符串或 value） */
+  searchText?: string;
 }
 
 export interface SelectProps<T extends string | number = string> {
   value: T;
   options: SelectOption<T>[];
   onChange: (value: T) => void;
+  /** 多选模式：开启后使用 values / onValuesChange（与单选 value/onChange 向后兼容） */
+  multiple?: boolean;
+  values?: T[];
+  onValuesChange?: (values: T[]) => void;
+  /** 开启本地搜索过滤 */
+  searchable?: boolean;
+  searchPlaceholder?: string;
+  /** 显示一键清空按钮 */
+  clearable?: boolean;
+  onClear?: () => void;
+  /** 加载态 */
+  loading?: boolean;
   placeholder?: string;
   disabled?: boolean;
   size?: 'sm' | 'md';
@@ -68,14 +84,29 @@ function findNextEnabled<T extends string | number>(
   return -1;
 }
 
+function getSearchText<T extends string | number>(opt: SelectOption<T>): string {
+  if (opt.searchText) return opt.searchText;
+  if (typeof opt.label === 'string' || typeof opt.label === 'number') return String(opt.label);
+  return String(opt.value);
+}
+
 /**
  * 液态玻璃下拉选择器：替代原生 `<select>` 的系统白底直角弹层，
  * 提供毛玻璃胶囊触发器 + Portal 磨砂圆角选项浮层 + 完整键盘与无障碍支持。
+ * 增强支持：multiple 多选标签、searchable 本地过滤、clearable 一键清空、loading 加载态。
  */
 export function Select<T extends string | number = string>({
   value,
   options,
   onChange,
+  multiple = false,
+  values = [],
+  onValuesChange,
+  searchable = false,
+  searchPlaceholder = '搜索选项...',
+  clearable = false,
+  onClear,
+  loading = false,
   placeholder = '请选择',
   disabled = false,
   size = 'md',
@@ -88,15 +119,25 @@ export function Select<T extends string | number = string>({
 }: SelectProps<T>) {
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(-1);
+  const [query, setQuery] = useState('');
   const [pos, setPos] = useState<MenuPosition | null>(null);
   const [portalTheme, setPortalTheme] = useState<'light' | 'dark' | undefined>(undefined);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const listboxId = useId();
 
-  const selectedIdx = options.findIndex((o) => o.value === value);
-  const selectedOption = selectedIdx >= 0 ? options[selectedIdx] : undefined;
+  const filteredOptions = useMemo(() => {
+    if (!searchable || !query.trim()) return options;
+    const q = query.trim().toLowerCase();
+    return options.filter((opt) => getSearchText(opt).toLowerCase().includes(q));
+  }, [options, searchable, query]);
+
+  const selectedIdx = filteredOptions.findIndex((o) => o.value === value);
+  const selectedOption = options.find((o) => o.value === value);
+  const selectedValues = multiple ? values : [];
+  const hasValue = multiple ? selectedValues.length > 0 : selectedOption !== undefined && String(value) !== '';
 
   const updatePosition = useCallback(() => {
     const el = triggerRef.current;
@@ -104,37 +145,39 @@ export function Select<T extends string | number = string>({
     const rect = el.getBoundingClientRect();
     const gap = 6;
     const margin = 8;
-    const minWidth = Math.max(Math.round(rect.width), 124);
-    const estHeight = Math.min(options.length * 36 + 12, 260);
+    const minWidth = Math.max(Math.round(rect.width), 140);
+    const estHeight = Math.min(filteredOptions.length * 36 + (searchable ? 52 : 12), 280);
     const spaceBelow = window.innerHeight - rect.bottom - margin;
     const spaceAbove = rect.top - margin;
     const openUp = spaceBelow < estHeight && spaceAbove > spaceBelow;
-    const maxHeight = Math.max(120, Math.min(280, (openUp ? spaceAbove : spaceBelow) - gap));
+    const maxHeight = Math.max(120, Math.min(300, (openUp ? spaceAbove : spaceBelow) - gap));
     const maxLeft = Math.max(margin, window.innerWidth - minWidth - margin);
     const left = Math.max(margin, Math.min(rect.left, maxLeft));
     const top = openUp ? rect.top - gap : rect.bottom + gap;
     setPos({ top, left, minWidth, maxHeight, openUp });
-  }, [options.length]);
+  }, [filteredOptions.length, searchable]);
 
   const openMenu = useCallback(
     (initialIdx?: number) => {
       if (disabled) return;
       setPortalTheme(resolvePortalTheme(triggerRef.current));
+      setQuery('');
       updatePosition();
       const targetIdx =
         initialIdx !== undefined
           ? initialIdx
-          : selectedIdx >= 0 && !options[selectedIdx]?.disabled
+          : !multiple && selectedIdx >= 0 && !filteredOptions[selectedIdx]?.disabled
             ? selectedIdx
-            : findNextEnabled(options, 0, 1);
+            : findNextEnabled(filteredOptions, 0, 1);
       setActiveIdx(targetIdx);
       setOpen(true);
     },
-    [disabled, options, selectedIdx, updatePosition],
+    [disabled, filteredOptions, multiple, selectedIdx, updatePosition],
   );
 
   const closeMenu = useCallback((returnFocus = false) => {
     setOpen(false);
+    setQuery('');
     if (returnFocus) {
       triggerRef.current?.focus();
     }
@@ -142,18 +185,32 @@ export function Select<T extends string | number = string>({
 
   const commitIdx = useCallback(
     (idx: number) => {
-      const opt = options[idx];
+      const opt = filteredOptions[idx];
       if (!opt || opt.disabled) return;
+      if (multiple) {
+        const exists = selectedValues.includes(opt.value);
+        const next = exists
+          ? selectedValues.filter((v) => v !== opt.value)
+          : [...selectedValues, opt.value];
+        onValuesChange?.(next);
+        return;
+      }
       onChange(opt.value);
       closeMenu(true);
     },
-    [closeMenu, onChange, options],
+    [closeMenu, filteredOptions, multiple, onChange, onValuesChange, selectedValues],
   );
 
   useLayoutEffect(() => {
     if (!open) return;
     updatePosition();
   }, [open, updatePosition]);
+
+  useEffect(() => {
+    if (open && searchable) {
+      requestAnimationFrame(() => searchRef.current?.focus());
+    }
+  }, [open, searchable]);
 
   useEffect(() => {
     if (!open) return;
@@ -188,7 +245,7 @@ export function Select<T extends string | number = string>({
         openMenu();
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        openMenu(findNextEnabled(options, options.length - 1, -1));
+        openMenu(findNextEnabled(filteredOptions, filteredOptions.length - 1, -1));
       }
       return;
     }
@@ -196,19 +253,19 @@ export function Select<T extends string | number = string>({
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        setActiveIdx((cur) => findNextEnabled(options, cur < 0 ? 0 : cur + 1, 1));
+        setActiveIdx((cur) => findNextEnabled(filteredOptions, cur < 0 ? 0 : cur + 1, 1));
         break;
       case 'ArrowUp':
         e.preventDefault();
-        setActiveIdx((cur) => findNextEnabled(options, cur < 0 ? options.length - 1 : cur - 1, -1));
+        setActiveIdx((cur) => findNextEnabled(filteredOptions, cur < 0 ? filteredOptions.length - 1 : cur - 1, -1));
         break;
       case 'Home':
         e.preventDefault();
-        setActiveIdx(findNextEnabled(options, 0, 1));
+        setActiveIdx(findNextEnabled(filteredOptions, 0, 1));
         break;
       case 'End':
         e.preventDefault();
-        setActiveIdx(findNextEnabled(options, options.length - 1, -1));
+        setActiveIdx(findNextEnabled(filteredOptions, filteredOptions.length - 1, -1));
         break;
       case 'Enter':
       case ' ':
@@ -239,6 +296,22 @@ export function Select<T extends string | number = string>({
       }
     : undefined;
 
+  const handleClearClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (multiple) onValuesChange?.([]);
+    else onChange('' as T);
+    onClear?.();
+  };
+
+  const triggerLabel = multiple
+    ? selectedValues.length > 0
+      ? selectedValues
+          .map((v) => options.find((o) => o.value === v)?.label ?? String(v))
+      : null
+    : selectedOption
+      ? selectedOption.label
+      : null;
+
   return (
     <>
       <button
@@ -258,9 +331,41 @@ export function Select<T extends string | number = string>({
         onClick={() => (open ? closeMenu(false) : openMenu())}
         onKeyDown={handleKeyDown}
       >
-        <span className={cx('lg-select-val', !selectedOption && 'is-placeholder')}>
-          {selectedOption ? selectedOption.label : placeholder}
+        <span className={cx('lg-select-val', !hasValue && 'is-placeholder', multiple && 'is-multi')}>
+          {multiple && Array.isArray(triggerLabel) ? (
+            triggerLabel.map((lbl, idx) => (
+              <span key={String(selectedValues[idx])} className="lg-select-chip">
+                {lbl}
+              </span>
+            ))
+          ) : (
+            triggerLabel ?? placeholder
+          )}
         </span>
+
+        {loading && <span className="lg-spinner-ring is-sm" aria-label="加载中" />}
+
+        {clearable && hasValue && !disabled && !loading && (
+          <span
+            role="button"
+            tabIndex={0}
+            className="lg-select-clear"
+            aria-label="清空选择"
+            onClick={handleClearClick}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                if (multiple) onValuesChange?.([]);
+                else onChange('' as T);
+                onClear?.();
+              }
+            }}
+          >
+            <IconClose size={12} />
+          </span>
+        )}
+
         <svg
           className="lg-select-chevron"
           width="14"
@@ -287,60 +392,95 @@ export function Select<T extends string | number = string>({
             ref={menuRef}
             id={listboxId}
             role="listbox"
+            aria-multiselectable={multiple || undefined}
             aria-label={ariaLabel}
             data-lg-theme={portalTheme}
             className={cx('lg-select-pop', pos.openUp && 'is-up', menuClassName)}
             style={menuStyle}
           >
-            {options.map((opt, idx) => {
-              const isSelected = opt.value === value;
-              const isActive = idx === activeIdx;
-              return (
-                <button
-                  key={String(opt.value)}
-                  id={`${listboxId}-opt-${idx}`}
-                  type="button"
-                  role="option"
-                  data-lg-opt-idx={idx}
-                  aria-selected={isSelected}
-                  aria-disabled={opt.disabled || undefined}
-                  disabled={opt.disabled}
-                  className={cx(
-                    'lg-select-opt',
-                    isSelected && 'is-selected',
-                    isActive && 'is-active',
-                    opt.disabled && 'is-disabled',
-                  )}
-                  onMouseEnter={() => {
-                    if (!opt.disabled) setActiveIdx(idx);
+            {searchable && (
+              <div className="lg-select-search-wrap">
+                <input
+                  ref={searchRef}
+                  type="search"
+                  className="lg-select-search"
+                  value={query}
+                  placeholder={searchPlaceholder}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setActiveIdx(0);
                   }}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      e.preventDefault();
+                      closeMenu(true);
+                    } else if (e.key === 'ArrowDown') {
+                      e.preventDefault();
+                      setActiveIdx((cur) => findNextEnabled(filteredOptions, cur < 0 ? 0 : cur + 1, 1));
+                    } else if (e.key === 'ArrowUp') {
+                      e.preventDefault();
+                      setActiveIdx((cur) => findNextEnabled(filteredOptions, cur < 0 ? filteredOptions.length - 1 : cur - 1, -1));
+                    } else if (e.key === 'Enter' && activeIdx >= 0) {
+                      e.preventDefault();
+                      commitIdx(activeIdx);
+                    }
                   }}
-                  onClick={() => commitIdx(idx)}
-                >
-                  <span className="lg-select-opt-label">{opt.label}</span>
-                  {isSelected && (
-                    <svg
-                      className="lg-select-check"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M3.5 8.5l3 3 6-6.5"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  )}
-                </button>
-              );
-            })}
+                />
+              </div>
+            )}
+            {filteredOptions.length === 0 ? (
+              <div className="lg-select-empty">{loading ? '加载中...' : '无匹配项'}</div>
+            ) : (
+              filteredOptions.map((opt, idx) => {
+                const isSelected = multiple ? selectedValues.includes(opt.value) : opt.value === value;
+                const isActive = idx === activeIdx;
+                return (
+                  <button
+                    key={String(opt.value)}
+                    id={`${listboxId}-opt-${idx}`}
+                    type="button"
+                    role="option"
+                    data-lg-opt-idx={idx}
+                    aria-selected={isSelected}
+                    aria-disabled={opt.disabled || undefined}
+                    disabled={opt.disabled}
+                    className={cx(
+                      'lg-select-opt',
+                      isSelected && 'is-selected',
+                      isActive && 'is-active',
+                      opt.disabled && 'is-disabled',
+                    )}
+                    onMouseEnter={() => {
+                      if (!opt.disabled) setActiveIdx(idx);
+                    }}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                    }}
+                    onClick={() => commitIdx(idx)}
+                  >
+                    <span className="lg-select-opt-label">{opt.label}</span>
+                    {isSelected && (
+                      <svg
+                        className="lg-select-check"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3.5 8.5l3 3 6-6.5"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
+                  </button>
+                );
+              })
+            )}
           </div>,
           document.body,
         )}

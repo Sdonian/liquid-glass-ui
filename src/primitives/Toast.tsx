@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
+import { IconCheck, IconClose, IconInfo } from './icons';
+
+type ToastTone = 'default' | 'success' | 'info' | 'error';
 
 interface ToastRecord {
   id: number;
   message: string;
+  tone: ToastTone;
 }
 
 type Listener = (items: ToastRecord[]) => void;
@@ -15,30 +19,44 @@ function notify() {
   for (const fn of listeners) fn([...records]);
 }
 
-export const toast = {
-  show(message: string, duration = 2600): void {
-    const id = seq++;
-    records = [...records.slice(-3), { id, message }];
-    notify();
+function push(message: string, tone: ToastTone, duration = 2600): void {
+  const id = seq++;
+  records = [...records.slice(-3), { id, message, tone }];
+  notify();
+  if (typeof window !== 'undefined') {
     window.setTimeout(() => {
       records = records.filter((r) => r.id !== id);
       notify();
     }, duration);
+  }
+}
+
+export const toast = {
+  show(message: string, duration = 2600): void {
+    push(message, 'default', duration);
   },
   success(message: string, duration?: number): void {
-    this.show(`✓ ${message}`, duration);
+    push(message, 'success', duration);
   },
   info(message: string, duration?: number): void {
-    this.show(`ℹ ${message}`, duration);
+    push(message, 'info', duration);
   },
   error(message: string, duration?: number): void {
-    this.show(`✕ ${message}`, duration);
+    push(message, 'error', duration);
   },
 };
+
+function renderToneIcon(tone: ToastTone) {
+  if (tone === 'success') return <IconCheck size={14} strokeWidth={2.2} />;
+  if (tone === 'info') return <IconInfo size={14} />;
+  if (tone === 'error') return <IconClose size={14} strokeWidth={2.2} />;
+  return null;
+}
 
 export function ToastHost() {
   const [items, setItems] = useState<ToastRecord[]>([]);
   useEffect(() => {
+    if (records.length > 0) setItems([...records]);
     listeners.add(setItems);
     return () => {
       listeners.delete(setItems);
@@ -49,8 +67,9 @@ export function ToastHost() {
   return (
     <div className="lg-toast-host" role="status" aria-live="polite">
       {items.map((item) => (
-        <div key={item.id} className="lg-toast-item">
-          {item.message}
+        <div key={item.id} className={`lg-toast-item${item.tone !== 'default' ? ` is-${item.tone}` : ''}`}>
+          {renderToneIcon(item.tone)}
+          <span>{item.message}</span>
         </div>
       ))}
     </div>

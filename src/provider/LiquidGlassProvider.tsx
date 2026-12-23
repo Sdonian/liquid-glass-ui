@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { ToastHost } from '../primitives/Toast';
+import { NotificationHost } from '../primitives/Notification';
 
 export type GlassThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedGlassTheme = 'light' | 'dark';
@@ -60,6 +61,10 @@ export interface LiquidGlassProviderProps {
   refract?: GlassRefractMode;
   /** 是否自动挂载全局 Toast 容器（默认 true） */
   withToastHost?: boolean;
+  /** 是否自动挂载全局 Notification 通知容器（默认 true） */
+  withNotificationHost?: boolean;
+  /** 是否将解析后的 light/dark 主题同步到 <meta name="color-scheme">（默认 true） */
+  syncColorSchemeMeta?: boolean;
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
@@ -72,6 +77,8 @@ export function LiquidGlassProvider({
   accent,
   refract = 'auto',
   withToastHost = true,
+  withNotificationHost = true,
+  syncColorSchemeMeta = true,
   className,
   style,
   children,
@@ -100,6 +107,17 @@ export function LiquidGlassProvider({
 
   const theme = controlledTheme ?? innerTheme;
   const resolvedTheme: ResolvedGlassTheme = theme === 'system' ? sysTheme : theme;
+
+  useEffect(() => {
+    if (!syncColorSchemeMeta || typeof document === 'undefined') return;
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'color-scheme';
+      document.head.appendChild(meta);
+    }
+    meta.content = resolvedTheme;
+  }, [syncColorSchemeMeta, resolvedTheme]);
 
   const setTheme = useCallback(
     (next: GlassThemeMode) => {
@@ -155,6 +173,7 @@ export function LiquidGlassProvider({
         )}
         {children}
         {withToastHost && <ToastHost />}
+        {withNotificationHost && <NotificationHost />}
       </div>
     </LiquidGlassContext.Provider>
   );

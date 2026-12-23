@@ -2,6 +2,10 @@
   "glass-surface",
   "button",
   "controls",
+  "form-inputs",
+  "data-display",
+  "navigation",
+  "overlays-feedback",
   "feedback",
   "utilities"
 ]
