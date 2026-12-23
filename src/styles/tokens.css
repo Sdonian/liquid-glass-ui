@@ -13,12 +13,12 @@
     --lg-dim: #475569;
 
     /* 品牌与状态色（主色可由 <LiquidGlassProvider accent="..." /> 覆盖） */
-    --lg-accent: #075985;
-    --lg-accent-solid: #0284c7;
-    --lg-accent-bg: rgba(2, 132, 199, 0.14);
-    --lg-accent-border: #0369a1;
+    --lg-accent: #0369a1;
+    --lg-accent-solid: #0ea5e9;
+    --lg-accent-bg: rgba(14, 165, 233, 0.14);
+    --lg-accent-border: #0ea5e9;
     --lg-accent-fg: #ffffff;
-    --lg-grad-main: linear-gradient(135deg, #0369a1, #006194);
+    --lg-grad-main: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 52%, #2563eb 100%);
     --lg-ok: #15803d;
     --lg-warn: #9a3412;
     --lg-danger: #b91c1c;
@@ -88,7 +88,7 @@
     --lg-accent-bg: rgba(76, 215, 246, 0.18);
     --lg-accent-border: #38bdf8;
     --lg-accent-fg: #06101f;
-    --lg-grad-main: linear-gradient(135deg, #0369a1, #0e7490);
+    --lg-grad-main: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
     --lg-ok: #4ade80;
     --lg-warn: #fbbf24;
     --lg-danger: #fca5a5;
