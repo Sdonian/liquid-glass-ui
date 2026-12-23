@@ -364,7 +364,7 @@
 
   .lg-select-pop {
     /* 必须高于弹窗遮罩（--lg-z-modal: 300 及宿主 modal 310~360），否则弹窗内的 Select 弹层会被压在弹窗后面 */
-    z-index: calc(var(--lg-z-toast, 400) - 10);
+    z-index: var(--lg-z-select);
     display: flex;
     flex-direction: column;
     gap: 2px;
