@@ -2,11 +2,17 @@ name: Publish @sdonian/liquid-glass-ui to npm
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches: ['main']
+    paths-ignore:
+      - 'docs/**'
+      - 'rspress.config.*'
   release:
     types: [published]
   workflow_dispatch:
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -37,6 +43,42 @@ jobs:
         run: |
           pnpm check:style
           pnpm build
+
+      - name: Bump version automatically if already published
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { execFileSync } from "node:child_process";
+
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const parse = (v) => v.split("-")[0].split(".").map((n) => Number(n) || 0);
+            const cmp = (a, b) => {
+              const pa = parse(a), pb = parse(b);
+              for (let i = 0; i < 3; i++) {
+                if (pa[i] !== pb[i]) return pa[i] - pb[i];
+              }
+              return 0;
+            };
+
+            let latest = "";
+            try {
+              latest = execFileSync("npm", ["view", pkg.name, "version", "--registry=https://registry.npmjs.org"], {
+                encoding: "utf8",
+                stdio: ["ignore", "pipe", "ignore"],
+              }).trim();
+            } catch {}
+
+            let next = pkg.version;
+            if (latest && cmp(pkg.version, latest) <= 0) {
+              const [maj, min, pat] = parse(latest);
+              next = `${maj}.${min}.${pat + 1}`;
+              pkg.version = next;
+              fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+              console.log(`Auto-bumped version: ${latest} -> ${next}`);
+            } else {
+              console.log(`Using package.json version: ${next} (npm latest: ${latest || "none"})`);
+            }
+          '
 
       - name: Publish to npm
         env:
