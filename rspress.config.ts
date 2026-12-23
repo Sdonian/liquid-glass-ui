@@ -77,6 +77,7 @@ export default defineConfig({
           text: '反馈与浮层',
           items: [
             { text: 'Modal / Drawer / Toast', link: '/components/feedback' },
+            { text: 'Copy / Scroller / Confirm', link: '/components/utilities' },
           ],
         },
       ],
@@ -87,6 +88,7 @@ export default defineConfig({
             { text: 'GlassTopBar 悬浮顶栏', link: '/patterns/topbar' },
             { text: 'SpotlightSearch 聚焦搜索栏', link: '/patterns/spotlight' },
             { text: 'LiveTicker 实时播报条', link: '/patterns/live-ticker' },
+            { text: 'SelectionBanner / ChipFilterBar', link: '/patterns/selection-and-filter' },
             { text: 'Dock 程序坞', link: '/patterns/dock' },
             { text: 'Launchpad 应用启动台', link: '/patterns/launchpad' },
           ],

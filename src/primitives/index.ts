@@ -15,4 +15,7 @@ export {
 } from './Controls';
 export { Select, type SelectProps, type SelectOption } from './Select';
 export { Modal, Drawer, Banner, Empty, StatCard, Progress, ScrollDock, type ModalProps } from './Overlay';
+export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';
+export { CopyButton, type CopyButtonProps } from './CopyButton';
+export { OverflowScroller, type OverflowScrollerProps } from './OverflowScroller';
 export { toast, ToastHost } from './Toast';

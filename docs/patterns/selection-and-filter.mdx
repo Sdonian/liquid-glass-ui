@@ -1,0 +1,76 @@
+# SelectionBanner / ChipFilterBar
+
+高频列表管理与多维筛选组合模式，用于减少各业务页手写重复工具条。
+
+## SelectionBanner 批量操作横幅
+
+勾选列表项后展示的上下文操作条，内置已选计数、全选/取消切换、自定义动作插槽与清除选择按钮。
+
+```tsx
+import { Button, SelectionBanner } from '@sdonian/liquid-glass-ui';
+
+<SelectionBanner
+  count={3}
+  unit="项"
+  allSelected={false}
+  onToggleAll={() => {}}
+  onClear={() => {}}
+>
+  <Button size="sm">批量导出</Button>
+  <Button size="sm" variant="danger">批量删除</Button>
+</SelectionBanner>
+```
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `count` | `number` | — | 已选数量 |
+| `unit` | `string` | `'条'` | 数量单位 |
+| `label` | `ReactNode` | — | 自定义左侧文案（覆盖默认计数） |
+| `allSelected` | `boolean` | — | 当前列表是否全选 |
+| `onToggleAll` | `() => void` | — | 全选/取消全选回调 |
+| `onClear` | `() => void` | — | 清除选择回调 |
+| `toggleAllLabel` | `string` | — | 自定义全选按钮文案 |
+| `clearLabel` | `string` | `'清除选择'` | 清除按钮文案 |
+| `disabled` | `boolean` | `false` | 禁用所有按钮 |
+
+## ChipFilterBar 分组多选筛选条
+
+由分组标题、可选「全部」重置项、多选胶囊及垂直分隔线构成，支持 `compact` 紧凑模式（适合抽屉与弹窗底部）。
+
+```tsx
+import { ChipFilterBar } from '@sdonian/liquid-glass-ui';
+
+<ChipFilterBar
+  compact
+  ariaLabel="文档源与检索模式"
+  groups={[
+    {
+      id: 'kb',
+      label: '知识库',
+      selected: kbIds,
+      allLabel: '全部',
+      options: [{ id: 'a', label: '公司项目' }, { id: 'b', label: '团队文档' }],
+      onSelectAll: () => setKbIds([]),
+      onToggle: (id) => toggleKb(id),
+    },
+    {
+      id: 'mode',
+      label: '模式',
+      selected: modes,
+      options: [
+        { id: 'chunk', label: '片段' },
+        { id: 'wiki', label: 'Wiki' },
+        { id: 'graph', label: '图谱' },
+      ],
+      onToggle: (id) => toggleMode(id),
+    },
+  ]}
+/>
+```
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `groups` | `ChipFilterGroup[]` | — | 分组配置列表 |
+| `compact` | `boolean` | `false` | 紧凑尺寸模式 |
+| `ariaLabel` | `string` | `'筛选条件'` | 分组容器无障碍标签 |
+| `className` | `string` | — | 附加样式类名 |
