@@ -466,12 +466,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
     padding: 16px 20px;
     border-bottom: 1px solid var(--lg-line);
   }
-  .lg-modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+  .lg-modal-title { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.45; }
   .lg-modal-body { padding: 18px 20px; overflow: auto; flex: 1; }
-  .lg-modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--lg-line); }
+  .lg-modal-foot { display: flex; justify-content: flex-end; gap: 8px; flex-shrink: 0; padding: 14px 20px; border-top: 1px solid var(--lg-line); }
+  .lg-modal.is-no-body .lg-modal-foot { border-top: 0; }
 
   .lg-drawer-mask {
     position: fixed;

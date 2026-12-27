@@ -14,6 +14,7 @@ export interface ModalProps {
 
 export function Modal({ open, title, footer, onClose, children }: ModalProps) {
   const ref = useRef<HTMLDialogElement | null>(null);
+  const hasBody = children !== undefined && children !== null && children !== false;
 
   useEffect(() => {
     const el = ref.current;
@@ -25,7 +26,7 @@ export function Modal({ open, title, footer, onClose, children }: ModalProps) {
   return (
     <dialog
       ref={ref}
-      className="lg-modal"
+      className={hasBody ? 'lg-modal' : 'lg-modal is-no-body'}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -42,7 +43,7 @@ export function Modal({ open, title, footer, onClose, children }: ModalProps) {
           </Button>
         </div>
       )}
-      <div className="lg-modal-body lg-scroll">{children}</div>
+      {hasBody && <div className="lg-modal-body lg-scroll">{children}</div>}
       {footer !== undefined && <div className="lg-modal-foot">{footer}</div>}
     </dialog>
   );
