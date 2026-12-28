@@ -2,6 +2,8 @@
   :where(:root, .lg-root, [data-lg-theme]),
   [data-lg-theme="light"] {
     color-scheme: light;
+    --in-oklab: ;
+    --in-oklch: ;
     --lg-font-sans: "Inter", "SF Pro Text", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
     --lg-font-mono: "JetBrains Mono", Consolas, Menlo, monospace;
 
@@ -14,23 +16,23 @@
 
     /* 品牌与状态色（主色可由 <LiquidGlassProvider accent="..." /> 覆盖） */
     --lg-accent: #0369a1;
-    --lg-accent-solid: #0ea5e9;
+    --lg-accent-solid: #0284c7;
     --lg-accent-bg: rgba(14, 165, 233, 0.14);
-    --lg-accent-border: #0ea5e9;
+    --lg-accent-border: #0369a1;
     --lg-accent-fg: #ffffff;
-    --lg-grad-main: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 52%, #2563eb 100%);
+    --lg-grad-main: linear-gradient(135deg var(--in-oklch), #38bdf8 0%, #0ea5e9 52%, #2563eb 100%);
     --lg-ok: #15803d;
     --lg-warn: #9a3412;
     --lg-danger: #b91c1c;
     --lg-info: #0369a1;
 
     /* 四档液态玻璃材质表面 */
-    --lg-chrome: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.58) 100%);
-    --lg-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.36) 100%);
-    --lg-popover: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 252, 255, 0.88) 100%);
+    --lg-chrome: linear-gradient(135deg var(--in-oklab), rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.56) 100%);
+    --lg-surface: linear-gradient(135deg var(--in-oklab), rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.24) 100%);
+    --lg-popover: linear-gradient(135deg var(--in-oklab), rgba(255, 255, 255, 0.90) 0%, rgba(248, 252, 255, 0.82) 100%);
     --lg-solid: #ffffff;
-    --lg-subcard: rgba(255, 255, 255, 0.52);
-    --lg-active: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(224, 242, 254, 0.80) 100%);
+    --lg-subcard: rgba(255, 255, 255, 0.44);
+    --lg-active: linear-gradient(135deg var(--in-oklab), rgba(255, 255, 255, 0.88) 0%, rgba(224, 242, 254, 0.76) 100%);
 
     /* 独立多窗口实底表面（100% 不透明防叠窗串字） */
     --lg-win-bg: #f3f8fe;
@@ -39,13 +41,13 @@
     /* 玻璃高光描边与阴影 */
     --lg-rim-top: rgba(255, 255, 255, 0.96);
     --lg-rim-left: rgba(255, 255, 255, 0.88);
-    --lg-rim-edge: rgba(15, 23, 42, 0.12);
-    --lg-line: rgba(15, 23, 42, 0.10);
+    --lg-rim-edge: rgba(255, 255, 255, 0.52);
+    --lg-line: rgba(15, 23, 42, 0.09);
     --lg-line-strong: rgba(2, 132, 199, 0.36);
     --lg-inset: inset 0 1px 2px rgba(255, 255, 255, 0.88);
-    --lg-shadow-sm: 0 8px 24px -8px rgba(15, 23, 42, 0.14);
-    --lg-shadow-md: 0 18px 42px -12px rgba(15, 23, 42, 0.20);
-    --lg-shadow-lg: 0 26px 60px -14px rgba(15, 23, 42, 0.28);
+    --lg-shadow-sm: 0 12px 32px -10px rgba(15, 23, 42, 0.12);
+    --lg-shadow-md: 0 20px 44px -14px rgba(15, 23, 42, 0.14);
+    --lg-shadow-lg: 0 26px 60px -14px rgba(15, 23, 42, 0.24);
 
     /* 角标与圆角刻度 */
     --lg-badge-bg: #334155;
@@ -53,7 +55,7 @@
     --lg-badge-ring: rgba(255, 255, 255, 0.92);
     --lg-r-sm: 10px;
     --lg-r-md: 16px;
-    --lg-r-lg: 20px;
+    --lg-r-lg: 22px;
     --lg-r-xl: 26px;
     --lg-r-pill: 999px;
     --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -80,8 +82,8 @@
     color-scheme: dark;
     --lg-bg: #060913;
     --lg-bg-subtle: #0b1326;
-    --lg-txt: #e6edf8;
-    --lg-sub: #bfc7d6;
+    --lg-txt: #dae2fd;
+    --lg-sub: #bfc7d2;
     --lg-dim: #98a2b3;
 
     --lg-accent: #4cd7f6;
@@ -89,34 +91,41 @@
     --lg-accent-bg: rgba(76, 215, 246, 0.18);
     --lg-accent-border: #38bdf8;
     --lg-accent-fg: #06101f;
-    --lg-grad-main: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+    --lg-grad-main: linear-gradient(135deg var(--in-oklch), #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
     --lg-ok: #4ade80;
     --lg-warn: #fbbf24;
     --lg-danger: #fca5a5;
     --lg-info: #7dd3fc;
 
-    --lg-chrome: rgba(20, 28, 46, 0.72);
-    --lg-surface: rgba(20, 28, 46, 0.50);
-    --lg-popover: rgba(15, 22, 38, 0.92);
+    --lg-chrome: rgba(20, 28, 46, 0.62);
+    --lg-surface: rgba(20, 28, 46, 0.38);
+    --lg-popover: rgba(15, 22, 38, 0.90);
     --lg-solid: #11192e;
-    --lg-subcard: rgba(24, 34, 56, 0.62);
-    --lg-active: linear-gradient(135deg, rgba(76, 215, 246, 0.24) 0%, rgba(147, 204, 255, 0.16) 100%);
+    --lg-subcard: rgba(20, 28, 46, 0.48);
+    --lg-active: linear-gradient(135deg var(--in-oklab), rgba(76, 215, 246, 0.24) 0%, rgba(147, 204, 255, 0.16) 100%);
 
     --lg-win-bg: #0d1526;
     --lg-win-bar-bg: linear-gradient(180deg, #162138 0%, #10192c 100%);
 
-    --lg-rim-top: rgba(255, 255, 255, 0.24);
-    --lg-rim-left: rgba(255, 255, 255, 0.16);
-    --lg-rim-edge: rgba(147, 204, 255, 0.16);
-    --lg-line: rgba(255, 255, 255, 0.14);
+    --lg-rim-top: rgba(255, 255, 255, 0.26);
+    --lg-rim-left: rgba(255, 255, 255, 0.18);
+    --lg-rim-edge: rgba(147, 204, 255, 0.14);
+    --lg-line: rgba(255, 255, 255, 0.12);
     --lg-line-strong: rgba(147, 204, 255, 0.34);
-    --lg-inset: inset 0 1px 1px rgba(255, 255, 255, 0.16);
-    --lg-shadow-sm: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
-    --lg-shadow-md: 0 22px 48px -14px rgba(0, 0, 0, 0.68);
+    --lg-inset: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    --lg-shadow-sm: 0 16px 36px -12px rgba(0, 0, 0, 0.62);
+    --lg-shadow-md: 0 24px 48px -16px rgba(0, 0, 0, 0.70);
     --lg-shadow-lg: 0 28px 64px -14px rgba(0, 0, 0, 0.78);
 
     --lg-badge-bg: #e2e8f0;
     --lg-badge-fg: #0f172a;
     --lg-badge-ring: rgba(15, 23, 42, 0.60);
+  }
+
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :where(:root, .lg-root, [data-lg-theme]) {
+      --in-oklab: in oklab;
+      --in-oklch: in oklch;
+    }
   }
 }

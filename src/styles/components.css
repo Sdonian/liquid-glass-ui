@@ -4,26 +4,26 @@
     position: relative;
     border-radius: var(--lg-r-lg);
     border: 1px solid var(--lg-rim-edge);
-    border-top-color: var(--lg-rim-top);
-    border-left-color: var(--lg-rim-left);
-    box-shadow: var(--lg-shadow-sm), var(--lg-inset);
+    border-top: 1.5px solid var(--lg-rim-top);
+    border-left: 1.5px solid var(--lg-rim-left);
+    box-shadow: var(--lg-inset), var(--lg-shadow-md);
     color: var(--lg-txt);
   }
   .lg-surface.is-chrome {
     background: var(--lg-chrome);
-    backdrop-filter: blur(18px) saturate(1.7);
-    -webkit-backdrop-filter: blur(18px) saturate(1.7);
+    backdrop-filter: blur(28px) saturate(195%);
+    -webkit-backdrop-filter: blur(28px) saturate(195%);
   }
   .lg-surface.is-surface {
     background: var(--lg-surface);
-    backdrop-filter: blur(14px) saturate(1.5);
-    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(195%);
+    -webkit-backdrop-filter: blur(26px) saturate(195%);
   }
   .lg-surface.is-popover {
     background: var(--lg-popover);
-    box-shadow: var(--lg-shadow-md), var(--lg-inset);
-    backdrop-filter: blur(24px) saturate(1.6);
-    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    box-shadow: var(--lg-inset), var(--lg-shadow-md);
+    backdrop-filter: blur(36px) saturate(200%);
+    -webkit-backdrop-filter: blur(36px) saturate(200%);
   }
   .lg-surface.is-solid {
     background: var(--lg-solid);
@@ -35,10 +35,12 @@
     -webkit-backdrop-filter: none;
     background: var(--lg-subcard);
   }
-  .lg-root[data-lg-refract="on"] .lg-surface.is-chrome:not(.is-nested),
-  .lg-root[data-lg-refract="on"] .lg-surface.is-surface:not(.is-nested) {
-    backdrop-filter: url(#lg-refract-filter) blur(4px) saturate(195%);
-    -webkit-backdrop-filter: url(#lg-refract-filter) blur(4px) saturate(195%);
+  @supports (backdrop-filter: url(#lg-refract-filter) blur(1px)) {
+    .lg-root[data-lg-refract="on"] .lg-surface.is-chrome:not(.is-nested),
+    .lg-root[data-lg-refract="on"] .lg-surface.is-surface:not(.is-nested) {
+      backdrop-filter: url(#lg-refract-filter) blur(4px) saturate(205%);
+      -webkit-backdrop-filter: url(#lg-refract-filter) blur(4px) saturate(205%);
+    }
   }
 
   /* ---- GlassCard ---- */
@@ -101,15 +103,24 @@
   }
   .lg-btn.is-primary {
     background: var(--lg-grad-main);
-    border-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    border-top-color: rgba(255, 255, 255, 0.85);
     color: #ffffff;
-    box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--lg-accent-solid) 45%, transparent);
+    text-shadow: 0 1px 2px rgba(3, 105, 161, 0.25);
+    box-shadow:
+      0 8px 22px -4px color-mix(in srgb, var(--lg-accent-solid) 44%, transparent),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+      inset 0 -1px 2px rgba(2, 132, 199, 0.25);
   }
   .lg-btn.is-primary:hover:not(:disabled) {
     background: var(--lg-grad-main);
-    border-color: transparent;
-    filter: brightness(1.06);
+    border-color: rgba(255, 255, 255, 0.65);
+    filter: brightness(1.08) saturate(1.06);
     color: #ffffff;
+    box-shadow:
+      0 10px 26px -4px color-mix(in srgb, var(--lg-accent-solid) 56%, transparent),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
+      inset 0 -1px 2px rgba(2, 132, 199, 0.25);
   }
   .lg-btn.is-ghost {
     background: transparent;
@@ -209,8 +220,11 @@
     transition: background 160ms var(--lg-ease), border-color 160ms ease;
   }
   .lg-switch.is-checked {
-    background: var(--lg-accent-solid);
-    border-color: var(--lg-accent-border);
+    background: var(--lg-grad-main);
+    border-color: transparent;
+    box-shadow:
+      0 2px 8px -2px color-mix(in srgb, var(--lg-accent-solid) 55%, transparent),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35);
   }
   .lg-switch-thumb {
     display: block;
@@ -250,8 +264,11 @@
     transform: scale(0.98);
   }
   .lg-seg-btn.is-active {
-    background: var(--lg-accent-solid);
-    color: var(--lg-accent-fg);
+    background: var(--lg-grad-main);
+    color: #ffffff;
+    box-shadow:
+      0 4px 12px -3px color-mix(in srgb, var(--lg-accent-solid) 42%, transparent),
+      inset 0 1px 1px rgba(255, 255, 255, 0.55);
   }
   .lg-seg-btn:disabled {
     opacity: 1;

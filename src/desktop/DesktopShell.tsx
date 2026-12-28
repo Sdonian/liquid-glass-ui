@@ -44,6 +44,8 @@ export interface DesktopShellProps {
   brand?: ReactNode;
   topbarCenter?: ReactNode;
   topbarExtra?: ReactNode;
+  /** 隐藏顶栏内置「浅色/深色」文字切换按钮（当宿主在 topbarExtra 自带主题图标按钮时启用） */
+  hideThemeToggle?: boolean;
   onActiveAppChange?: (id: string | null) => void;
   renderApp: (id: string) => ReactNode;
 }
@@ -56,6 +58,7 @@ export function DesktopShell({
   brand,
   topbarCenter,
   topbarExtra,
+  hideThemeToggle = false,
   onActiveAppChange,
   renderApp,
 }: DesktopShellProps) {
@@ -351,9 +354,11 @@ export function DesktopShell({
                 </Button>
               </>
             )}
-            <Button size="sm" onClick={toggleTheme} aria-label="切换明暗主题">
-              {resolvedTheme === 'dark' ? '浅色' : '深色'}
-            </Button>
+            {!hideThemeToggle && (
+              <Button size="sm" onClick={toggleTheme} aria-label="切换明暗主题">
+                {resolvedTheme === 'dark' ? '浅色' : '深色'}
+              </Button>
+            )}
             {topbarExtra}
           </>
         }

@@ -1,22 +1,44 @@
 @layer lg-wm {
-  /* ---- 极光壁纸层 ---- */
+  /* ---- 极光网格壁纸层（含高频折射参照细网格） ---- */
   .lg-wallpaper {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background:
-      radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.28), transparent 46%),
-      radial-gradient(circle at 82% 24%, rgba(167, 139, 250, 0.24), transparent 48%),
-      radial-gradient(circle at 52% 84%, rgba(52, 211, 153, 0.20), transparent 52%),
-      var(--lg-bg);
+    background-color: #e6f2ff;
+    background-image:
+      radial-gradient(circle at 12% 16%, rgba(56, 189, 248, 0.52) 0%, transparent 44%),
+      radial-gradient(circle at 48% 10%, rgba(52, 211, 153, 0.42) 0%, transparent 42%),
+      radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.50) 0%, transparent 46%),
+      radial-gradient(circle at 82% 78%, rgba(251, 146, 60, 0.38) 0%, transparent 44%),
+      radial-gradient(circle at 22% 82%, rgba(244, 114, 182, 0.36) 0%, transparent 46%),
+      radial-gradient(circle at 52% 54%, rgba(103, 232, 249, 0.44) 0%, transparent 52%);
+  }
+  .lg-wallpaper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(2, 132, 199, 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2, 132, 199, 0.22) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 95% 88% at 50% 50%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
+    -webkit-mask-image: radial-gradient(ellipse 95% 88% at 50% 50%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
   }
   [data-lg-theme="dark"] .lg-wallpaper {
-    background:
-      radial-gradient(circle at 18% 22%, rgba(14, 165, 233, 0.22), transparent 46%),
-      radial-gradient(circle at 82% 24%, rgba(139, 92, 246, 0.20), transparent 48%),
-      radial-gradient(circle at 52% 84%, rgba(16, 185, 129, 0.14), transparent 52%),
-      var(--lg-bg);
+    background-color: #060913;
+    background-image:
+      radial-gradient(circle at 14% 18%, rgba(6, 182, 212, 0.42) 0%, transparent 44%),
+      radial-gradient(circle at 46% 12%, rgba(37, 99, 235, 0.44) 0%, transparent 46%),
+      radial-gradient(circle at 86% 20%, rgba(139, 92, 246, 0.40) 0%, transparent 46%),
+      radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.34) 0%, transparent 46%),
+      radial-gradient(circle at 20% 82%, rgba(124, 58, 237, 0.32) 0%, transparent 48%);
+  }
+  [data-lg-theme="dark"] .lg-wallpaper::after {
+    background-image:
+      linear-gradient(rgba(148, 197, 255, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 197, 255, 0.16) 1px, transparent 1px);
   }
 
   /* ---- 悬浮玻璃顶栏 ---- */
@@ -25,16 +47,17 @@
     top: 12px;
     left: 16px;
     right: 16px;
-    height: 52px;
-    padding: 0 14px;
+    height: 56px;
+    padding: 0 16px;
     z-index: var(--lg-z-topbar);
     border-radius: var(--lg-r-pill);
     background: var(--lg-chrome);
     border: 1px solid var(--lg-rim-edge);
-    border-top-color: var(--lg-rim-top);
-    box-shadow: var(--lg-shadow-sm), var(--lg-inset);
-    backdrop-filter: blur(20px) saturate(1.7);
-    -webkit-backdrop-filter: blur(20px) saturate(1.7);
+    border-top: 1.5px solid var(--lg-rim-top);
+    border-left: 1.5px solid var(--lg-rim-left);
+    box-shadow: var(--lg-inset), var(--lg-shadow-sm);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -212,6 +235,9 @@
   .lg-win-dot.is-close { background: #ff5f57; }
   .lg-win-dot.is-min { background: #febc2e; }
   .lg-win-dot.is-max { background: #28c840; }
+  .lg-win:not(.is-active) .lg-win-dot { opacity: 0.55; }
+  .lg-win:not(.is-active) .lg-win-lights:hover .lg-win-dot,
+  .lg-win:not(.is-active) .lg-win-lights:focus-within .lg-win-dot { opacity: 1; }
 
   .lg-win-title {
     display: inline-flex;
@@ -230,6 +256,7 @@
     align-items: center;
     justify-content: center;
     color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
   }
   .lg-win-name {
     font-size: 13px;
@@ -269,6 +296,21 @@
     overflow: auto;
     padding: 16px;
     background: var(--lg-win-bg);
+  }
+  /* 实底多窗口内部卡片禁用冗余模糊与折射，改用清晰通透的高对比表面 */
+  .lg-win-body .lg-surface {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--lg-popover);
+    border-color: var(--lg-line);
+    border-top-color: var(--lg-rim-top);
+    box-shadow: var(--lg-inset), 0 8px 24px -10px rgba(15, 23, 42, 0.10);
+  }
+  [data-lg-theme="dark"] .lg-win-body .lg-surface {
+    background: rgba(20, 30, 52, 0.72);
+    border-color: rgba(147, 204, 255, 0.14);
+    border-top-color: rgba(255, 255, 255, 0.22);
+    box-shadow: var(--lg-inset), 0 12px 28px -12px rgba(0, 0, 0, 0.48);
   }
 
   /* 八向缩放热区 */
@@ -329,16 +371,28 @@
   }
   .lg-dock {
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 8px 18px 7px;
     border-radius: 24px;
-    background: var(--lg-chrome);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(244, 248, 255, 0.84) 100%);
     border: 1px solid var(--lg-rim-edge);
-    border-top-color: var(--lg-rim-top);
-    box-shadow: var(--lg-shadow-md), var(--lg-inset);
-    backdrop-filter: blur(22px) saturate(1.7);
-    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    border-top: 1.5px solid var(--lg-rim-top);
+    border-left: 1.5px solid var(--lg-rim-left);
+    box-shadow: var(--lg-inset), 0 18px 46px -12px rgba(15, 23, 42, 0.26);
+    backdrop-filter: blur(36px) saturate(190%);
+    -webkit-backdrop-filter: blur(36px) saturate(190%);
+  }
+  [data-lg-theme="dark"] .lg-dock {
+    background: linear-gradient(135deg, rgba(18, 26, 46, 0.90) 0%, rgba(14, 20, 38, 0.84) 100%);
+    box-shadow: var(--lg-inset), 0 22px 54px -12px rgba(0, 0, 0, 0.72);
+  }
+  @supports (backdrop-filter: url(#lg-refract-filter) blur(1px)) {
+    .lg-root[data-lg-refract="on"] .lg-topbar,
+    .lg-root[data-lg-refract="on"] .lg-dock {
+      backdrop-filter: url(#lg-refract-filter) blur(4px) saturate(210%);
+      -webkit-backdrop-filter: url(#lg-refract-filter) blur(4px) saturate(210%);
+    }
   }
   .lg-dock-item {
     position: relative;
@@ -351,30 +405,62 @@
     width: 44px;
     height: 44px;
     border-radius: 13px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.42);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: #ffffff;
     cursor: pointer;
-    box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.24);
-    transition: transform 150ms var(--lg-ease), filter 150ms ease;
+    box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.62);
+    transition: transform 220ms cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 200ms ease, filter 180ms ease;
   }
-  .lg-dock-btn:hover { transform: translateY(-4px) scale(1.08); }
+  .lg-dock-item:hover .lg-dock-btn {
+    transform: translateY(-7px) scale(1.16);
+    box-shadow: 0 14px 26px -6px rgba(15, 23, 42, 0.34), inset 0 1px 2px rgba(255, 255, 255, 0.78);
+  }
+  .lg-dock-item.is-active .lg-dock-btn,
+  .lg-dock-item.active .lg-dock-btn {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.94), 0 12px 24px -4px rgba(2, 132, 199, 0.42);
+  }
+  [data-lg-theme="dark"] .lg-dock-item.is-active .lg-dock-btn,
+  [data-lg-theme="dark"] .lg-dock-item.active .lg-dock-btn {
+    box-shadow: 0 0 0 2px rgba(76, 215, 246, 0.85), 0 12px 26px -4px rgba(6, 182, 212, 0.46);
+  }
+  .lg-dock-launchpad {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(224, 242, 254, 0.56));
+    color: var(--lg-accent);
+  }
+  [data-lg-theme="dark"] .lg-dock-launchpad {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(139, 92, 246, 0.26));
+  }
   .lg-dock-dot {
     width: 5px;
     height: 5px;
     border-radius: 50%;
     background: var(--lg-accent-solid);
     opacity: 0;
+    transition: opacity 200ms ease, transform 200ms ease, background 200ms ease, box-shadow 200ms ease;
   }
-  .lg-dock-item.is-open .lg-dock-dot { opacity: 1; }
+  .lg-dock-item.is-open .lg-dock-dot { opacity: 0.72; }
+  .lg-dock-item.is-active .lg-dock-dot,
+  .lg-dock-item.active .lg-dock-dot {
+    opacity: 1;
+    background: #0ea5e9;
+    box-shadow: 0 0 8px rgba(14, 165, 233, 0.78);
+  }
+  [data-lg-theme="dark"] .lg-dock-item.is-active .lg-dock-dot,
+  [data-lg-theme="dark"] .lg-dock-item.active .lg-dock-dot {
+    background: #38bdf8;
+    box-shadow: 0 0 9px rgba(56, 189, 248, 0.82);
+  }
   .lg-dock-item.is-minimized .lg-dock-dot {
     opacity: 1;
     width: 6px;
     height: 6px;
     background: transparent;
     border: 1.5px solid var(--lg-accent-solid);
+    box-shadow: none;
   }
   .lg-dock-sep {
     width: 1px;
@@ -395,9 +481,9 @@
     cursor: pointer;
   }
   .lg-dock-pin-btn.is-active {
-    background: var(--lg-accent-solid);
-    border-color: var(--lg-accent-border);
-    color: var(--lg-accent-fg);
+    background: var(--lg-grad-main);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
   }
 
   /* ---- SnapLayoutsBar ---- */
