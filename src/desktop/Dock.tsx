@@ -660,7 +660,7 @@ export const Dock = memo(function Dock({
                 )}
                 <button
                   type="button"
-                  className={`lg-dock-btn lg-dock-pin-btn${autoHide ? '' : ' is-active'}`}
+                  className={`lg-dock-btn lg-dock-pin-btn${autoHide ? ' is-active' : ''}`}
                   aria-label={autoHide ? '取消贴边隐藏，固定常驻 Dock' : '开启 Dock 贴边自动隐藏'}
                   aria-pressed={autoHide}
                   title={autoHide ? '当前：贴边自动隐藏 · 点击恢复常驻' : '当前：常驻显示 · 点击贴边自动隐藏'}

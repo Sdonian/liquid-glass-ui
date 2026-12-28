@@ -415,7 +415,7 @@
   .lg-dock {
     display: inline-flex;
     align-items: flex-end;
-    gap: 12px;
+    gap: 14px;
     padding: 8px 18px 7px;
     border-radius: 24px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(244, 248, 255, 0.84) 100%);
@@ -452,10 +452,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
     color: #ffffff;
     cursor: pointer;
     box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.62);
     transition: transform 220ms cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 200ms ease, filter 180ms ease;
+  }
+  /* 防止宿主未分层 reset（如 antd button { color: inherit }）把彩色图标底块里的 SVG 染成黑色 */
+  .lg-dock-btn > svg {
+    color: #ffffff;
+    filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.18));
   }
   .lg-dock-item:hover .lg-dock-btn {
     transform: translateY(-7px) scale(1.16);
@@ -471,24 +477,27 @@
     box-shadow: 0 0 0 2px rgba(76, 215, 246, 0.85), 0 12px 26px -4px rgba(6, 182, 212, 0.46);
   }
   .lg-dock-launchpad {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(224, 242, 254, 0.56));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(224, 242, 254, 0.64));
     color: var(--lg-accent);
   }
   [data-lg-theme="dark"] .lg-dock-launchpad {
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(139, 92, 246, 0.26));
   }
   .lg-dock-dot {
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
     border-radius: 50%;
-    background: var(--lg-accent-solid);
+    background: var(--lg-txt);
     opacity: 0;
+    transform: scale(1);
     transition: opacity 200ms ease, transform 200ms ease, background 200ms ease, box-shadow 200ms ease;
   }
-  .lg-dock-item.is-open .lg-dock-dot { opacity: 0.72; }
+  .lg-dock-item.is-open .lg-dock-dot,
+  .lg-dock-item.running .lg-dock-dot { opacity: 0.72; }
   .lg-dock-item.is-active .lg-dock-dot,
   .lg-dock-item.active .lg-dock-dot {
     opacity: 1;
+    transform: scale(1.3);
     background: #0ea5e9;
     box-shadow: 0 0 8px rgba(14, 165, 233, 0.78);
   }
@@ -507,25 +516,47 @@
   }
   .lg-dock-sep {
     width: 1px;
-    height: 28px;
-    background: var(--lg-line);
-    margin: 0 2px;
+    height: 34px;
+    background: color-mix(in srgb, var(--lg-txt) 18%, transparent);
+    margin: 0 2px 22px;
+    flex-shrink: 0;
+  }
+  [data-lg-theme="dark"] .lg-dock-sep {
+    background: rgba(255, 255, 255, 0.18);
   }
   .lg-dock-pin-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    border: 1px solid var(--lg-line);
-    background: var(--lg-subcard);
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    background: rgba(15, 23, 42, 0.08);
     color: var(--lg-sub);
+    box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.65);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
   }
+  .lg-dock-pin-btn > svg {
+    color: var(--lg-sub);
+    filter: none;
+  }
+  [data-lg-theme="dark"] .lg-dock-pin-btn {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: rgba(226, 232, 240, 0.86);
+  }
+  [data-lg-theme="dark"] .lg-dock-pin-btn > svg {
+    color: rgba(226, 232, 240, 0.86);
+  }
+  .lg-dock-item-pin.active .lg-dock-pin-btn,
   .lg-dock-pin-btn.is-active {
     background: var(--lg-grad-main);
     border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+  }
+  .lg-dock-item-pin.active .lg-dock-pin-btn > svg,
+  .lg-dock-pin-btn.is-active > svg {
     color: #ffffff;
   }
 
@@ -769,13 +800,31 @@
     transform: translateX(-50%) translateY(0);
   }
   .lg-dock-lbl {
+    margin-top: 2px;
     font-size: 12px;
     font-weight: 500;
+    line-height: 1.2;
     color: var(--lg-sub);
+    text-align: center;
     white-space: nowrap;
-    max-width: 64px;
+    max-width: 72px;
     overflow: hidden;
     text-overflow: ellipsis;
+    pointer-events: none;
+    user-select: none;
+    transition: color 160ms ease;
+  }
+  .lg-dock-item.is-active .lg-dock-lbl,
+  .lg-dock-item.active .lg-dock-lbl {
+    font-weight: 600;
+    color: var(--lg-accent);
+  }
+  [data-lg-theme="dark"] .lg-dock-lbl {
+    color: rgba(226, 232, 240, 0.82);
+  }
+  [data-lg-theme="dark"] .lg-dock-item.is-active .lg-dock-lbl,
+  [data-lg-theme="dark"] .lg-dock-item.active .lg-dock-lbl {
+    color: #ffffff;
   }
 
   /* ---- SpotlightSearch 顶部聚焦搜索栏 ---- */
@@ -1055,11 +1104,8 @@
   /* ---- 补齐 Dock 分组 / 启动台九宫格 / 关闭钮 / 折叠更多 / 响应式标签 ---- */
   .lg-dock-group {
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .lg-dock-launchpad {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.92), rgba(99, 102, 241, 0.92));
+    align-items: flex-end;
+    gap: 14px;
   }
   .lg-lp-grid-ico {
     display: grid;
@@ -1071,8 +1117,16 @@
     width: 5px;
     height: 5px;
     border-radius: 1.5px;
-    background: rgba(255, 255, 255, 0.94);
   }
+  .lg-lp-grid-ico i:nth-child(1) { background: #38bdf8; }
+  .lg-lp-grid-ico i:nth-child(2) { background: #34d399; }
+  .lg-lp-grid-ico i:nth-child(3) { background: #a78bfa; }
+  .lg-lp-grid-ico i:nth-child(4) { background: #fbbf24; }
+  .lg-lp-grid-ico i:nth-child(5) { background: #f472b6; }
+  .lg-lp-grid-ico i:nth-child(6) { background: #60a5fa; }
+  .lg-lp-grid-ico i:nth-child(7) { background: #2dd4bf; }
+  .lg-lp-grid-ico i:nth-child(8) { background: #fb7185; }
+  .lg-lp-grid-ico i:nth-child(9) { background: #818cf8; }
   .lg-dock-close {
     position: absolute;
     top: -6px;
@@ -1588,6 +1642,10 @@
     color: #ffffff;
     font-size: 22px;
     box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  }
+  .lg-lp-ico > svg {
+    color: #ffffff;
+    filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.18));
   }
   .lg-lp-name {
     font-size: 13px;

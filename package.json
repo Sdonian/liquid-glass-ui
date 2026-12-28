@@ -1,6 +1,6 @@
 {
   "name": "@sdonian/liquid-glass-ui",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Liquid Glass (macOS Tahoe / Windows 11 Snap) React UI Component Library & Multi-Window Desktop OS Suite",
   "type": "module",
   "license": "MIT",
