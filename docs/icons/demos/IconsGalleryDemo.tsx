@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
-  EmptyState,
+  Empty,
   GlassSurface,
   LiquidGlassProvider,
   SearchInput,
@@ -113,7 +113,7 @@ export default function IconsGalleryDemo() {
 
         {/* 图标网格 */}
         {filtered.length === 0 ? (
-          <EmptyState
+          <Empty
             title="未找到匹配的图标"
             description="尝试更换英文组件名或中文关键词，或切回「全部」分类。"
           />
