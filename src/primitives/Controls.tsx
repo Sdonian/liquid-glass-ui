@@ -1,4 +1,4 @@
-import { forwardRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react';
 
 export type TagTone = 'neutral' | 'accent' | 'ok' | 'warn' | 'danger';
 
@@ -15,17 +15,63 @@ export function Tag({
   return <span className={cls}>{children}</span>;
 }
 
-export function Badge({
-  count,
-  max = 99,
-  className,
-}: {
-  count: number;
+export type BadgeTone = 'default' | 'accent' | 'ok' | 'warn' | 'danger';
+
+export interface BadgeProps {
+  count?: number;
   max?: number;
+  /** 仅显示红点/状态点，不显示数字 */
+  dot?: boolean;
+  /** 当 count === 0 时仍显示数字（默认 false） */
+  showZero?: boolean;
+  tone?: BadgeTone;
+  /** 包裹子元素时的微调偏移 [x, y]（像素） */
+  offset?: [number, number];
   className?: string;
-}) {
-  if (count <= 0) return null;
-  return <span className={`lg-badge${className ? ` ${className}` : ''}`}>{count > max ? `${max}+` : count}</span>;
+  children?: ReactNode;
+}
+
+export function Badge({
+  count = 0,
+  max = 99,
+  dot = false,
+  showZero = false,
+  tone = 'default',
+  offset,
+  className,
+  children,
+}: BadgeProps) {
+  const visible = dot || count > 0 || (showZero && count === 0);
+  const badgeCls = [
+    'lg-badge',
+    dot ? 'is-dot' : '',
+    tone !== 'default' ? `is-${tone}` : '',
+    children !== undefined ? 'is-anchored' : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const offsetStyle: CSSProperties | undefined =
+    children !== undefined && offset
+      ? { transform: `translate(${offset[0]}px, ${offset[1]}px)` }
+      : undefined;
+
+  const badgeEl = visible ? (
+    <span className={badgeCls} style={offsetStyle} aria-hidden={dot || undefined}>
+      {dot ? null : count > max ? `${max}+` : count}
+    </span>
+  ) : null;
+
+  if (children !== undefined) {
+    return (
+      <span className="lg-badge-anchor">
+        {children}
+        {badgeEl}
+      </span>
+    );
+  }
+  return badgeEl;
 }
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'prefix'> {

@@ -26,7 +26,49 @@
     mask-image: radial-gradient(ellipse 95% 88% at 50% 50%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
     -webkit-mask-image: radial-gradient(ellipse 95% 88% at 50% 50%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
   }
-  [data-lg-theme="dark"] .lg-wallpaper {
+  .lg-wallpaper.is-no-grid::after,
+  .lg-wallpaper-stage.is-no-grid::after {
+    display: none;
+  }
+  .lg-wallpaper-stage {
+    position: relative;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+    background-color: #e6f2ff;
+    background-image:
+      radial-gradient(circle at 12% 16%, rgba(56, 189, 248, 0.52) 0%, transparent 44%),
+      radial-gradient(circle at 48% 10%, rgba(52, 211, 153, 0.42) 0%, transparent 42%),
+      radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.50) 0%, transparent 46%),
+      radial-gradient(circle at 82% 78%, rgba(251, 146, 60, 0.38) 0%, transparent 44%),
+      radial-gradient(circle at 22% 82%, rgba(244, 114, 182, 0.36) 0%, transparent 46%),
+      radial-gradient(circle at 52% 54%, rgba(103, 232, 249, 0.44) 0%, transparent 52%);
+  }
+  .lg-wallpaper-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(2, 132, 199, 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2, 132, 199, 0.22) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 95% 88% at 50% 50%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
+    -webkit-mask-image: radial-gradient(ellipse 95% 88% at 50% 50%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
+  }
+  .lg-wallpaper-stage-inner {
+    position: relative;
+    z-index: calc(var(--lg-z-base) + 1);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  [data-lg-theme="dark"] .lg-wallpaper,
+  [data-lg-theme="dark"] .lg-wallpaper-stage {
     background-color: #060913;
     background-image:
       radial-gradient(circle at 14% 18%, rgba(6, 182, 212, 0.42) 0%, transparent 44%),
@@ -35,7 +77,8 @@
       radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.34) 0%, transparent 46%),
       radial-gradient(circle at 20% 82%, rgba(124, 58, 237, 0.32) 0%, transparent 48%);
   }
-  [data-lg-theme="dark"] .lg-wallpaper::after {
+  [data-lg-theme="dark"] .lg-wallpaper::after,
+  [data-lg-theme="dark"] .lg-wallpaper-stage::after {
     background-image:
       linear-gradient(rgba(148, 197, 255, 0.16) 1px, transparent 1px),
       linear-gradient(90deg, rgba(148, 197, 255, 0.16) 1px, transparent 1px);

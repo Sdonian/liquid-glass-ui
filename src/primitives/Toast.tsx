@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { IconCheck, IconClose, IconInfo } from './icons';
+import { IconAlert, IconCheck, IconClose, IconInfo } from './icons';
 
-type ToastTone = 'default' | 'success' | 'info' | 'error';
+export type ToastTone = 'default' | 'success' | 'info' | 'warning' | 'error';
 
 interface ToastRecord {
   id: number;
@@ -41,6 +41,12 @@ export const toast = {
   info(message: string, duration?: number): void {
     push(message, 'info', duration);
   },
+  warning(message: string, duration?: number): void {
+    push(message, 'warning', duration);
+  },
+  warn(message: string, duration?: number): void {
+    push(message, 'warning', duration);
+  },
   error(message: string, duration?: number): void {
     push(message, 'error', duration);
   },
@@ -49,6 +55,7 @@ export const toast = {
 function renderToneIcon(tone: ToastTone) {
   if (tone === 'success') return <IconCheck size={14} strokeWidth={2.2} />;
   if (tone === 'info') return <IconInfo size={14} />;
+  if (tone === 'warning') return <IconAlert size={14} />;
   if (tone === 'error') return <IconClose size={14} strokeWidth={2.2} />;
   return null;
 }

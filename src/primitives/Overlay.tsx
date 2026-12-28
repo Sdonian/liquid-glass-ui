@@ -8,11 +8,16 @@ export interface ModalProps {
   open: boolean;
   title?: ReactNode;
   footer?: ReactNode;
+  /** 预设宽度档位：sm(420px) / md(560px) / lg(760px) / xl(960px) */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** 自定义宽度（覆盖 size） */
+  width?: number | string;
+  className?: string;
   onClose: () => void;
   children?: ReactNode;
 }
 
-export function Modal({ open, title, footer, onClose, children }: ModalProps) {
+export function Modal({ open, title, footer, size = 'md', width, className, onClose, children }: ModalProps) {
   const ref = useRef<HTMLDialogElement | null>(null);
   const hasBody = children !== undefined && children !== null && children !== false;
 
@@ -23,10 +28,25 @@ export function Modal({ open, title, footer, onClose, children }: ModalProps) {
     else if (!open && el.open) el.close();
   }, [open]);
 
+  const cls = [
+    'lg-modal',
+    size !== 'md' ? `is-${size}` : '',
+    hasBody ? '' : 'is-no-body',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const modalStyle: CSSProperties | undefined =
+    width !== undefined
+      ? { width: typeof width === 'number' ? `min(${width}px, 92vw)` : width }
+      : undefined;
+
   return (
     <dialog
       ref={ref}
-      className={hasBody ? 'lg-modal' : 'lg-modal is-no-body'}
+      className={cls}
+      style={modalStyle}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -49,17 +69,36 @@ export function Modal({ open, title, footer, onClose, children }: ModalProps) {
   );
 }
 
+export interface DrawerProps {
+  open: boolean;
+  title?: ReactNode;
+  /** 抽屉方向（默认 'right'） */
+  placement?: 'right' | 'left';
+  /** 预设宽度档位：sm(360px) / md(440px) / lg(640px) */
+  size?: 'sm' | 'md' | 'lg';
+  /** 自定义宽度（覆盖 size） */
+  width?: number | string;
+  /** 标题栏右侧扩展操作区（位于关闭按钮左侧） */
+  extra?: ReactNode;
+  /** 抽屉底部操作栏 */
+  footer?: ReactNode;
+  className?: string;
+  onClose: () => void;
+  children?: ReactNode;
+}
+
 export function Drawer({
   open,
   title,
+  placement = 'right',
+  size = 'md',
+  width,
+  extra,
+  footer,
+  className,
   onClose,
   children,
-}: {
-  open: boolean;
-  title?: ReactNode;
-  onClose: () => void;
-  children?: ReactNode;
-}) {
+}: DrawerProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   useFocusTrap(open, panelRef);
 
@@ -73,21 +112,47 @@ export function Drawer({
   }, [open, onClose]);
 
   if (!open) return null;
+
+  const drawerCls = [
+    'lg-drawer',
+    placement === 'left' ? 'is-left' : '',
+    size !== 'md' ? `is-${size}` : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const drawerStyle: CSSProperties | undefined =
+    width !== undefined
+      ? { width: typeof width === 'number' ? `min(${width}px, 92vw)` : width }
+      : undefined;
+
   return (
     <div
-      className="lg-drawer-mask"
+      className={`lg-drawer-mask${placement === 'left' ? ' is-left' : ''}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div ref={panelRef} className="lg-drawer" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : '抽屉面板'}>
+      <div
+        ref={panelRef}
+        className={drawerCls}
+        style={drawerStyle}
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === 'string' ? title : '抽屉面板'}
+      >
         <div className="lg-modal-head">
           <h2 className="lg-modal-title">{title}</h2>
-          <Button size="sm" variant="ghost" aria-label="关闭抽屉" onClick={onClose}>
-            <IconClose size={14} />
-          </Button>
+          <div className="lg-drawer-actions">
+            {extra}
+            <Button size="sm" variant="ghost" aria-label="关闭抽屉" onClick={onClose}>
+              <IconClose size={14} />
+            </Button>
+          </div>
         </div>
         <div className="lg-modal-body lg-scroll">{children}</div>
+        {footer !== undefined && <div className="lg-modal-foot">{footer}</div>}
       </div>
     </div>
   );
@@ -135,18 +200,34 @@ export function Empty({
   );
 }
 
+export type StatCardTone = 'neutral' | 'accent' | 'ok' | 'warn' | 'danger';
+
+export interface StatCardProps {
+  label: ReactNode;
+  value: ReactNode;
+  hint?: ReactNode;
+  tone?: StatCardTone;
+  extra?: ReactNode;
+  className?: string;
+}
+
 export function StatCard({
   label,
   value,
   hint,
-}: {
-  label: ReactNode;
-  value: ReactNode;
-  hint?: ReactNode;
-}) {
+  tone = 'neutral',
+  extra,
+  className,
+}: StatCardProps) {
+  const cls = ['lg-stat', tone !== 'neutral' ? `is-${tone}` : '', className ?? '']
+    .filter(Boolean)
+    .join(' ');
   return (
-    <GlassSurface level="surface" className="lg-stat">
-      <div className="lg-stat-label">{label}</div>
+    <GlassSurface level="surface" className={cls}>
+      <div className="lg-stat-head">
+        <div className="lg-stat-label">{label}</div>
+        {extra !== undefined && <div className="lg-stat-extra">{extra}</div>}
+      </div>
       <div className="lg-stat-value">{value}</div>
       {hint && <div className="lg-stat-hint">{hint}</div>}
     </GlassSurface>

@@ -7,23 +7,33 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   icon?: ReactNode;
+  /** 加载态：自动禁用并显示内联旋转指示器 */
+  loading?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'default', size = 'md', icon, type = 'button', className, children, ...rest },
+  { variant = 'default', size = 'md', icon, loading = false, disabled, type = 'button', className, children, ...rest },
   ref,
 ) {
   const cls = [
     'lg-btn',
     `is-${size}`,
     variant !== 'default' ? `is-${variant}` : '',
+    loading ? 'is-loading' : '',
     className ?? '',
   ]
     .filter(Boolean)
     .join(' ');
   return (
-    <button ref={ref} type={type} className={cls} {...rest}>
-      {icon}
+    <button
+      ref={ref}
+      type={type}
+      className={cls}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...rest}
+    >
+      {loading ? <span className="lg-btn-spinner" aria-hidden="true" /> : icon}
       {children}
     </button>
   );

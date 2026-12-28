@@ -63,6 +63,8 @@ export interface LiquidGlassProviderProps {
   withToastHost?: boolean;
   /** 是否自动挂载全局 Notification 通知容器（默认 true） */
   withNotificationHost?: boolean;
+  /** 全局 Notification 通知容器位置（默认 'top-right'） */
+  notificationPlacement?: 'top-right' | 'bottom-right';
   /** 是否将解析后的 light/dark 主题同步到 <meta name="color-scheme">（默认 true） */
   syncColorSchemeMeta?: boolean;
   className?: string;
@@ -78,6 +80,7 @@ export function LiquidGlassProvider({
   refract = 'auto',
   withToastHost = true,
   withNotificationHost = true,
+  notificationPlacement = 'top-right',
   syncColorSchemeMeta = true,
   className,
   style,
@@ -173,7 +176,7 @@ export function LiquidGlassProvider({
         )}
         {children}
         {withToastHost && <ToastHost />}
-        {withNotificationHost && <NotificationHost />}
+        {withNotificationHost && <NotificationHost placement={notificationPlacement} />}
       </div>
     </LiquidGlassContext.Provider>
   );
