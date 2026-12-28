@@ -22,7 +22,7 @@ export default function DockDemo() {
   const [activeId, setActiveId] = useState<string>('tasks');
   const [openIds, setOpenIds] = useState<string[]>(['overview', 'tasks', 'release']);
   const [minimizedIds, setMinimizedIds] = useState<string[]>(['release']);
-  const [showLabels, setShowLabels] = useState(false);
+  const [showLabels, setShowLabels] = useState(true);
   const [lpOpen, setLpOpen] = useState(false);
 
   return (

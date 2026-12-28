@@ -1,4 +1,4 @@
-import { forwardRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react';
 
 export type TagTone = 'neutral' | 'accent' | 'ok' | 'warn' | 'danger';
 
@@ -166,6 +166,77 @@ export function Switch({
   );
 }
 
+interface IndicatorRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+function useSlidingIndicator(activeKey: string | undefined, depsKey: string) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const itemRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [rect, setRect] = useState<IndicatorRect | null>(null);
+  const [animate, setAnimate] = useState(false);
+
+  const setItemRef = useCallback((key: string, el: HTMLButtonElement | null) => {
+    if (el) itemRefs.current.set(key, el);
+    else itemRefs.current.delete(key);
+  }, []);
+
+  const measure = useCallback(() => {
+    if (!activeKey) {
+      setRect(null);
+      return;
+    }
+    const btn = itemRefs.current.get(activeKey);
+    if (!btn) {
+      setRect(null);
+      return;
+    }
+    const next: IndicatorRect = {
+      left: btn.offsetLeft,
+      top: btn.offsetTop,
+      width: btn.offsetWidth,
+      height: btn.offsetHeight,
+    };
+    if (next.width <= 0 || next.height <= 0) return;
+    setRect((prev) =>
+      prev &&
+      prev.left === next.left &&
+      prev.top === next.top &&
+      prev.width === next.width &&
+      prev.height === next.height
+        ? prev
+        : next,
+    );
+  }, [activeKey]);
+
+  useLayoutEffect(() => {
+    measure();
+  }, [measure, depsKey]);
+
+  useEffect(() => {
+    if (!rect || animate) return;
+    if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
+      setAnimate(true);
+      return;
+    }
+    const raf = window.requestAnimationFrame(() => setAnimate(true));
+    return () => window.cancelAnimationFrame(raf);
+  }, [rect, animate]);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [measure]);
+
+  return { containerRef, setItemRef, rect, animate };
+}
+
 export interface SegmentedOption<T extends string> {
   value: T;
   label: ReactNode;
@@ -183,11 +254,31 @@ export function Segmented<T extends string>({
   onChange: (value: T) => void;
   'aria-label'?: string;
 }) {
+  const depsKey = options.map((o) => o.value).join('|');
+  const { containerRef, setItemRef, rect, animate } = useSlidingIndicator(value, depsKey);
+
   return (
-    <div className="lg-segmented" role="group" aria-label={ariaLabel}>
+    <div
+      ref={containerRef}
+      className={`lg-segmented${rect ? ' has-thumb' : ''}${animate ? ' is-animated' : ''}`}
+      role="group"
+      aria-label={ariaLabel}
+    >
+      {rect && (
+        <span
+          className="lg-seg-thumb"
+          aria-hidden="true"
+          style={{
+            width: rect.width,
+            height: rect.height,
+            transform: `translate3d(${rect.left}px, ${rect.top}px, 0)`,
+          }}
+        />
+      )}
       {options.map((opt) => (
         <button
           key={opt.value}
+          ref={(el) => setItemRef(opt.value, el)}
           type="button"
           disabled={opt.disabled}
           className={`lg-seg-btn${value === opt.value ? ' is-active' : ''}`}
@@ -218,12 +309,31 @@ export function Tabs({
   onChange: (key: string) => void;
 }) {
   const current = items.find((i) => i.key === activeKey) ?? items[0];
+  const depsKey = items.map((i) => i.key).join('|');
+  const { containerRef, setItemRef, rect, animate } = useSlidingIndicator(current?.key, depsKey);
+
   return (
     <div>
-      <div className="lg-tabs-bar" role="tablist">
+      <div
+        ref={containerRef}
+        className={`lg-tabs-bar${rect ? ' has-ink' : ''}${animate ? ' is-animated' : ''}`}
+        role="tablist"
+      >
+        {rect && (
+          <span
+            className="lg-tabs-ink"
+            aria-hidden="true"
+            style={{
+              width: rect.width,
+              height: rect.height,
+              transform: `translate3d(${rect.left}px, ${rect.top}px, 0)`,
+            }}
+          />
+        )}
         {items.map((item) => (
           <button
             key={item.key}
+            ref={(el) => setItemRef(item.key, el)}
             type="button"
             role="tab"
             disabled={item.disabled}
@@ -236,7 +346,7 @@ export function Tabs({
         ))}
       </div>
       {current && (
-        <div className="lg-tabs-panel" role="tabpanel">
+        <div key={current.key} className="lg-tabs-panel" role="tabpanel">
           {current.content}
         </div>
       )}

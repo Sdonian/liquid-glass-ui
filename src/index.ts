@@ -13,6 +13,7 @@ export {
 } from './provider/LiquidGlassProvider';
 
 export { useFocusTrap, type FocusTrapOptions } from './hooks/useFocusTrap';
+export * from './icons/index';
 export * from './primitives';
 export * from './patterns';
 export { Dock, type DockProps } from './desktop/Dock';

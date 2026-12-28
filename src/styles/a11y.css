@@ -102,13 +102,57 @@
 
   /* 系统「减弱动态效果」完整回退 */
   @media (prefers-reduced-motion: reduce) {
-    :is(.lg-snap-bar, .lg-sa-panel, .lg-toast-item, .lg-notif-item, .lg-select-pop, .lg-spinner-ring, .lg-skeleton) {
+    :is(
+      .lg-snap-bar,
+      .lg-sa-panel,
+      .lg-toast-item,
+      .lg-notif-item,
+      .lg-select-pop,
+      .lg-spinner-ring,
+      .lg-btn-spinner,
+      .lg-skeleton,
+      .lg-modal[open],
+      .lg-modal::backdrop,
+      .lg-drawer-mask,
+      .lg-drawer,
+      .lg-dropdown-menu,
+      .lg-tooltip,
+      .lg-popover-panel,
+      .lg-tabs-panel,
+      .lg-collapse-body,
+      .lg-banner,
+      .lg-result,
+      .lg-badge,
+      .lg-radio-item.is-checked .lg-radio-dot::after,
+      .lg-checkbox.is-checked .lg-checkbox-box > svg,
+      .lg-checkbox.is-indeterminate .lg-checkbox-box > svg
+    ) {
       animation: none;
     }
-    :is(.lg-dock-btn:hover, .lg-dock-item:hover .lg-dock-btn, .lg-dock-item.is-active .lg-dock-btn, .lg-dock-item.active .lg-dock-btn, .lg-sa-card:hover, .lg-btn:active, .lg-select:active, .lg-seg-btn:active, .lg-tab-btn:active) {
+    :is(
+      .lg-dock-btn:hover,
+      .lg-dock-item:hover .lg-dock-btn,
+      .lg-dock-item.is-active .lg-dock-btn,
+      .lg-dock-item.active .lg-dock-btn,
+      .lg-sa-card:hover,
+      .lg-btn:hover,
+      .lg-btn:active,
+      .lg-select:active,
+      .lg-seg-btn:active,
+      .lg-tab-btn:active,
+      .lg-stat:hover
+    ) {
       transform: none;
     }
-    :is(.lg-win, .lg-dock-shell.is-autohide, .lg-snap-preview, .lg-switch-thumb, .lg-progress-bar) {
+    :is(
+      .lg-win,
+      .lg-dock-shell.is-autohide,
+      .lg-snap-preview,
+      .lg-switch-thumb,
+      .lg-seg-thumb,
+      .lg-tabs-ink,
+      .lg-progress-bar
+    ) {
       transition-duration: 100ms;
     }
   }

@@ -11,6 +11,7 @@ export default defineConfig({
       entry: {
         index: path.resolve(import.meta.dirname, 'src/index.ts'),
         desktop: path.resolve(import.meta.dirname, 'src/desktop.ts'),
+        icons: path.resolve(import.meta.dirname, 'src/icons.ts'),
       },
       formats: ['es', 'cjs'],
       fileName: (format, entryName) => (format === 'es' ? `${entryName}.js` : `${entryName}.cjs`),

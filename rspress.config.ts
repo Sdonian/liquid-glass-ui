@@ -5,6 +5,7 @@ import { pluginPlayground } from '@rspress/plugin-playground';
 
 const lgAlias = {
   '@sdonian/liquid-glass-ui/desktop': path.resolve(__dirname, 'src/desktop.ts'),
+  '@sdonian/liquid-glass-ui/icons': path.resolve(__dirname, 'src/icons.ts'),
   '@sdonian/liquid-glass-ui/styles.css': path.resolve(__dirname, 'src/styles/index.css'),
   '@sdonian/liquid-glass-ui/tokens.css': path.resolve(__dirname, 'src/styles/tokens.css'),
   '@sdonian/liquid-glass-ui': path.resolve(__dirname, 'src/index.ts'),
@@ -39,6 +40,7 @@ export default defineConfig({
     pluginPlayground({
       include: [
         ['@sdonian/liquid-glass-ui', path.resolve(__dirname, 'src/index.ts')],
+        ['@sdonian/liquid-glass-ui/icons', path.resolve(__dirname, 'src/icons.ts')],
       ],
     }),
   ],
@@ -46,6 +48,7 @@ export default defineConfig({
     nav: [
       { text: '指南', link: '/guide/getting-started', activeMatch: '/guide/' },
       { text: '基础组件', link: '/components/glass-surface', activeMatch: '/components/' },
+      { text: '图标库', link: '/icons/', activeMatch: '/icons/' },
       { text: '功能组件', link: '/patterns/topbar', activeMatch: '/patterns/' },
       { text: '多窗口桌面', link: '/desktop/desktop-shell', activeMatch: '/desktop/' },
     ],
@@ -78,6 +81,14 @@ export default defineConfig({
           items: [
             { text: 'Modal / Drawer / Toast', link: '/components/feedback' },
             { text: 'Copy / Scroller / Confirm', link: '/components/utilities' },
+          ],
+        },
+      ],
+      '/icons/': [
+        {
+          text: '图标库',
+          items: [
+            { text: '全部图标与分类', link: '/icons/' },
           ],
         },
       ],

@@ -1,0 +1,91 @@
+# 图标库 Icons
+
+`@sdonian/liquid-glass-ui` 内置 **114 个** 统一 `24×24` 视觉网格、圆角端点（`strokeLinecap="round"`）的轻量化线性 SVG 图标，完整整合了工作台、模拟器控制台以及常用系统与运维场景，并按 **6 大分类** 组织。支持按需 Tree-Shaking，也支持直接从独立子路径 `@sdonian/liquid-glass-ui/icons` 导入。
+
+## 交互式图标检索
+
+点击任意图标卡片即可复制对应的 JSX 调用代码，支持按中文关键词或组件名筛选与实时预览尺寸。
+
+```tsx file="./demos/IconsGalleryDemo.tsx" preview
+```
+
+## 安装与引入
+
+既可以从独立图标入口引入（推荐，语义清晰、便于按需打包），也可以直接从主入口引入：
+
+```tsx
+// 推荐：从独立子路径导入
+import { IconBolt, IconSettings, IconCheck, InlineIcon } from '@sdonian/liquid-glass-ui/icons';
+
+// 也可以直接从主入口导入
+import { Button, IconRefresh } from '@sdonian/liquid-glass-ui';
+
+export function Example() {
+  return (
+    <Button variant="primary" icon={<IconRefresh size={16} />}>
+      重新同步
+    </Button>
+  );
+}
+```
+
+### 在文本行内对齐（`InlineIcon`）
+
+当图标需要紧贴正文中英文排版显示时，可使用 `InlineIcon` 包裹，自动对齐基线并保持间距：
+
+```tsx
+import { IconSparkles, InlineIcon } from '@sdonian/liquid-glass-ui/icons';
+
+<span>
+  <InlineIcon><IconSparkles size={14} /></InlineIcon>
+  智能诊断已开启
+</span>
+```
+
+### 动态图标选择器（`ICON_CATEGORIES` & `ICON_CATALOG`）
+
+组件库同时导出了完整的图标分类目录元数据，业务侧可直接构建图标选择器或动态映射表：
+
+```tsx
+import { ICON_CATEGORIES, ICON_CATALOG } from '@sdonian/liquid-glass-ui/icons';
+```
+
+## 分类一览
+
+| 分类键名 | 分类名称 | 数量 | 典型代表 |
+| --- | --- | --- | --- |
+| `navigation` | 导航与系统 | 22 | `IconHome`、`IconDashboard`、`IconGrid`、`IconSettings`、`IconSun`、`IconMoon`、`IconShield` |
+| `arrows` | 方向与箭头 | 12 | `IconChevronRight`、`IconArrowLeft`、`IconSort`、`IconExternalLink`、`IconExpand` |
+| `actions` | 常用操作 | 26 | `IconPlus`、`IconEdit`、`IconTrash`、`IconCopy`、`IconRefresh`、`IconSync`、`IconPlay`、`IconPin` |
+| `status` | 状态与反馈 | 15 | `IconInfo`、`IconAlert`、`IconAlertTriangle`、`IconCheckCircle`、`IconSparkles`、`IconClock` |
+| `ops` | 数据与运维 | 24 | `IconBolt`、`IconActivity`、`IconWaterfall`、`IconDatabase`、`IconServer`、`IconTerminal`、`IconRocket` |
+| `docs` | 文档与沟通 | 15 | `IconFile`、`IconLogs`、`IconFolder`、`IconListChecks`、`IconStickyNote`、`IconMail`、`IconMessage` |
+
+### 兼容别名
+
+为平滑迁移工作台与模拟器既有代码，内置以下别名导出：
+
+- `IconX` → `IconClose`
+- `IconAlertCircle` → `IconAlert`
+- `IconZap` → `IconBolt`
+- `IconFileText` → `IconLogs`
+
+## API
+
+### `IconProps`
+
+所有图标均继承自 `React.SVGProps<SVGSVGElement>`，默认携带 `aria-hidden="true"` 与 `stroke="currentColor"`，颜色随父级 `color` 自动适配亮/暗主题。
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `size` | 图标宽高（px） | `number` | `18` |
+| `strokeWidth` | 线条粗细 | `number` | `1.8` |
+| `className` | 自定义类名 | `string` | — |
+| `style` | 自定义行内样式 | `React.CSSProperties` | — |
+
+### `InlineIcon`
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `children` | 图标节点 | `React.ReactNode` | — |
+| `gap` | 右侧间距（px） | `number` | `5` |

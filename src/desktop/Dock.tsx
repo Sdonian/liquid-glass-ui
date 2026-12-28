@@ -26,7 +26,7 @@ export interface DockProps {
   wm?: WmState;
   /** 定位方式：fixed（默认，贴底悬浮）/ inline（流式嵌入页面或预览容器） */
   position?: 'fixed' | 'inline';
-  /** 是否在图标下方显示文字标签（默认 false，悬停显示胶囊提示） */
+  /** 是否在图标下方常显文字标签（默认 true；传 false 则仅悬停显示胶囊提示） */
   showLabels?: boolean;
   /** 标签显示模式：responsive 会渲染 full/short 双标签供响应式 CSS 控制 */
   labelMode?: 'hover' | 'always' | 'responsive';
@@ -63,7 +63,7 @@ export const Dock = memo(function Dock({
   windowedMode = false,
   wm,
   position = 'fixed',
-  showLabels = false,
+  showLabels = true,
   labelMode,
   autoHide = false,
   forceVisible = false,

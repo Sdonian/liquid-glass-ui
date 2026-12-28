@@ -97,9 +97,10 @@
     background: var(--lg-active);
     border-color: var(--lg-line-strong);
     color: var(--lg-accent);
+    transform: translateY(-1px);
   }
   .lg-btn:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: translateY(0) scale(0.96);
   }
   .lg-btn.is-primary {
     background: var(--lg-grad-main);
@@ -200,6 +201,7 @@
     font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+    animation: lg-badge-pop 220ms var(--lg-ease-spring) both;
   }
   .lg-badge.is-anchored {
     position: absolute;
@@ -255,6 +257,45 @@
   .lg-input::placeholder { color: var(--lg-dim); }
   .lg-input:disabled { color: var(--lg-dim); cursor: not-allowed; }
 
+  /* ---- 通用微动效关键帧 ---- */
+  @keyframes lg-backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes lg-modal-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes lg-drawer-in-right {
+    from { opacity: 0.4; transform: translateX(100%); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes lg-drawer-in-left {
+    from { opacity: 0.4; transform: translateX(-100%); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes lg-pop-in {
+    from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes lg-panel-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lg-collapse-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lg-pop-bounce {
+    0% { transform: scale(0.4); opacity: 0; }
+    70% { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes lg-badge-pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
   /* ---- Switch ---- */
   .lg-switch {
     position: relative;
@@ -265,7 +306,7 @@
     border-radius: var(--lg-r-pill);
     background: var(--lg-bg-subtle);
     cursor: pointer;
-    transition: background 160ms var(--lg-ease), border-color 160ms ease;
+    transition: background 200ms var(--lg-ease), border-color 200ms ease, box-shadow 200ms ease;
   }
   .lg-switch.is-checked {
     background: var(--lg-grad-main);
@@ -278,17 +319,24 @@
     display: block;
     width: 18px;
     height: 18px;
-    border-radius: 50%;
+    border-radius: 999px;
     background: #ffffff;
     box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
-    transition: transform 160ms var(--lg-ease);
+    transition: transform 240ms var(--lg-ease-spring), width 140ms var(--lg-ease);
+  }
+  .lg-switch:active:not(:disabled) .lg-switch-thumb {
+    width: 22px;
   }
   .lg-switch.is-checked .lg-switch-thumb {
     transform: translateX(18px);
   }
+  .lg-switch.is-checked:active:not(:disabled) .lg-switch-thumb {
+    transform: translateX(14px);
+  }
 
-  /* ---- Segmented & Tabs ---- */
+  /* ---- Segmented & Tabs（滑块平滑滑动动画） ---- */
   .lg-segmented {
+    position: relative;
     display: inline-flex;
     padding: 3px;
     gap: 2px;
@@ -296,7 +344,28 @@
     background: color-mix(in srgb, var(--lg-txt) 7%, transparent);
     border: 1px solid var(--lg-line);
   }
+  .lg-seg-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    border-radius: var(--lg-r-pill);
+    background: var(--lg-grad-main);
+    box-shadow:
+      0 4px 12px -3px color-mix(in srgb, var(--lg-accent-solid) 44%, transparent),
+      inset 0 1px 1px rgba(255, 255, 255, 0.58);
+    pointer-events: none;
+    will-change: transform, width;
+  }
+  .lg-segmented.is-animated .lg-seg-thumb {
+    transition:
+      transform 280ms var(--lg-ease-spring),
+      width 280ms var(--lg-ease-spring),
+      height 240ms var(--lg-ease);
+  }
   .lg-seg-btn {
+    position: relative;
+    z-index: calc(var(--lg-z-base) + 1);
     border: 0;
     background: transparent;
     color: var(--lg-sub);
@@ -306,14 +375,19 @@
     padding: 5px 12px;
     border-radius: var(--lg-r-pill);
     cursor: pointer;
-    transition: background 130ms ease, color 130ms ease, transform 100ms ease;
+    transition: color 180ms var(--lg-ease), transform 120ms ease;
+  }
+  .lg-seg-btn:hover:not(:disabled):not(.is-active) {
+    color: var(--lg-txt);
   }
   .lg-seg-btn:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: scale(0.96);
   }
   .lg-seg-btn.is-active {
-    background: var(--lg-grad-main);
     color: #ffffff;
+  }
+  .lg-segmented:not(.has-thumb) .lg-seg-btn.is-active {
+    background: var(--lg-grad-main);
     box-shadow:
       0 4px 12px -3px color-mix(in srgb, var(--lg-accent-solid) 42%, transparent),
       inset 0 1px 1px rgba(255, 255, 255, 0.55);
@@ -326,13 +400,34 @@
   }
 
   .lg-tabs-bar {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 6px;
     border-bottom: 1px solid var(--lg-line);
     padding-bottom: 8px;
   }
+  .lg-tabs-ink {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    border-radius: var(--lg-r-pill);
+    background: var(--lg-active);
+    border: 1px solid var(--lg-line-strong);
+    box-shadow: var(--lg-inset);
+    pointer-events: none;
+    will-change: transform, width;
+  }
+  .lg-tabs-bar.is-animated .lg-tabs-ink {
+    transition:
+      transform 280ms var(--lg-ease-spring),
+      width 280ms var(--lg-ease-spring),
+      height 240ms var(--lg-ease);
+  }
   .lg-tab-btn {
+    position: relative;
+    z-index: calc(var(--lg-z-base) + 1);
     border: 1px solid transparent;
     background: transparent;
     color: var(--lg-sub);
@@ -342,18 +437,24 @@
     padding: 6px 14px;
     border-radius: var(--lg-r-pill);
     cursor: pointer;
-    transition: background 130ms ease, color 130ms ease, transform 100ms ease;
+    transition: color 180ms var(--lg-ease), transform 120ms ease;
+  }
+  .lg-tab-btn:hover:not(:disabled):not(.is-active) {
+    color: var(--lg-txt);
   }
   .lg-tab-btn:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: scale(0.96);
   }
   .lg-tab-btn.is-active {
+    color: var(--lg-accent);
+  }
+  .lg-tabs-bar:not(.has-ink) .lg-tab-btn.is-active {
     background: var(--lg-active);
     border-color: var(--lg-line-strong);
-    color: var(--lg-accent);
   }
   .lg-tabs-panel {
     padding-top: 14px;
+    animation: lg-panel-in 200ms var(--lg-ease) both;
   }
 
   /* ---- Select (Glass Trigger + Portal Popover) ---- */
@@ -524,11 +625,13 @@
   .lg-modal[open] {
     display: flex;
     flex-direction: column;
+    animation: lg-modal-in 220ms var(--lg-ease) both;
   }
   .lg-modal::backdrop {
     background: rgba(15, 23, 42, 0.36);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    animation: lg-backdrop-in 180ms ease both;
   }
   .lg-modal-head {
     display: flex;
@@ -553,6 +656,7 @@
     -webkit-backdrop-filter: blur(8px);
     display: flex;
     justify-content: flex-end;
+    animation: lg-backdrop-in 180ms ease both;
   }
   .lg-drawer-mask.is-left {
     justify-content: flex-start;
@@ -565,12 +669,14 @@
     box-shadow: var(--lg-shadow-lg);
     display: flex;
     flex-direction: column;
+    animation: lg-drawer-in-right 260ms var(--lg-ease) both;
   }
   .lg-drawer.is-sm { width: min(360px, 92vw); }
   .lg-drawer.is-lg { width: min(640px, 94vw); }
   .lg-drawer.is-left {
     border-left: 0;
     border-right: 1px solid var(--lg-rim-top);
+    animation-name: lg-drawer-in-left;
   }
   .lg-drawer-actions {
     display: inline-flex;
@@ -589,6 +695,7 @@
     border: 1px solid var(--lg-line);
     background: var(--lg-subcard);
     font-size: 13px;
+    animation: lg-panel-in 180ms var(--lg-ease) both;
   }
   .lg-banner.is-info { border-color: color-mix(in srgb, var(--lg-info) 35%, transparent); background: color-mix(in srgb, var(--lg-info) 10%, var(--lg-solid)); }
   .lg-banner.is-ok { border-color: color-mix(in srgb, var(--lg-ok) 35%, transparent); background: color-mix(in srgb, var(--lg-ok) 10%, var(--lg-solid)); }
@@ -612,6 +719,11 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    transition: transform 200ms var(--lg-ease), box-shadow 200ms var(--lg-ease), border-color 180ms ease;
+  }
+  .lg-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lg-shadow-md), var(--lg-inset);
   }
   .lg-stat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .lg-stat-label { font-size: 12px; font-weight: 600; color: var(--lg-dim); }
@@ -1043,18 +1155,22 @@
     backdrop-filter: blur(18px) saturate(1.5);
     -webkit-backdrop-filter: blur(18px) saturate(1.5);
     display: flex; flex-direction: column; gap: 2px;
+    transform-origin: top center;
+    animation: lg-pop-in 160ms var(--lg-ease) both;
   }
-  .lg-dropdown-menu.is-start { left: 0; }
-  .lg-dropdown-menu.is-end { right: 0; }
+  .lg-dropdown-menu.is-start { left: 0; transform-origin: top left; }
+  .lg-dropdown-menu.is-end { right: 0; transform-origin: top right; }
   .lg-dropdown-sep { height: 1px; background: var(--lg-line); margin: 4px 6px; }
   .lg-dropdown-item {
     display: flex; align-items: center; gap: 8px;
     padding: 7px 10px; border: 0; border-radius: var(--lg-r-sm);
     background: transparent; color: var(--lg-txt); font-size: 13px;
     text-align: left; cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, transform 100ms ease;
   }
   .lg-dropdown-item:hover:not(:disabled),
   .lg-dropdown-item.is-active:not(:disabled) { background: var(--lg-accent-bg); }
+  .lg-dropdown-item:active:not(:disabled) { transform: scale(0.98); }
   .lg-dropdown-item.is-danger { color: var(--lg-danger); }
   .lg-dropdown-item:disabled { color: var(--lg-dim); background: transparent; cursor: not-allowed; }
   .lg-dropdown-ico { display: inline-flex; align-items: center; }
@@ -1067,6 +1183,7 @@
     background: var(--lg-txt); color: var(--lg-solid);
     font-size: 12px; line-height: 1.4; white-space: nowrap;
     box-shadow: var(--lg-shadow-sm); pointer-events: none;
+    animation: lg-backdrop-in 140ms var(--lg-ease) both;
   }
   .lg-tooltip.is-top, .lg-popover-panel.is-top { bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
   .lg-tooltip.is-bottom, .lg-popover-panel.is-bottom { top: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
@@ -1083,6 +1200,7 @@
     backdrop-filter: blur(18px) saturate(1.5);
     -webkit-backdrop-filter: blur(18px) saturate(1.5);
     color: var(--lg-txt); font-size: 13px;
+    animation: lg-backdrop-in 160ms var(--lg-ease) both;
   }
   .lg-popover-title { font-weight: 700; margin-bottom: 6px; }
   .lg-popover-body { color: var(--lg-sub); line-height: 1.5; }
@@ -1119,13 +1237,19 @@
     padding: 10px 14px; border: 0; background: transparent;
     color: var(--lg-txt); font-size: 13px; font-weight: 600;
     text-align: left; cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
   }
+  .lg-collapse-head:hover:not(:disabled) { background: color-mix(in srgb, var(--lg-txt) 4%, transparent); }
   .lg-collapse-head:disabled { color: var(--lg-dim); background: transparent; cursor: not-allowed; }
-  .lg-collapse-arrow { display: inline-block; transition: transform 150ms var(--lg-ease); font-size: 12px; }
+  .lg-collapse-arrow { display: inline-flex; align-items: center; transition: transform 220ms var(--lg-ease); font-size: 12px; }
   .lg-collapse-item.is-open .lg-collapse-arrow { transform: rotate(90deg); }
   .lg-collapse-label { flex: 1; min-width: 0; }
   .lg-collapse-extra { font-weight: 500; font-size: 12px; color: var(--lg-dim); }
-  .lg-collapse-body { padding: 12px 14px; border-top: 1px solid var(--lg-line); }
+  .lg-collapse-body {
+    padding: 12px 14px;
+    border-top: 1px solid var(--lg-line);
+    animation: lg-collapse-in 200ms var(--lg-ease) both;
+  }
 
   /* ---- RadioGroup ---- */
   .lg-radio-group { display: flex; flex-wrap: wrap; gap: 10px 16px; }
@@ -1140,10 +1264,14 @@
     width: 16px; height: 16px; border-radius: 999px; flex-shrink: 0; margin-top: 2px;
     border: 1.5px solid var(--lg-line-strong); background: var(--lg-solid);
     display: inline-flex; align-items: center; justify-content: center;
+    transition: border-color 160ms var(--lg-ease), box-shadow 160ms ease, transform 120ms ease;
   }
+  .lg-radio-item:hover:not(.is-disabled) .lg-radio-dot { border-color: var(--lg-accent-border); }
+  .lg-radio-item:active:not(.is-disabled) .lg-radio-dot { transform: scale(0.92); }
   .lg-radio-item.is-checked .lg-radio-dot { border-color: var(--lg-accent-border); }
   .lg-radio-item.is-checked .lg-radio-dot::after {
     content: ''; width: 8px; height: 8px; border-radius: 999px; background: var(--lg-accent-solid);
+    animation: lg-pop-bounce 220ms var(--lg-ease-spring) both;
   }
   .lg-radio-text { display: flex; flex-direction: column; gap: 2px; }
   .lg-radio-desc { font-size: 12px; color: var(--lg-dim); }
@@ -1162,12 +1290,18 @@
     border: 1.5px solid var(--lg-line-strong); background: var(--lg-solid);
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 12px; line-height: 1; font-weight: 700; color: var(--lg-accent-fg);
-    transition: background 140ms var(--lg-ease), border-color 140ms var(--lg-ease);
+    transition: background 160ms var(--lg-ease), border-color 160ms var(--lg-ease), transform 120ms ease;
   }
+  .lg-checkbox:hover:not(.is-disabled) .lg-checkbox-box { border-color: var(--lg-accent-border); }
+  .lg-checkbox:active:not(.is-disabled) .lg-checkbox-box { transform: scale(0.92); }
   .lg-checkbox.is-checked .lg-checkbox-box,
   .lg-checkbox.is-indeterminate .lg-checkbox-box {
     border-color: var(--lg-accent-border);
     background: var(--lg-accent-solid);
+  }
+  .lg-checkbox.is-checked .lg-checkbox-box > svg,
+  .lg-checkbox.is-indeterminate .lg-checkbox-box > svg {
+    animation: lg-pop-bounce 220ms var(--lg-ease-spring) both;
   }
   .lg-checkbox-text { display: flex; flex-direction: column; gap: 2px; }
   .lg-checkbox-desc { font-size: 12px; color: var(--lg-dim); }
