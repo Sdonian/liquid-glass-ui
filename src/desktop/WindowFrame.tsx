@@ -50,6 +50,8 @@ export interface WindowFrameProps {
   dockAutoHide?: boolean;
   /** 窗口排布动效的错峰序号（0 起步，供自动平铺/层叠整理/全部最小化交错动画使用） */
   arrangeIndex?: number;
+  /** 窗口切换过场激活中（新成为活动窗口的 1.12s 高亮环过场，样式由宿主皮肤提供） */
+  switching?: boolean;
   onFocus: (id: string) => void;
   onClose: (id: string) => void;
   onMinimize: (id: string) => void;
@@ -70,6 +72,7 @@ export const WindowFrame = memo(function WindowFrame({
   vh,
   dockAutoHide = false,
   arrangeIndex = 0,
+  switching = false,
   onFocus,
   onClose,
   onMinimize,
@@ -290,7 +293,7 @@ export const WindowFrame = memo(function WindowFrame({
       data-win-route={win.id}
       role="region"
       aria-label={`${app.label} 窗口`}
-      className={`lg-win${active ? ' is-active' : ''}${win.minimized ? ' is-minimized' : ''}${isMax ? ' is-maximized' : ''}${win.snap === 'left' || win.snap === 'right' ? ' is-snapped' : ''}${interacting ? ' is-interacting' : ''}`}
+      className={`lg-win${active ? ' is-active' : ''}${win.minimized ? ' is-minimized' : ''}${isMax ? ' is-maximized' : ''}${win.snap === 'left' || win.snap === 'right' ? ' is-snapped' : ''}${interacting ? ' is-interacting' : ''}${switching ? ' is-switching' : ''}`}
       style={{ left: bounds.x, top: bounds.y, width: bounds.w, height: bounds.h, zIndex: win.z, '--lg-win-i': Math.min(Math.max(0, arrangeIndex), 8) } as CSSProperties}
       onPointerDownCapture={() => { if (!active) onFocus(win.id); }}
       onFocusCapture={() => { if (!active) onFocus(win.id); }}
